@@ -230,9 +230,27 @@ kbd{font:500 12px var(--font-mono);background:var(--surface-2);border-radius:4px
 .prog{height:8px;border-radius:4px;background:var(--surface-2);overflow:hidden;margin:10px 0 6px}
 .prog i{display:block;height:100%;width:0;background:var(--accent);transition:width .3s}
 
+/* trips */
+.trx{display:flex;align-items:center;gap:8px;padding:9px 0;border-top:1px solid var(--line);font-size:14px}
+.trx:first-child{border-top:0}
+.trx .mid{flex:1;min-width:0}
+.trx .mid b{display:block;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.trx .mid small{color:var(--ink-3);font-size:12px}
+.trx .num{white-space:nowrap}
+.chipbtn{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:4px 10px;font-size:12px;color:var(--ink-2);white-space:nowrap}
+.chipbtn.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.xbtn{border:0;background:none;color:var(--ink-3);font-size:20px;line-height:1;padding:2px 4px}
+.tripstat{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}
+.tripstat div{background:var(--surface-2);border-radius:var(--r-sm);padding:9px 10px;min-width:0}
+.tripstat .k{font-size:11.5px;color:var(--ink-3)}
+.tripstat .v{font:600 15.5px var(--font-mono);font-variant-numeric:tabular-nums}
+.settle{border-radius:var(--r-sm);padding:12px 13px;margin:4px 0 14px;background:var(--accent-soft);font-size:14px}
+.settle.owe{background:var(--warn-soft)}
+.settle b.big{display:block;font:600 18px var(--font-display);margin-bottom:4px}
+
 /* budget plan */
 .tabs{display:flex;gap:4px;background:var(--surface-2);border-radius:999px;padding:3px;margin:14px 0 2px}
-.tabs button{flex:1;border:0;background:none;border-radius:999px;padding:8px 10px;font-weight:500;font-size:14px;color:var(--ink-2)}
+.tabs button{flex:1;border:0;background:none;border-radius:999px;padding:8px 6px;font-weight:500;font-size:14px;color:var(--ink-2)}
 .tabs button.on{background:var(--surface);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.1)}
 .gbar{display:flex;gap:2px;height:14px;border-radius:7px;overflow:hidden;margin:14px 0 12px;background:var(--surface-2)}
 .gbar i{display:block;height:100%;min-width:3px}
@@ -435,7 +453,10 @@ function derive() {
     .map(function (x) { return { d: x.date, a: x.amount }; }).sort(function (a, b) { return a.d < b.d ? -1 : a.d > b.d ? 1 : 0; });
   S.startCache = {}; S.perOf = {}; S.byPeriod = {}; S.spreadTx = []; S.wishByTx = {}; S.cnt = {}; S.hay = null;
   S.catAct = {}; S.planCache = {}; S.carry = {}; S.usual = null;
-  d.budgets = d.budgets || {}; d.budgetRoll = d.budgetRoll || {}; d.plans = d.plans || [];
+  d.budgets = d.budgets || {}; d.budgetRoll = d.budgetRoll || {}; d.plans = d.plans || []; d.trips = d.trips || [];
+  S.tripTx = {}; S.tripById = {};
+  d.trips.forEach(function (t) { S.tripById[t.id] = t; S.tripTx[t.id] = []; });
+  d.tx.forEach(function (x) { if (x.trip && S.tripTx[x.trip]) S.tripTx[x.trip].push(x); else if (x.trip) delete x.trip; });
   d.tx.forEach(function (x) {
     var p = periodOf(x.date); S.perOf[x.id] = p;
     (S.byPeriod[p] || (S.byPeriod[p] = [])).push(x);
@@ -462,15 +483,18 @@ function totals(key) {
 function limitOn() { return setting('limit') > 0 && !!(S.data.settings.limitStart); }
 function countsToLimit(x) {
   if (x.direction !== 'out' || x.excl) return false;
+  if (x.trip) return x.category !== 'Own accounts';                // everything on a trip is trip spending
   var k = kindOf(x.category); return k === 'expense' || k === 'debt';
 }
+function isTripBack(x) { return x.trip && x.direction === 'in' && !x.excl && x.category !== 'Own accounts'; }
 function fundPart(x) { var w = S.wishByTx[x.id]; return w ? Math.min(w.fromFund || 0, x.amount) : 0; }
 /* What counts against the limit in a month: all spending, minus what you switched off, minus what the
    wishlist fund paid. A purchase spread over n months counts 1/n in each of them. */
 function counted(key) {
   if (S.cnt[key]) return S.cnt[key];
-  var r = { total: 0, spread: [], excl: 0, exclN: 0, n: 0, sum: 0, fund: 0 };
+  var r = { total: 0, spread: [], excl: 0, exclN: 0, n: 0, sum: 0, fund: 0, tripBack: 0 };
   (S.byPeriod[key] || []).forEach(function (x) {
+    if (isTripBack(x)) { r.total -= x.amount; r.tripBack += x.amount; return; }
     if (x.direction === 'out' && x.excl) { r.excl += x.amount; r.exclN++; }
     if (!countsToLimit(x)) return;
     r.n++; r.sum += x.amount;
@@ -568,6 +592,8 @@ function catActuals(key) {
   if (S.catAct[key]) return S.catAct[key];
   var a = {};
   (S.byPeriod[key] || []).forEach(function (x) {
+    if (isTripBack(x)) { a.Travel = (a.Travel || 0) - x.amount; return; }
+    if (x.trip && countsToLimit(x)) { if (!(x.spread > 1)) a.Travel = (a.Travel || 0) + x.amount - fundPart(x); return; }
     if (x.direction !== 'out' || x.excl) return;
     var k = kindOf(x.category);
     if (k === 'ignore' || k === 'income') return;
@@ -578,7 +604,8 @@ function catActuals(key) {
     if (!countsToLimit(x)) return;
     var i = monthsBetween(S.perOf[x.id], key);
     if (i < 0 || i >= x.spread) return;
-    a[x.category] = (a[x.category] || 0) + (x.amount - fundPart(x)) / x.spread;
+    var c = x.trip ? 'Travel' : x.category;
+    a[c] = (a[c] || 0) + (x.amount - fundPart(x)) / x.spread;
   });
   return (S.catAct[key] = a);
 }
@@ -693,8 +720,10 @@ function render() {
   var t = totals(S.period);
   var h = '';
   h += header(d, cur);
-  h += '<div class="tabs" role="tablist"><button data-act="view" data-v="home" class="' + (S.view === 'home' ? 'on' : '') + '">Overview</button><button data-act="view" data-v="plan" class="' + (S.view === 'plan' ? 'on' : '') + '">Budget plan</button></div>';
+  h += '<div class="tabs" role="tablist">' + [['home', 'Overview'], ['plan', 'Budget plan'], ['trips', 'Trips']].map(function (v) {
+    return '<button data-act="view" data-v="' + v[0] + '" class="' + (S.view === v[0] ? 'on' : '') + '">' + v[1] + '</button>'; }).join('') + '</div>';
   if (S.view === 'plan') { $('#app').innerHTML = h + planView(); $('#fab').hidden = false; return; }
+  if (S.view === 'trips') { $('#app').innerHTML = h + tripsView(); $('#fab').hidden = false; return; }
   if (GAS && appLink()) h += '<div class="banner demo"><span>Open Masroof from its own app page to get rid of Google’s banner.</span><a class="go" href="' + esc(appLink()) + '" target="_blank" rel="noopener" style="color:var(--good)">Open app</a></div>';
   if (DEMO) h += '<div class="banner demo"><span>Preview with <b>example data</b>. Your real budget fills in from your bank texts once the script is deployed.</span></div>';
   var st = d.settings || {}, stored = d.tx.length + d.review.length;
@@ -778,6 +807,7 @@ function heroLimit(t, key) {
   C.spread.forEach(function (sp) {
     lines += '<div class="adj"><span dir="auto">' + esc(sp.x.merchant) + ', ' + sp.i + ' of ' + sp.n + ' months</span><span class="num">' + money(sp.share, 0) + '</span></div>';
   });
+  if (C.tripBack) lines += '<div class="adj"><span>Paid back by travel companions</span><span class="num">−' + money(C.tripBack, 0) + '</span></div>';
   if (C.fund) lines += '<div class="adj"><span>Paid from the wishlist fund</span><span class="num">' + money(C.fund, 0) + ' not counted</span></div>';
   if (C.exclN) lines += '<div class="adj"><span>' + C.exclN + (C.exclN === 1 ? ' transaction' : ' transactions') + ' you switched off</span><span class="num">' + money(C.excl, 0) + ' not counted</span></div>';
   return '<div class="hero"><div class="heroTop"><div class="label">' + (left < 0 ? 'Over the limit' : 'Left to spend') + '</div><button class="iconbtn" data-act="limit">Limit</button></div>' +
@@ -886,6 +916,178 @@ function heatmap(key) {
   return '<section><div class="sechead"><h2>Report card</h2><span class="aside">6 months, against each month’s plan</span></div><div class="panel heatwrap"><div class="heat">' + g + '</div></div>' +
     '<div class="keyline"><span><i class="kd" style="background:var(--good)"></i>Under 90% of the envelope</span><span><i class="kd" style="background:var(--warn)"></i>90–110%</span><span><i class="kd" style="background:var(--bad)"></i>Over 110%</span><span>Savings: green when met</span></div>' +
     '<p class="muted" style="font-size:12.5px;margin:6px 2px 0">Months before you made a plan are measured against your current standard plan. Tap a month to open it.</p></section>';
+}
+
+/* ---------- trips ---------- */
+var CUR_COUNTRY = { GEL: 'Georgia', TRY: 'Turkey', QAR: 'Qatar', AED: 'UAE', BHD: 'Bahrain', KWD: 'Kuwait', OMR: 'Oman', JOD: 'Jordan', EGP: 'Egypt',
+  GBP: 'UK', MAD: 'Morocco', CHF: 'Switzerland', PLN: 'Poland', CZK: 'Czechia', HUF: 'Hungary', ALL: 'Albania', RSD: 'Serbia', BAM: 'Bosnia',
+  AZN: 'Azerbaijan', MYR: 'Malaysia', THB: 'Thailand', IDR: 'Indonesia', JPY: 'Japan', KRW: 'Korea', CAD: 'Canada', AUD: 'Australia',
+  SGD: 'Singapore', LKR: 'Sri Lanka', MVR: 'Maldives', INR: 'India', PKR: 'Pakistan', NGN: 'Nigeria', ZAR: 'South Africa', TND: 'Tunisia', LBP: 'Lebanon' };
+var HOME_ONLY = ['Bills & utilities', 'Subscriptions', 'Housing', 'Savings & investing', 'Installments', 'Family & giving', 'Transfers out', 'Loans & pass-through', 'Own accounts'];
+function isOnline(x) { return /إنترنت|انترنت|online|internet|ecommerce|e-commerce/i.test(x.sms || ''); }
+function peopleOf(str) {
+  return String(str || '').split(/[,،\n]/).map(function (p) {
+    var al = p.split('/').map(function (a) { return a.trim(); }).filter(function (a) { return a.length >= 2; });
+    return al.length ? { name: al[0], keys: al.map(foldS) } : null;
+  }).filter(Boolean);
+}
+function isPerson(merchant, ppl) { var m = foldS(merchant); return ppl.some(function (p) { return p.keys.some(function (k) { return m.indexOf(k) >= 0; }); }); }
+function countryOf(txs) {
+  var c = {};
+  txs.forEach(function (x) {
+    var m = (x.sms || '').match(/(?:country|دول[ةه])\s*[:：]\s*([^\n]+)/i), n = m ? m[1].trim() : '';
+    if (!n && x.fxCur && x.fxCur !== 'EUR' && x.fxCur !== 'USD') n = CUR_COUNTRY[x.fxCur] || '';
+    if (n) c[n] = (c[n] || 0) + 1;
+  });
+  var best = Object.keys(c).sort(function (a, b) { return c[b] - c[a]; })[0];
+  if (best) return best;
+  var cur = {}; txs.forEach(function (x) { if (x.fxCur) cur[x.fxCur] = (cur[x.fxCur] || 0) + 1; });
+  var top = Object.keys(cur).sort(function (a, b) { return cur[b] - cur[a]; })[0];
+  return top === 'EUR' ? 'Europe' : top === 'USD' ? 'USA' : (CUR_COUNTRY[top] || 'Trip');
+}
+/* Trips you haven't saved yet: 3+ foreign in-person card payments, with no gap longer than 4 days. */
+function detectTrips() {
+  var fx = S.data.tx.filter(function (x) { return x.direction === 'out' && x.fxCur && !isOnline(x); }).sort(function (a, b) { return a.date < b.date ? -1 : 1; });
+  var cl = [];
+  fx.forEach(function (x) { var c = cl[cl.length - 1]; if (c && dayDiff(c.end, x.date) <= 4) { c.end = x.date; c.tx.push(x); } else cl.push({ start: x.date, end: x.date, tx: [x] }); });
+  return cl.filter(function (c) {
+    return c.tx.length >= 3 && !S.data.trips.some(function (t) { return t.start <= c.end && t.end >= c.start; });
+  }).map(function (c) {
+    c.country = countryOf(c.tx); c.total = c.tx.reduce(function (a, x) { return a + x.amount; }, 0);
+    c.name = c.country + ' · ' + MON[+c.start.slice(5, 7) - 1] + ' ' + c.start.slice(0, 4);
+    return c;
+  }).reverse();
+}
+function tripStats(t) {
+  var txs = (S.tripTx[t.id] || []).slice().sort(function (a, b) { return (a.date + a.received) < (b.date + b.received) ? -1 : 1; });
+  var ppl = peopleOf(t.people), st = { txs: txs, ppl: ppl, out: 0, back: 0, backPeople: 0, sent: 0, sharedPaid: 0, byCat: {}, phase: { before: 0, during: 0, after: 0 }, cur: {} };
+  txs.forEach(function (x) {
+    var ph = x.date < t.start ? 'before' : x.date > t.end ? 'after' : 'during', person = ppl.length && isPerson(x.merchant, ppl);
+    if (x.direction === 'in') { st.back += x.amount; if (person) st.backPeople += x.amount; return; }
+    st.out += x.amount; st.phase[ph] += x.amount;
+    var c = person ? 'Settling up' : x.category === 'Travel' ? 'Flights & hotels' : x.category;
+    if (person) st.sent += x.amount;
+    st.byCat[c] = (st.byCat[c] || 0) + x.amount;
+    if (x.shared && !person) st.sharedPaid += x.amount;
+    if (x.fxCur) { var k = st.cur[x.fxCur] || (st.cur[x.fxCur] = { f: 0, s: 0 }); k.f += x.fxAmt; k.s += x.amount; }
+  });
+  st.days = dayDiff(t.start, t.end) + 1;
+  st.cost = st.out - st.back;
+  st.n = 1 + ppl.length;
+  st.fair = (st.sharedPaid + t.otherPaid) / st.n;
+  st.owed = ppl.length ? st.sharedPaid - st.fair - st.backPeople + st.sent : 0;   // > 0: they owe you
+  return st;
+}
+function settleText(t, st) {
+  if (!st.ppl.length) return '';
+  var names = st.ppl.map(function (p) { return p.name; }), who = names.length === 1 ? names[0] : names.slice(0, -1).join(', ') + ' and ' + names[names.length - 1];
+  if (!st.sharedPaid && !t.otherPaid) return 'Mark what you shared to see who owes whom';
+  if (Math.abs(st.owed) < 1) return 'All square with ' + who;
+  if (st.owed > 0) return who + (names.length === 1 ? ' owes' : ' owe') + ' you ' + money(st.owed, 0) + (names.length > 1 ? ' (' + money(st.owed / names.length, 0) + ' each)' : '');
+  return 'You owe ' + who + ' ' + money(-st.owed, 0);
+}
+function tripSuggestions(t) {
+  var ppl = peopleOf(t.people), out = [];
+  S.data.tx.forEach(function (x) {
+    if (x.trip || x.category === 'Own accounts') return;
+    var why = '';
+    if (ppl.length && x.date >= t.start && dayDiff(t.end, x.date) <= 45 && isPerson(x.merchant, ppl)) why = x.direction === 'in' ? 'From your companion' : 'To your companion';
+    else if (x.direction !== 'out') return;
+    else if (x.category === 'Travel' && x.date < t.start && dayDiff(x.date, t.start) <= 120) why = 'Booked before';
+    else if (x.date >= t.start && x.date <= t.end && x.fxCur) why = 'Foreign, during the trip';
+    else if (x.date >= t.start && x.date <= t.end && !isOnline(x) && HOME_ONLY.indexOf(x.category) < 0) why = 'In riyals, during the trip';
+    else if (x.category === 'Travel' && x.date > t.end && dayDiff(t.end, x.date) <= 3) why = 'Right after';
+    if (why) out.push({ x: x, why: why });
+  });
+  return out.sort(function (a, b) { return a.x.date < b.x.date ? -1 : 1; });
+}
+
+function tripsView() {
+  var det = detectTrips(), trips = S.data.trips.slice().sort(function (a, b) { return a.start < b.start ? 1 : -1; }), h = '';
+  if (!trips.length) h += '<div class="hero"><div class="label">Trips</div><p style="margin:8px 0 4px;font-size:15px">See what a trip really cost you: bookings before, everything during, and what friends paid you back after. Shared costs are split so you can see who owes whom until it’s even.</p></div>';
+  det.forEach(function (c, i) {
+    h += '<button class="banner demo" data-act="tripadd" data-i="' + i + '"><span><b>Looks like you were in ' + esc(c.country) + ', ' + shortDay(c.start) + '–' + shortDay(c.end) + ' ' + c.end.slice(0, 4) + '.</b> ' + c.tx.length + ' card payments abroad, ' + money(c.total, 0) + ' SAR.</span><span class="go" style="color:var(--good)">Add trip</span></button>';
+  });
+  if (trips.length) {
+    var yr = today().slice(0, 4), yrT = trips.filter(function (t) { return t.start.slice(0, 4) === yr; });
+    var yrCost = yrT.reduce(function (a, t) { return a + tripStats(t).cost; }, 0);
+    h += '<section><div class="sechead"><h2>Your trips</h2><span class="aside">' + (yrT.length ? yr + ': ' + yrT.length + (yrT.length === 1 ? ' trip · ' : ' trips · ') + money(yrCost, 0) + ' SAR' : '') + '</span></div><div class="panel">' +
+      trips.map(function (t) {
+        var st = tripStats(t), stl = settleText(t, st);
+        return '<button class="brow" data-act="trip" data-id="' + esc(t.id) + '"><div class="l1"><span class="nm" dir="auto">' + esc(t.name) + '</span><span class="amt"><b>' + money(st.cost, 0) + '</b> SAR</span></div>' +
+          '<div class="l3"><span>' + shortDay(t.start) + ' – ' + shortDay(t.end) + ' ' + t.end.slice(0, 4) + ' · ' + st.days + (st.days === 1 ? ' day' : ' days') + ' · ' + money(st.cost / st.days, 0) + ' a day</span><span>' + (stl ? esc(stl) : '') + '</span></div></button>';
+      }).join('') + '</div></section>';
+  }
+  h += '<div class="foot" style="margin-top:12px"><button data-act="tripnew">+ Add a trip</button></div>';
+  h += '<p class="muted" style="font-size:12.5px;margin:10px 2px 0">While a trip is on, new foreign card payments and travel bookings join it by themselves, and so do transfers to or from the people you list, up to 45 days after. In your budget plan, everything on a trip counts under Travel, minus what you were paid back.</p>';
+  return h;
+}
+
+function tripSheet(id) {
+  var t = S.tripById[id];
+  if (!t) return closeSheet();
+  var st = tripStats(t), stl = settleText(t, st), sug = tripSuggestions(t), cats = Object.keys(st.byCat).sort(function (a, b) { return st.byCat[b] - st.byCat[a]; });
+  var maxC = cats.length ? st.byCat[cats[0]] : 1;
+  var html = '<div class="muted" style="font-size:14px">' + shortDay(t.start) + ' – ' + shortDay(t.end) + ' ' + t.end.slice(0, 4) + ' · ' + st.days + ' days' + (st.ppl.length ? ' · with ' + esc(st.ppl.map(function (p) { return p.name; }).join(', ')) : '') + '</div>' +
+    '<div class="big" style="font:600 38px/1.1 var(--font-display);margin:8px 0 2px">' + money(st.cost, 0) + '<span class="cur">SAR</span></div><div class="muted" style="font-size:13.5px">what the trip really cost you</div>' +
+    '<div class="tripstat"><div><div class="k">You paid</div><div class="v">' + money(st.out, 0) + '</div></div><div><div class="k">Paid back</div><div class="v">' + money(st.back, 0) + '</div></div><div><div class="k">A day</div><div class="v">' + money(st.cost / st.days, 0) + '</div></div></div>';
+  if (st.ppl.length) {
+    html += '<div class="settle' + (st.owed < -0.5 ? ' owe' : '') + '"><b class="big">' + esc(stl) + '</b>' +
+      (st.sharedPaid || t.otherPaid ? 'Shared costs: you paid ' + money(st.sharedPaid, 0) + ', they paid ' + money(t.otherPaid, 0) + '. Fair share each: ' + money(st.fair, 0) + '. ' + (st.backPeople ? 'Paid back to you so far: ' + money(st.backPeople, 0) + '. ' : '') + (st.sent ? 'You sent them ' + money(st.sent, 0) + '.' : '') : 'Tap “shared” on what you split, and add what they paid for shared things in Edit.') +
+      '<div class="qbtns" style="margin-top:8px"><button type="button" id="t-allshared">Mark everything during the trip as shared</button><button type="button" id="t-noshared">Clear shared</button></div></div>';
+  }
+  html += '<div class="h4">Where it went</div><div class="panel" style="padding:2px 14px 10px">' + cats.map(function (c) {
+    return '<div style="padding-top:9px"><div class="adj" style="padding:0"><span>' + esc(c) + '</span><span class="num">' + money(st.byCat[c], 0) + '</span></div><div class="track"><i style="width:' + (st.byCat[c] / maxC * 100) + '%"></i></div></div>';
+  }).join('') + '</div>' +
+    '<div class="adj" style="padding:8px 2px 0"><span>Before ' + money(st.phase.before, 0) + ' · During ' + money(st.phase.during, 0) + ' · After ' + money(st.phase.after, 0) + '</span></div>' +
+    (Object.keys(st.cur).length ? '<div class="adj" style="padding:4px 2px 0"><span>' + Object.keys(st.cur).map(function (c) { var k = st.cur[c]; return esc(c) + ' ' + money(k.f, 2) + ' → ' + money(k.s, 0) + ' SAR (' + (Math.round(k.s / k.f * 1000) / 1000) + ')'; }).join(' · ') + '</span></div>' : '');
+  function row(x, inTrip, why) {
+    var person = st.ppl.length && isPerson(x.merchant, st.ppl), sh = '';
+    if (inTrip && st.ppl.length && x.direction === 'out' && !person) sh = '<button class="chipbtn t-sh' + (x.shared ? ' on' : '') + '" data-id="' + esc(x.id) + '">' + (x.shared ? 'shared' : 'mine') + '</button>';
+    return '<div class="trx"><span class="mid"><b dir="auto">' + esc(x.merchant) + '</b><small>' + dayLabel(x.date) + ' ' + x.date.slice(0, 4) + ' · ' + esc(why || x.category) + (x.fxCur ? ' · ' + esc(x.fxCur) + ' ' + money(x.fxAmt, 2) : '') + '</small></span>' + sh +
+      '<span class="num" style="color:' + (x.direction === 'in' ? 'var(--good)' : 'var(--ink)') + '">' + (x.direction === 'in' ? '+' : '−') + money(x.amount, 2) + '</span>' +
+      (inTrip ? '<button class="xbtn t-rm" data-id="' + esc(x.id) + '" aria-label="Remove from trip">×</button>' : '<button class="chipbtn t-add" data-id="' + esc(x.id) + '">Add</button>') + '</div>';
+  }
+  html += '<div class="h4">On this trip · ' + st.txs.length + '</div><div class="panel" style="padding:0 12px">' + (st.txs.length ? st.txs.map(function (x) { return row(x, true); }).join('') : '<div class="empty">Nothing yet. Add from the suggestions below.</div>') + '</div>';
+  if (sug.length) html += '<div class="h4">Might belong here · ' + sug.length + '</div><div class="qbtns"><button type="button" id="t-addall">Add all ' + sug.length + '</button></div><div class="panel" style="padding:0 12px">' + sug.map(function (g) { return row(g.x, false, g.why); }).join('') + '</div>';
+  if (!st.ppl.length) html += '<p class="muted" style="font-size:13px;margin:12px 2px 0">Travelled with someone? Add them in Edit to find their paybacks and split shared costs.</p>';
+  html += '<div class="btns" style="margin-top:18px"><button class="btn ghost" id="t-edit">Edit trip</button><button class="btn danger" id="t-del">Delete trip</button></div>';
+  openSheet(t.name, html, function (r) {
+    function save(set, btn, msg) { if (btn) busy(btn, true); api('apiSaveTrip', { id: t.id }, set).then(function (d) { setData(d); if (msg) toast(msg); tripSheet(id); }).catch(function (e) { if (btn) busy(btn, false); fail(e); }); }
+    r.querySelectorAll('.t-sh').forEach(function (b) { b.onclick = function () { var o = {}; o[b.dataset.id] = b.classList.contains('on') ? 0 : 1; save({ shared: o }, b); }; });
+    r.querySelectorAll('.t-rm').forEach(function (b) { b.onclick = function () { save({ remove: [b.dataset.id] }, b); }; });
+    r.querySelectorAll('.t-add').forEach(function (b) { b.onclick = function () { save({ add: [b.dataset.id] }, b); }; });
+    var aa = $('#t-addall', r); if (aa) aa.onclick = function () { save({ add: sug.map(function (g) { return g.x.id; }) }, aa, 'Added ' + sug.length); };
+    var as = $('#t-allshared', r); if (as) as.onclick = function () { var o = {}; st.txs.forEach(function (x) { if (x.direction === 'out' && x.date >= t.start && x.date <= t.end && !isPerson(x.merchant, st.ppl)) o[x.id] = 1; }); save({ shared: o }, as); };
+    var ns = $('#t-noshared', r); if (ns) ns.onclick = function () { var o = {}; st.txs.forEach(function (x) { o[x.id] = 0; }); save({ shared: o }, ns); };
+    $('#t-edit', r).onclick = function () { tripEdit(t); };
+    var del = $('#t-del', r), armed = false;
+    del.onclick = function () { if (!armed) { armed = true; del.classList.add('arm'); del.textContent = 'Tap again to delete'; return; } apply(api('apiDeleteTrip', t.id), del, 'Trip deleted'); };
+  }, true);
+}
+
+function tripEdit(t, auto) {
+  t = t || {};
+  var html = '<label class="field"><span>Name</span><input class="inp" id="te-name" dir="auto" value="' + esc(t.name || '') + '" placeholder="e.g. Georgia with Siraj"></label>' +
+    '<div class="row2"><label class="field"><span>First day</span><input class="inp" id="te-s" type="date" value="' + esc(t.start || today()) + '"></label><label class="field"><span>Last day</span><input class="inp" id="te-e" type="date" value="' + esc(t.end || today()) + '"></label></div>' +
+    '<label class="field"><span>Who went with you</span><input class="inp" id="te-p" dir="auto" value="' + esc(t.people || '') + '" placeholder="Siraj / سراج, Ali"></label>' +
+    '<div class="est">Names as they show in your bank transfers. Separate people with commas; add another spelling after a slash.</div>' +
+    '<label class="field"><span>What they paid for shared things (SAR)</span><input class="inp num" id="te-o" type="number" inputmode="decimal" value="' + (t.otherPaid || '') + '" placeholder="0"></label>' +
+    '<div class="est">Only if you split costs. Your bank can’t see what they paid, so put their total here; leave 0 if you paid for everything shared.</div>' +
+    '<label class="field"><span>Note</span><input class="inp" id="te-n" dir="auto" value="' + esc(t.note || '') + '" placeholder="Optional"></label>' +
+    '<div class="btns"><button class="btn" id="te-save">' + (t.id ? 'Save' : 'Create trip') + '</button></div>';
+  openSheet(t.id ? 'Edit trip' : 'New trip', html, function (r) {
+    $('#te-save', r).onclick = function (e) {
+      var o = { id: t.id || '', name: $('#te-name', r).value.trim(), start: $('#te-s', r).value, end: $('#te-e', r).value, people: $('#te-p', r).value, otherPaid: Number($('#te-o', r).value) || 0, note: $('#te-n', r).value };
+      if (!o.name) return toast('Give the trip a name.');
+      if (!o.start || !o.end) return toast('Pick the dates.');
+      if (o.end < o.start) { var x = o.start; o.start = o.end; o.end = x; }
+      var set = {};
+      if (!t.id) set.add = S.data.tx.filter(function (x) { return !x.trip && x.direction === 'out' && x.date >= o.start && x.date <= o.end && ((x.fxCur && !isOnline(x)) || x.category === 'Travel'); }).map(function (x) { return x.id; }).concat(auto || []);
+      busy(e.currentTarget, true);
+      api('apiSaveTrip', o, set).then(function (d) { setData(d); toast(t.id ? 'Trip saved' : 'Trip added'); tripSheet(d.tripId || t.id); }).catch(function (er) { busy(e.currentTarget, false); fail(er); });
+    };
+  });
 }
 
 /* ---------- plan editor ---------- */
@@ -1056,6 +1258,7 @@ function ledgerBody(t) {
     if (!isIn && x.excl) extra += ' · not counted';
     if (x.spread > 1) extra += ' · spread over ' + x.spread + ' months';
     if (S.wishByTx[x.id]) extra += ' · wishlist';
+    if (x.trip && S.tripById[x.trip]) extra += ' · ' + S.tripById[x.trip].name;
     body += '<button class="trow' + (S.fresh[x.id] ? ' fresh' : '') + '" data-act="tx" data-id="' + esc(x.id) + '">' +
       '<span class="ic' + (isIn ? ' in' : '') + '" dir="auto">' + esc(initials(x.merchant)) + '</span>' +
       '<span class="mid"><span class="mer" dir="auto" style="display:block">' + esc(x.merchant) + '</span><span class="meta" style="display:block">' + esc(x.category) + extra + (timeOf(x.received) && x.source === 'sms' ? ' · ' + timeOf(x.received) : '') + '<span class="src">' + src + '</span></span></span>' +
@@ -1159,6 +1362,9 @@ function txSheet(id) {
     '<label class="field"><span>Category</span><select class="inp" id="f-cat">' + catOptions(x.category, x.direction) + '</select></label>' +
     '<label class="check" id="f-rulewrap" hidden><input type="checkbox" id="f-rule" checked><span>Always file <b dir="auto">' + esc(x.merchant) + '</b> under this category, including past transactions</span></label>' +
     '<label class="field"><span>Note</span><input class="inp" id="f-note" value="' + esc(x.note) + '" placeholder="Optional"></label>' +
+    (S.data.trips.length ? '<label class="field"><span>Trip</span><select class="inp" id="f-trip"><option value="">Not part of a trip</option>' + S.data.trips.slice().sort(function (a, b) { return a.start < b.start ? 1 : -1; }).map(function (t) {
+      return '<option value="' + esc(t.id) + '"' + (x.trip === t.id ? ' selected' : '') + '>' + esc(t.name) + ' · ' + shortDay(t.start) + ' ' + t.start.slice(0, 4) + '</option>'; }).join('') + '</select></label>' +
+      '<label class="check" id="f-sharedw"' + (x.trip && x.direction === 'out' ? '' : ' hidden') + '><input type="checkbox" id="f-shared"' + (x.shared ? ' checked' : '') + '><span>Shared with my travel companions<br><small class="muted">Split equally when working out who owes whom.</small></span></label>' : '') +
     '<div id="f-limit"' + (x.direction === 'in' ? ' hidden' : '') + '><label class="check"><input type="checkbox" id="f-count"' + (x.excl ? '' : ' checked') + '><span>Count toward my monthly limit<br><small class="muted">Switch off for money you’ll get back, like paying for a friend.</small></span></label>' +
     '<label class="field"><span>Count it in</span><select class="inp" id="f-spread">' + [1, 2, 3, 4, 6, 9, 12].map(function (n) {
       return '<option value="' + n + '"' + ((x.spread || 1) === n ? ' selected' : '') + '>' + (n === 1 ? 'This month only' : 'Spread over ' + n + ' months (' + money(x.amount / n, 0) + ' a month)') + '</option>';
@@ -1167,11 +1373,13 @@ function txSheet(id) {
   openSheet('Transaction', html, function (r) {
     var cat = $('#f-cat', r);
     wireToggle(r, function (v) { cat.innerHTML = catOptions(v === 'in' ? 'Other income' : 'Other', v); $('#f-limit', r).hidden = v === 'in'; showRule(); });
+    var ftrip = $('#f-trip', r); if (ftrip) ftrip.onchange = function () { $('#f-sharedw', r).hidden = !ftrip.value || toggleVal(r) === 'in'; };
     function showRule() { $('#f-rulewrap', r).hidden = cat.value === x.category; }
     cat.addEventListener('change', showRule);
     $('#f-save', r).onclick = function (e) {
       var patch = { merchant: $('#f-mer', r).value, amount: $('#f-amt', r).value, date: $('#f-date', r).value, direction: toggleVal(r), category: cat.value, note: $('#f-note', r).value,
         excl: !$('#f-count', r).checked, spread: Number($('#f-spread', r).value) || 1 };
+      if ($('#f-trip', r)) { patch.trip = $('#f-trip', r).value; patch.shared = !!(patch.trip && $('#f-shared', r).checked); }
       if (!(Number(patch.amount) > 0)) return toast('Enter an amount above zero.');
       apply(api('apiUpdateTx', id, patch, cat.value !== x.category && $('#f-rule', r).checked), e.currentTarget, 'Saved');
     };
@@ -1777,6 +1985,9 @@ document.addEventListener('click', function (e) {
   else if (a === 'fund') fundSheet();
   else if (a === 'view') { S.view = el.dataset.v; render(); window.scrollTo(0, 0); }
   else if (a === 'planedit') planEditor(el.dataset.fill);
+  else if (a === 'trip') tripSheet(el.dataset.id);
+  else if (a === 'tripnew') tripEdit(null);
+  else if (a === 'tripadd') { var c = detectTrips()[+el.dataset.i]; if (c) tripEdit({ name: c.name, start: c.start, end: c.end }, c.tx.map(function (x) { return x.id; })); }
   else if (a === 'gomonth') { S.period = el.dataset.p; render(); window.scrollTo(0, 0); }
   else if (a === 'planlimit') { busy(el, true); api('apiSaveSettings', { limit: Number(el.dataset.v) }).then(function (d) { setData(d); toast('Monthly limit set to ' + money(Number(el.dataset.v), 0)); }).catch(function (er) { busy(el, false); fail(er); }); }
 });
@@ -1828,6 +2039,14 @@ function demoApi(fn, args) {
     if (pl.matchLimit) { d.settings.limit = pl.matchLimit; if (!d.settings.limitStart) d.settings.limitStart = pl.planStart; }
   }
   if (fn === 'apiResetMonthPlan') d.plans = d.plans.filter(function (r) { return r.period !== args[0]; });
+  if (fn === 'apiSaveTrip') {
+    var tr = args[0], st2 = args[1] || {}, ex = null; d.trips.forEach(function (x) { if (x.id === tr.id) ex = x; });
+    if (ex) Object.keys(tr).forEach(function (k2) { if (tr[k2] !== undefined && k2 !== 'id') ex[k2] = tr[k2]; }); else { ex = Object.assign({ people: '', otherPaid: 0, note: '' }, tr, { id: 'v' + Date.now() }); d.trips.push(ex); }
+    var add = {}, rem = {}; (st2.add || []).forEach(function (i) { add[i] = 1; }); (st2.remove || []).forEach(function (i) { rem[i] = 1; });
+    d.tx.forEach(function (x) { if (add[x.id]) x.trip = ex.id; if (rem[x.id]) { delete x.trip; delete x.shared; } if (st2.shared && x.id in st2.shared && x.trip === ex.id) { if (st2.shared[x.id]) x.shared = 1; else delete x.shared; } });
+    d.tripId = ex.id;
+  }
+  if (fn === 'apiDeleteTrip') { d.trips = d.trips.filter(function (x) { return x.id !== args[0]; }); d.tx.forEach(function (x) { if (x.trip === args[0]) { delete x.trip; delete x.shared; } }); }
   if (fn === 'apiSetStartDay') d.settings.startDay = args[0];
   if (fn === 'apiSaveSettings') { var st = args[0]; ['limit', 'big', 'startDay', 'fundSeed'].forEach(function (k) { if (st[k] !== undefined) d.settings[k] = +st[k]; }); if (st.limit === 0) d.settings.limitStart = ''; else if (st.limit && !d.settings.limitStart) d.settings.limitStart = st.limitStart; }
   if (fn === 'apiCloseMonth') { d.months = d.months.filter(function (r) { return r.period !== args[0].period; }); d.months.push(args[0]); }
@@ -1887,14 +2106,14 @@ function buildDemo() {
     wishes: [{ id: 'w1', name: 'iPad Pro', price: 4800, priority: 1, note: '', status: 'want', txId: '', fromFund: 0, spread: 1, boughtAt: '', added: '2026-10-01' },
       { id: 'w2', name: 'Padel racket', price: 950, priority: 2, note: '', status: 'want', txId: '', fromFund: 0, spread: 1, boughtAt: '', added: '2026-10-05' }],
     rules: [{ keyword: 'jahez', category: 'Food & dining' }, { keyword: 'barn', category: 'Coffee' }, { keyword: 'panda', category: 'Groceries' }],
-    budgets: { 'Food & dining': 1200, 'Coffee': 450, 'Groceries': 1500, 'Shopping': 800, 'Transport & fuel': 500, 'Savings & investing': 3000 }, budgetRoll: { 'Shopping': 1 }, plans: [],
+    budgets: { 'Food & dining': 1200, 'Coffee': 450, 'Groceries': 1500, 'Shopping': 800, 'Transport & fuel': 500, 'Savings & investing': 3000 }, budgetRoll: { 'Shopping': 1 }, plans: [], trips: [],
     goals: [{ id: 'g1', name: 'Travel fund', target: 8000, saved: 3200 }, { id: 'g2', name: 'Emergency fund', target: 30000, saved: 12400 }],
     categories: [{ name: 'Food & dining', kind: 'expense' }, { name: 'Coffee', kind: 'expense' }, { name: 'Groceries', kind: 'expense' }, { name: 'Transport & fuel', kind: 'expense' },
       { name: 'Bills & utilities', kind: 'expense' }, { name: 'Subscriptions', kind: 'expense' }, { name: 'Shopping', kind: 'expense' }, { name: 'Health & fitness', kind: 'expense' },
       { name: 'Housing', kind: 'expense' }, { name: 'Travel', kind: 'expense' }, { name: 'Government & fees', kind: 'expense' }, { name: 'Family & giving', kind: 'expense' },
       { name: 'Transfers out', kind: 'expense' }, { name: 'Cash withdrawal', kind: 'expense' }, { name: 'Other', kind: 'expense' }, { name: 'Installments', kind: 'debt' },
       { name: 'Savings & investing', kind: 'savings' }, { name: 'Salary', kind: 'income' }, { name: 'Refund', kind: 'income' }, { name: 'Other income', kind: 'income' }, { name: 'Own accounts', kind: 'ignore' }],
-    settings: { startDay: 27, limit: 6000, limitStart: '', big: 500, fundSeed: 1200, parserVersion: '3', parsedWith: '3', planIncome: 0, planStart: '' },
+    settings: { startDay: 27, limit: 6000, limitStart: '', big: 500, fundSeed: 1200, parserVersion: '4', parsedWith: '4', planIncome: 0, planStart: '' },
     last: { at: iso(now, 14, 22), from: 'AlRajhiBank', status: 'tx' },
     sheetUrl: '',
     now: iso(now, 15, 40)
