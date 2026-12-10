@@ -75,7 +75,7 @@ button{cursor:pointer}
 .banner b{font-weight:600}
 .banner .go{margin-left:auto;font-size:13px;font-weight:600;color:var(--warn)}
 .banner.demo{background:var(--accent-soft)}
-.badge{display:inline-grid;place-items:center;min-width:24px;height:24px;border-radius:999px;background:var(--warn);color:var(--surface);font:600 13px/1 var(--font-body);padding:0 7px}
+.badge{flex:none;display:inline-grid;place-items:center;min-width:24px;height:24px;border-radius:999px;background:var(--warn);color:var(--surface);font:600 13px/1 var(--font-body);padding:0 7px}
 
 /* hero */
 .hero{background:var(--surface);border-radius:var(--r);padding:20px 18px 18px;border:1px solid var(--line)}
@@ -113,7 +113,7 @@ section{margin-top:26px}
 .track.over i{background:var(--bad)}
 .track.save i{background:var(--c-save)}
 .brow .l3{display:flex;justify-content:space-between;margin-top:5px;font-size:12px;color:var(--ink-3)}
-.pill{display:inline-block;font-size:11.5px;font-weight:600;border-radius:999px;padding:1px 8px}
+.pill{display:inline-block;white-space:nowrap;font-size:11.5px;font-weight:600;border-radius:999px;padding:1px 8px}
 .pill.bad{background:var(--bad-soft);color:var(--bad)}
 .pill.warn{background:var(--warn-soft);color:var(--warn)}
 .pill.ok{background:var(--accent-soft);color:var(--good)}
@@ -228,6 +228,48 @@ kbd{font:500 12px var(--font-mono);background:var(--surface-2);border-radius:4px
 .prog{height:8px;border-radius:4px;background:var(--surface-2);overflow:hidden;margin:10px 0 6px}
 .prog i{display:block;height:100%;width:0;background:var(--accent);transition:width .3s}
 
+/* limit, highlights, search, wishlist */
+.heroTop{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.heroTop .iconbtn{padding:5px 11px;font-size:12.5px}
+.safe{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;font-size:14px;color:var(--ink-2)}
+.safe b{font:600 18px/1.2 var(--font-mono);color:var(--ink);font-variant-numeric:tabular-nums}
+.meter{position:relative;height:12px;border-radius:6px;background:var(--surface-2);margin:16px 0 14px;overflow:hidden}
+.meter i{position:absolute;left:0;top:0;bottom:0;background:var(--c-out);border-radius:6px}
+.meter.over i{background:var(--bad)}
+.meter b{position:absolute;top:0;bottom:0;width:2px;background:var(--ink);opacity:.45}
+.adj{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:var(--ink-2);padding-top:6px}
+.adj .num{white-space:nowrap}
+.trow .val.above{color:var(--warn)}
+.trow .val.big{color:var(--bad)}
+.trow .val.off{color:var(--ink-3);text-decoration:line-through;text-decoration-thickness:1px}
+.flag{display:inline-block;font:600 10px/1 var(--font-body);letter-spacing:.04em;border-radius:4px;padding:3px 5px;margin-left:6px;vertical-align:1px;background:var(--bad-soft);color:var(--bad)}
+.keyline{display:flex;gap:6px 14px;flex-wrap:wrap;font-size:12px;color:var(--ink-3);padding:8px 2px 0}
+.keyline span{display:inline-flex;align-items:center;gap:6px}
+.kd{width:8px;height:8px;border-radius:50%;flex:none}
+.search{margin-bottom:10px;font-size:15px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.chip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 12px;font-size:13px;color:var(--ink-2)}
+.chip.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:500}
+.est{font-size:12.5px;color:var(--ink-2);margin:-4px 0 10px}
+.opt{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:var(--r-sm);padding:11px 12px;margin-bottom:8px;cursor:pointer;font-size:14.5px}
+.opt input{margin-top:2px;accent-color:var(--accent);width:18px;height:18px;flex:none}
+.opt.on{border-color:var(--accent);background:var(--accent-soft)}
+.opt small{display:block;color:var(--ink-3);font-size:12.5px;margin-top:2px}
+.opt select{border:1px solid var(--line);background:var(--surface);border-radius:6px;padding:2px 6px;font-size:14px}
+.kv{display:flex;justify-content:space-between;gap:12px;padding:8px 0;font-size:14px;border-top:1px solid var(--line)}
+.kv:first-child{border-top:0}
+.kv .num{white-space:nowrap}
+.kv.tot{font-weight:600}
+.plan{border:1px solid var(--line);border-radius:var(--r-sm);padding:10px 12px;margin:8px 0;font-size:14px}
+.plan .pl{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:5px 0}
+.prio{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:8px;vertical-align:1px}
+.p1{background:var(--bad)} .p2{background:var(--warn)} .p3{background:var(--ink-3)}
+.h4{margin:20px 0 6px;font:600 15px var(--font-display)}
+.cand{display:flex;gap:10px;align-items:center;padding:9px 0;border-top:1px solid var(--line);font-size:14px;cursor:pointer}
+.cand:first-child{border-top:0}
+.cand input{accent-color:var(--accent);width:18px;height:18px;flex:none}
+.cand .mid{flex:1;min-width:0}
+
 #toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--surface);padding:10px 16px;border-radius:999px;font-size:14px;z-index:40;max-width:calc(100% - 32px);text-align:center}
 .loading{padding:80px 0;text-align:center;color:var(--ink-3)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -265,7 +307,7 @@ function readCfg() {
 }
 function scriptId() { var m = /\/s\/([^\/]+)\/(?:exec|dev)/.exec(BOOT.url || ''); return m ? m[1] : ''; }
 function appLink() { var id = scriptId(); return BOOT.app && id ? BOOT.app + '#s=' + encodeURIComponent(id) + '&k=' + encodeURIComponent(BOOT.key) : ''; }
-var S = { data: null, period: null, filter: 'all', shown: 60, ruleQuery: '', seen: null, fresh: {} };
+var S = { data: null, period: null, filter: 'all', shown: 60, ruleQuery: '', seen: null, fresh: {}, q: '', rvTab: '', rvShown: 15 };
 var MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 var DOW = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
 var nf2 = new Intl.NumberFormat('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -290,43 +332,80 @@ function api(fn) {
 }
 function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
 function money(n, dp) { return (dp === 0 ? nf0 : nf2).format(Math.abs(n || 0)); }
+function smoney(n, dp) { return (n < 0 && Math.abs(n) >= (dp === 0 ? 0.5 : 0.005) ? '−' : '') + money(n, dp); }
 function pad(n) { return String(n).padStart(2, '0'); }
 function $(sel, root) { return (root || document).querySelector(sel); }
-function toast(msg) {
+function toast(msg, ms) {
   var t = $('#toast'); t.textContent = msg; t.hidden = false;
-  clearTimeout(toast._t); toast._t = setTimeout(function () { t.hidden = true; }, 2600);
+  clearTimeout(toast._t); toast._t = setTimeout(function () { t.hidden = true; }, ms || 2600);
 }
 function fail(e) { toast((e && e.message) ? e.message.replace(/^Error:\s*/, '') : 'Something went wrong. Try again.'); }
 
 /* ---------- money logic ---------- */
 function startDay() { return (S.data && S.data.settings && S.data.settings.startDay) || 27; }
+function setting(k) { return (S.data && S.data.settings && Number(S.data.settings[k])) || 0; }
 function today() { return S.data && S.data.now ? S.data.now.slice(0, 10) : new Date().toISOString().slice(0, 10); }
-function periodOf(d) {
-  var y = +d.slice(0, 4), m = +d.slice(5, 7), day = +d.slice(8, 10), s = startDay();
-  if (s > 1 && day >= s) { m++; if (m > 12) { m = 1; y++; } }
-  return y + '-' + pad(m);
-}
 function shift(key, n) {
   var y = +key.slice(0, 4), m = +key.slice(5, 7) + n;
   while (m > 12) { m -= 12; y++; } while (m < 1) { m += 12; y--; }
   return y + '-' + pad(m);
 }
-function periodName(key) { return MON[+key.slice(5, 7) - 1] + ' ' + key.slice(0, 4); }
-function periodRange(key) {
-  var s = startDay(), y = +key.slice(0, 4), m = +key.slice(5, 7);
-  if (s === 1) return '1 – ' + new Date(y, m, 0).getDate() + ' ' + MON[m - 1];
-  var pm = m - 1; if (pm < 1) pm = 12;
-  return s + ' ' + MON[pm - 1] + ' – ' + (s - 1) + ' ' + MON[m - 1];
+function monthsBetween(a, b) { return (+b.slice(0, 4) - +a.slice(0, 4)) * 12 + (+b.slice(5, 7) - +a.slice(5, 7)); }
+function utc(d) { return Date.UTC(+d.slice(0, 4), +d.slice(5, 7) - 1, +d.slice(8, 10)); }
+function addDays(d, n) { return new Date(utc(d) + n * 864e5).toISOString().slice(0, 10); }
+function dayDiff(a, b) { return Math.round((utc(b) - utc(a)) / 864e5); }
+function daysInMonth(key) { return new Date(Date.UTC(+key.slice(0, 4), +key.slice(5, 7), 0)).getUTCDate(); }
+/* A budget month starts the day the salary text lands (looked for from the 18th to the 8th).
+   Without a salary text it starts on the set day. Months are named after the month they mostly cover. */
+function periodStart(key) {
+  var c = S.startCache || (S.startCache = {});
+  if (c[key]) return c[key];
+  var sd = startDay(), prev = shift(key, -1), res = '';
+  if (sd > 1) {
+    var lo = prev + '-18', hi = key + '-08', sal = S.sal || [];
+    var win = sal.filter(function (x) { return x.d >= lo && x.d <= hi; });
+    if (win.length) {
+      var lo2 = addDays(lo, -45), hi2 = addDays(hi, 45), ref = 0;
+      sal.forEach(function (x) { if (x.d >= lo2 && x.d <= hi2 && x.a > ref) ref = x.a; });
+      for (var i = 0; i < win.length; i++) if (win[i].a >= ref * 0.5) { res = win[i].d; break; }
+    }
+    if (!res) res = prev + '-' + pad(Math.min(sd, daysInMonth(prev)));
+  } else res = key + '-01';
+  return (c[key] = res);
 }
+function periodEnd(key) { return addDays(periodStart(shift(key, 1)), -1); }
+function periodOf(d) {
+  var key = d.slice(0, 7), nx = shift(key, 1);
+  if (d >= periodStart(nx)) return nx;
+  if (d < periodStart(key)) return shift(key, -1);
+  return key;
+}
+function periodName(key) { return MON[+key.slice(5, 7) - 1] + ' ' + key.slice(0, 4); }
+function monthName(key) { return ['January','February','March','April','May','June','July','August','September','October','November','December'][+key.slice(5, 7) - 1]; }
+function shortDay(d) { return (+d.slice(8, 10)) + ' ' + MON[+d.slice(5, 7) - 1]; }
+function periodRange(key) { return shortDay(periodStart(key)) + ' – ' + shortDay(periodEnd(key)); }
 function kindOf(cat) {
   var list = (S.data && S.data.categories) || [];
   for (var i = 0; i < list.length; i++) if (list[i].name === cat) return list[i].kind;
   return 'expense';
 }
+/* Built once per data load: which month each transaction belongs to, salary dates, spread purchases. */
+function derive() {
+  var d = S.data;
+  d.months = d.months || []; d.wishes = d.wishes || []; d.settings = d.settings || {};
+  S.sal = d.tx.filter(function (x) { return x.direction === 'in' && x.category === 'Salary'; })
+    .map(function (x) { return { d: x.date, a: x.amount }; }).sort(function (a, b) { return a.d < b.d ? -1 : a.d > b.d ? 1 : 0; });
+  S.startCache = {}; S.perOf = {}; S.byPeriod = {}; S.spreadTx = []; S.wishByTx = {}; S.cnt = {}; S.hay = null;
+  d.tx.forEach(function (x) {
+    var p = periodOf(x.date); S.perOf[x.id] = p;
+    (S.byPeriod[p] || (S.byPeriod[p] = [])).push(x);
+    if (x.spread > 1) S.spreadTx.push(x);
+  });
+  d.wishes.forEach(function (w) { if (w.status === 'bought' && w.txId) S.wishByTx[w.txId] = w; });
+}
 function totals(key) {
   var t = { income: 0, spent: 0, saved: 0, debt: 0, byCat: {}, list: [] };
-  S.data.tx.forEach(function (x) {
-    if (periodOf(x.date) !== key) return;
+  (S.byPeriod[key] || []).forEach(function (x) {
     t.list.push(x);
     var k = kindOf(x.category);
     if (k === 'ignore') return;
@@ -337,6 +416,89 @@ function totals(key) {
   });
   t.left = t.income - t.spent - t.saved;
   return t;
+}
+
+/* ---------- monthly limit ("banking", like calories) ---------- */
+function limitOn() { return setting('limit') > 0 && !!(S.data.settings.limitStart); }
+function countsToLimit(x) {
+  if (x.direction !== 'out' || x.excl) return false;
+  var k = kindOf(x.category); return k === 'expense' || k === 'debt';
+}
+function fundPart(x) { var w = S.wishByTx[x.id]; return w ? Math.min(w.fromFund || 0, x.amount) : 0; }
+/* What counts against the limit in a month: all spending, minus what you switched off, minus what the
+   wishlist fund paid. A purchase spread over n months counts 1/n in each of them. */
+function counted(key) {
+  if (S.cnt[key]) return S.cnt[key];
+  var r = { total: 0, spread: [], excl: 0, exclN: 0, n: 0, sum: 0, fund: 0 };
+  (S.byPeriod[key] || []).forEach(function (x) {
+    if (x.direction === 'out' && x.excl) { r.excl += x.amount; r.exclN++; }
+    if (!countsToLimit(x)) return;
+    r.n++; r.sum += x.amount;
+    if (x.spread > 1) return;
+    var f = fundPart(x); r.fund += f; r.total += x.amount - f;
+  });
+  S.spreadTx.forEach(function (x) {
+    if (!countsToLimit(x)) return;
+    var i = monthsBetween(S.perOf[x.id], key);
+    if (i < 0 || i >= x.spread) return;
+    var share = (x.amount - fundPart(x)) / x.spread;
+    r.total += share; r.spread.push({ x: x, share: share, i: i + 1, n: x.spread });
+  });
+  r.avg = r.n ? r.sum / r.n : 0;
+  return (S.cnt[key] = r);
+}
+/* The limit for a month: your monthly limit plus or minus what earlier months passed on. */
+function allowance(key) {
+  var L = setting('limit'), adj = [], sum = 0;
+  S.data.months.forEach(function (r) {
+    var gap = monthsBetween(r.period, key), v = 0, n = 1;
+    if (gap < 1) return;
+    if (r.decision === 'next' && gap === 1) v = r.result;
+    else if (r.decision === 'spread' && r.months > 0 && gap <= r.months) { v = r.result / r.months; n = r.months; }
+    if (v) { adj.push({ from: r.period, v: v, i: gap, n: n }); sum += v; }
+  });
+  return { base: L, adj: adj, total: L + sum };
+}
+function fundLog() {
+  var log = [], seed = setting('fundSeed');
+  if (seed) log.push({ what: 'Starting amount', v: seed });
+  S.data.months.forEach(function (r) { if (r.decision === 'fund' && r.result) log.push({ what: (r.result > 0 ? 'Left over in ' : 'Covered overspend in ') + periodName(r.period), v: r.result, at: r.period }); });
+  S.data.wishes.forEach(function (w) { if (w.status === 'bought' && w.fromFund) log.push({ what: 'Bought ' + w.name, v: -w.fromFund, at: w.boughtAt }); });
+  return log;
+}
+function fundBalance() { return fundLog().reduce(function (s, e) { return s + e.v; }, 0); }
+function usualSpend() {
+  var cur = periodOf(today()), xs = [];
+  for (var i = 1; i <= 3; i++) { var k = shift(cur, -i); if ((S.byPeriod[k] || []).length) xs.push(counted(k).total); }
+  return xs.length ? xs.reduce(function (a, b) { return a + b; }, 0) / xs.length : 0;
+}
+function pendingClose() {
+  if (!limitOn()) return null;
+  var cur = periodOf(today()), done = {}, k = S.data.settings.limitStart;
+  S.data.months.forEach(function (r) { done[r.period] = 1; });
+  for (var guard = 0; k < cur && guard < 120; guard++, k = shift(k, 1)) if (!done[k]) return k;
+  return null;
+}
+function closeText(r) {
+  var a = money(Math.abs(r.result), 0) + ' SAR', nx = monthName(shift(r.period, 1));
+  if (r.decision === 'none' || !r.result) return 'Ended right on the limit.';
+  if (r.result > 0) return a + ' left, ' + (r.decision === 'next' ? 'added to ' + nx : r.decision === 'spread' ? 'spread over the next ' + r.months + ' months' : 'put in the wishlist fund') + '.';
+  return a + ' over, ' + (r.decision === 'next' ? 'taken from ' + nx : r.decision === 'spread' ? 'spread over the next ' + r.months + ' months' : 'covered from the wishlist fund') + '.';
+}
+function wishOrder(a, b) { return (a.priority - b.priority) || (a.added < b.added ? -1 : a.added > b.added ? 1 : 0); }
+/* When each wish fits, in priority order, if every month's leftover goes to the fund. */
+function plan() {
+  var L = setting('limit'), F = Math.max(0, fundBalance()), U = usualSpend(), R = L - U, cur = periodOf(today()), cum = 0, out = {};
+  S.data.wishes.filter(function (w) { return w.status !== 'bought'; }).sort(wishOrder).forEach(function (w) {
+    var before = cum; cum += w.price;
+    var p = { F: F, U: U, R: R, L: L, covered: Math.max(0, Math.min(w.price, F - before)) };
+    if (cum <= F) p.when = 0;
+    else if (L > 0 && R > 0) p.when = Math.ceil((cum - F) / R);
+    else p.when = -1;
+    p.whenKey = p.when >= 0 ? shift(cur, p.when) : '';
+    out[w.id] = p;
+  });
+  return out;
 }
 function niceMax(v) {
   if (v <= 0) return 1000;
@@ -375,15 +537,23 @@ function render() {
   var t = totals(S.period);
   var h = '';
   h += header(d, cur);
-  if (GAS && appLink()) h += '<div class="banner demo"><span>Open Masroof from its own app page to get rid of Google\u2019s banner.</span><a class="go" href="' + esc(appLink()) + '" target="_blank" rel="noopener" style="color:var(--good)">Open app</a></div>';
+  if (GAS && appLink()) h += '<div class="banner demo"><span>Open Masroof from its own app page to get rid of Google’s banner.</span><a class="go" href="' + esc(appLink()) + '" target="_blank" rel="noopener" style="color:var(--good)">Open app</a></div>';
   if (DEMO) h += '<div class="banner demo"><span>Preview with <b>example data</b>. Your real budget fills in from your bank texts once the script is deployed.</span></div>';
+  var st = d.settings || {}, stored = d.tx.length + d.review.length;
+  if (st.parserVersion && st.parsedWith !== st.parserVersion && stored) h += '<button class="banner demo" data-act="reparse"><span><b>Masroof reads bank texts better now.</b> Re-read your ' + stored.toLocaleString('en-US') + ' stored texts to fix amounts, foreign currency and categories. Your own edits stay.</span><span class="go" style="color:var(--good)">Re-read</span></button>';
+  var pc = pendingClose();
+  if (pc) {
+    var r = allowance(pc).total - counted(pc).total;
+    h += '<button class="banner" data-act="close" data-p="' + pc + '"><span><b>' + monthName(pc) + ' is done.</b> ' + (Math.abs(r) < 1 ? 'You ended right on your limit.' : money(Math.abs(r), 0) + ' SAR ' + (r > 0 ? 'left from your limit. Choose where it goes.' : 'over your limit. Choose how to settle it.')) + '</span><span class="go">Decide</span></button>';
+  }
   if (d.review.length) h += '<button class="banner" data-act="review"><span class="badge">' + d.review.length + '</span><span><b>' + (d.review.length === 1 ? '1 text needs' : d.review.length + ' texts need') + ' a look.</b> I couldn’t read ' + (d.review.length === 1 ? 'it' : 'them') + ' with confidence.</span><span class="go">Review</span></button>';
-  h += hero(t);
+  h += limitOn() && S.period >= d.settings.limitStart ? heroLimit(t, S.period) : hero(t);
   h += budgets(t);
   h += trend();
   h += ledger(t);
+  h += wishlist();
   h += goals();
-  h += '<div class="foot"><button data-act="setup">Setup &amp; rules</button><button data-act="import">Import past texts</button>' + (d.sheetUrl ? '<a href="' + esc(d.sheetUrl) + '" target="_blank" rel="noopener">Open the Google Sheet</a>' : '') + '<span>Budget month starts on day ' + startDay() + '</span></div>';
+  h += '<div class="foot"><button data-act="limit">Limit &amp; month</button><button data-act="setup">Setup &amp; rules</button><button data-act="import">Import past texts</button>' + (d.sheetUrl ? '<a href="' + esc(d.sheetUrl) + '" target="_blank" rel="noopener">Open the Google Sheet</a>' : '') + '</div>';
   $('#app').innerHTML = h;
   $('#fab').hidden = false;
   drawTrend();
@@ -418,7 +588,7 @@ function hero(t) {
   else if (t.income <= 0) sub = 'Nothing logged for this month yet.';
   else if (over) sub = 'Spending and saving are ' + money(-t.left, 0) + ' SAR over what came in.';
   else sub = Math.round(t.left / t.income * 100) + '% of this month’s money in is still unspent.';
-  return '<div class="hero"><div class="label">Left this month</div>' +
+  return '<div class="hero"><div class="heroTop"><div class="label">Left this month</div><button class="iconbtn" data-act="limit">Set a monthly limit</button></div>' +
     '<div class="big' + (t.left < 0 ? ' neg' : '') + '">' + (t.left < 0 ? '−' : '') + money(t.left, 0) + '<span class="cur">SAR</span></div>' +
     '<div class="sub">' + sub + '</div>' + bar +
     '<div class="legend">' +
@@ -428,6 +598,38 @@ function hero(t) {
     '</div>' +
     '<div class="incomeline"><span>Money in</span><span class="num">' + money(t.income, 2) + ' SAR</span></div>' +
     (t.debt > 0 ? '<div class="incomeline" style="border-top:0;margin-top:0;padding-top:4px"><span>of which installments</span><span class="num">' + money(t.debt, 2) + ' SAR</span></div>' : '') +
+    '</div>';
+}
+
+function heroLimit(t, key) {
+  var cur = periodOf(today()), isCur = key === cur, A = allowance(key), C = counted(key), left = A.total - C.total;
+  var dl = isCur ? Math.max(1, dayDiff(today(), periodEnd(key)) + 1) : 0;
+  var len = dayDiff(periodStart(key), periodEnd(key)) + 1, el = isCur ? Math.min(1, (dayDiff(periodStart(key), today()) + 1) / len) : 1;
+  var pct = A.total > 0 ? Math.min(100, C.total / A.total * 100) : (C.total > 0 ? 100 : 0);
+  var closed = null; S.data.months.forEach(function (r) { if (r.period === key) closed = r; });
+  var sub;
+  if (isCur) sub = left > 0
+    ? '<div class="safe">Safe to spend today <b>' + money(left / dl, 0) + ' SAR</b></div><div class="sub">' + dl + (dl === 1 ? ' day' : ' days') + ' until your next salary, expected ' + shortDay(addDays(periodEnd(key), 1)) + '</div>'
+    : '<div class="sub">Over your limit. When the month closes you choose how the coming months make up for it.</div>';
+  else if (closed) sub = '<div class="sub">' + esc(closeText(closed)) + '</div>';
+  else sub = '<div class="sub">Month finished. Choose what happens to the ' + (left >= 0 ? 'leftover' : 'overspend') + '.</div>';
+  var lines = '';
+  A.adj.forEach(function (a) {
+    lines += '<div class="adj"><span>' + (a.v > 0 ? 'Carried from ' : 'Settling ') + monthName(a.from) + (a.n > 1 ? ' (' + a.i + ' of ' + a.n + ')' : '') + '</span><span class="num">' + (a.v > 0 ? '+' : '−') + money(a.v, 0) + '</span></div>';
+  });
+  C.spread.forEach(function (sp) {
+    lines += '<div class="adj"><span dir="auto">' + esc(sp.x.merchant) + ', ' + sp.i + ' of ' + sp.n + ' months</span><span class="num">' + money(sp.share, 0) + '</span></div>';
+  });
+  if (C.fund) lines += '<div class="adj"><span>Paid from the wishlist fund</span><span class="num">' + money(C.fund, 0) + ' not counted</span></div>';
+  if (C.exclN) lines += '<div class="adj"><span>' + C.exclN + (C.exclN === 1 ? ' transaction' : ' transactions') + ' you switched off</span><span class="num">' + money(C.excl, 0) + ' not counted</span></div>';
+  return '<div class="hero"><div class="heroTop"><div class="label">' + (left < 0 ? 'Over the limit' : 'Left to spend') + '</div><button class="iconbtn" data-act="limit">Limit</button></div>' +
+    '<div class="big' + (left < 0 ? ' neg' : '') + '">' + (left < 0 ? '−' : '') + money(left, 0) + '<span class="cur">SAR</span></div>' + sub +
+    '<div class="meter' + (left < 0 ? ' over' : '') + '" role="img" aria-label="Counted ' + money(C.total, 0) + ' of ' + money(A.total, 0) + ' SAR"><i style="width:' + pct + '%"></i>' + (isCur ? '<b style="left:calc(' + (el * 100) + '% - 1px)" title="Where an even pace would be today"></b>' : '') + '</div>' +
+    '<div class="legend">' +
+      '<div><div class="k"><span class="sw" style="background:var(--c-out)"></span>Counted</div><div class="v">' + money(C.total, 0) + '</div></div>' +
+      '<div><div class="k"><span class="sw" style="background:var(--surface-2);outline:1px solid var(--line)"></span>Limit</div><div class="v">' + smoney(A.total, 0) + '</div></div>' +
+      '<div><div class="k"><span class="sw" style="background:var(--c-in)"></span>Money in</div><div class="v">' + money(t.income, 0) + '</div></div>' +
+    '</div>' + (lines ? '<div style="margin-top:12px;padding-top:6px;border-top:1px dashed var(--line)">' + lines + '</div>' : '') +
     '</div>';
 }
 
@@ -514,28 +716,82 @@ function drawTrend() {
 }
 
 function ledger(t) {
-  var list = t.list.filter(function (x) { return S.filter === 'all' || x.direction === S.filter; })
-    .sort(function (a, b) { return (b.date + b.received) < (a.date + a.received) ? -1 : 1; });
-  var shown = list.slice(0, S.shown), body = '', lastDay = '';
-  shown.forEach(function (x) {
-    if (x.date !== lastDay) {
-      lastDay = x.date;
-      var dayOut = list.filter(function (y) { return y.date === x.date && y.direction === 'out' && kindOf(y.category) !== 'ignore'; }).reduce(function (s, y) { return s + y.amount; }, 0);
-      body += '<div class="day"><span>' + dayLabel(x.date) + '</span><span class="num">' + (dayOut ? '−' + money(dayOut, 2) : '') + '</span></div>';
-    }
-    var isIn = x.direction === 'in', ign = kindOf(x.category) === 'ignore';
-    var src = x.source === 'manual' ? 'CASH' : (x.source === 'import' ? 'IMPORT' : 'SMS');
-    body += '<button class="trow' + (S.fresh[x.id] ? ' fresh' : '') + '" data-act="tx" data-id="' + esc(x.id) + '">' +
-      '<span class="ic' + (isIn ? ' in' : '') + '" dir="auto">' + esc(initials(x.merchant)) + '</span>' +
-      '<span class="mid"><span class="mer" dir="auto" style="display:block">' + esc(x.merchant) + '</span><span class="meta" style="display:block">' + esc(x.category) + (timeOf(x.received) && x.source === 'sms' ? ' · ' + timeOf(x.received) : '') + '<span class="src">' + src + '</span></span></span>' +
-      '<span class="val' + (isIn ? ' in' : '') + '"' + (ign ? ' style="color:var(--ink-3)"' : '') + '>' + (isIn ? '+' : '−') + money(x.amount, 2) + '</span></button>';
-  });
-  if (!list.length) body = '<div class="empty">' + (S.data.tx.length ? 'No transactions in this month.' : 'Your bank texts will land here within seconds of each purchase.') + '</div>';
-  if (list.length > S.shown) body += '<button class="more" data-act="more">Show ' + Math.min(60, list.length - S.shown) + ' more</button>';
   var seg = '<div class="seg" role="tablist">' + [['all', 'All'], ['out', 'Out'], ['in', 'In']].map(function (p) {
     return '<button data-act="filter" data-f="' + p[0] + '" class="' + (S.filter === p[0] ? 'on' : '') + '">' + p[1] + '</button>';
   }).join('') + '</div>';
-  return '<section><div class="sechead"><h2>Transactions</h2>' + seg + '</div><div class="panel">' + body + '</div></section>';
+  return '<section><div class="sechead"><h2>Transactions</h2>' + seg + '</div>' +
+    '<input class="inp search" id="q" type="search" enterkeyhint="search" autocomplete="off" placeholder="Search every month: name, amount, note" value="' + esc(S.q) + '">' +
+    '<div id="ledgerBody">' + ledgerBody(t) + '</div></section>';
+}
+function foldS(v) { return String(v || '').toLowerCase().replace(/[ً-ْـ]/g, '').replace(/[أإآ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه'); }
+function searchTx(q) {
+  var toks = foldS(q).split(/\s+/).filter(Boolean);
+  if (!S.hay) S.hay = {};
+  return S.data.tx.filter(function (x) {
+    return toks.every(function (tk) {
+      if (/^\d+(?:\.\d*)?$/.test(tk)) return String(x.amount).indexOf(tk) === 0 || x.amount.toFixed(2).indexOf(tk) === 0 || (x.fxAmt && String(x.fxAmt).indexOf(tk) === 0);
+      var h = S.hay[x.id] || (S.hay[x.id] = foldS(x.merchant + ' ' + x.category + ' ' + x.note + ' ' + (x.fxCur || '') + ' ' + x.sender + ' ' + x.sms));
+      return h.indexOf(tk) >= 0;
+    });
+  });
+}
+function ledgerBody(t) {
+  var q = S.q.trim(), searching = q.length >= 2 || /^\d$/.test(q), big = setting('big') || 500;
+  var list = (searching ? searchTx(q) : t.list).filter(function (x) { return S.filter === 'all' || x.direction === S.filter; })
+    .sort(function (a, b) { return (b.date + b.received) < (a.date + a.received) ? -1 : 1; });
+  var shown = list.slice(0, S.shown), body = '', lastDay = '', yr = today().slice(0, 4);
+  shown.forEach(function (x) {
+    if (x.date !== lastDay) {
+      lastDay = x.date;
+      var dayOut = list.filter(function (y) { return y.date === x.date && y.direction === 'out' && kindOf(y.category) !== 'ignore'; }).reduce(function (s2, y) { return s2 + y.amount; }, 0);
+      body += '<div class="day"><span>' + dayLabel(x.date) + (x.date.slice(0, 4) !== yr ? ' ' + x.date.slice(0, 4) : '') + '</span><span class="num">' + (dayOut ? '−' + money(dayOut, 2) : '') + '</span></div>';
+    }
+    var isIn = x.direction === 'in', ign = kindOf(x.category) === 'ignore', cls = '', flag = '';
+    if (!isIn && x.excl) cls = ' off';
+    else if (countsToLimit(x)) {
+      var avg = counted(S.perOf[x.id]).avg;
+      if (x.amount >= big) { cls = ' big'; flag = '<span class="flag">' + money(big, 0) + '+</span>'; }
+      else if (avg > 0 && x.amount > avg) cls = ' above';
+    }
+    var src = x.source === 'manual' ? 'CASH' : (x.source === 'import' ? 'IMPORT' : 'SMS'), extra = '';
+    if (x.fxCur) extra += ' · ' + esc(x.fxCur) + ' ' + money(x.fxAmt, 2);
+    if (!isIn && x.excl) extra += ' · not counted';
+    if (x.spread > 1) extra += ' · spread over ' + x.spread + ' months';
+    if (S.wishByTx[x.id]) extra += ' · wishlist';
+    body += '<button class="trow' + (S.fresh[x.id] ? ' fresh' : '') + '" data-act="tx" data-id="' + esc(x.id) + '">' +
+      '<span class="ic' + (isIn ? ' in' : '') + '" dir="auto">' + esc(initials(x.merchant)) + '</span>' +
+      '<span class="mid"><span class="mer" dir="auto" style="display:block">' + esc(x.merchant) + '</span><span class="meta" style="display:block">' + esc(x.category) + extra + (timeOf(x.received) && x.source === 'sms' ? ' · ' + timeOf(x.received) : '') + '<span class="src">' + src + '</span></span></span>' +
+      '<span class="val' + (isIn ? ' in' : '') + cls + '"' + (ign ? ' style="color:var(--ink-3)"' : '') + '>' + (isIn ? '+' : '−') + money(x.amount, 2) + flag + '</span></button>';
+  });
+  if (!list.length) body = '<div class="empty">' + (searching ? 'Nothing matches “' + esc(q) + '” in any month.' : S.data.tx.length ? 'No transactions in this month.' : 'Your bank texts will land here within seconds of each purchase.') + '</div>';
+  if (list.length > S.shown) body += '<button class="more" data-act="more">Show ' + Math.min(60, list.length - S.shown) + ' more</button>';
+  var key;
+  if (searching) {
+    var o = 0, i2 = 0; list.forEach(function (x) { if (x.direction === 'in') i2 += x.amount; else o += x.amount; });
+    key = '<div class="keyline" style="padding:0 2px 8px"><span><b style="color:var(--ink-2)">' + list.length.toLocaleString('en-US') + (list.length === 1 ? ' match' : ' matches') + '</b> in every month</span>' + (o ? '<span>out ' + money(o, 2) + '</span>' : '') + (i2 ? '<span>in ' + money(i2, 2) + '</span>' : '') + '</div>';
+  } else {
+    var av = counted(S.period).avg;
+    key = '<div class="keyline" style="padding:0 2px 8px">' + (av ? '<span><i class="kd" style="background:var(--warn)"></i>Above this month’s average purchase (' + money(av, 0) + ')</span>' : '') + '<span><i class="kd" style="background:var(--bad)"></i>' + money(big, 0) + ' SAR or more</span></div>';
+  }
+  return key + '<div class="panel">' + body + '</div>';
+}
+
+function wishlist() {
+  var W = S.data.wishes, want = W.filter(function (w) { return w.status !== 'bought'; }).sort(wishOrder), bought = W.filter(function (w) { return w.status === 'bought'; });
+  var P = plan(), F = fundBalance(), L = setting('limit');
+  var rows = want.map(function (w) {
+    var p = P[w.id], line;
+    if (p.when === 0) line = '<span class="pill ok">The fund covers it now</span>';
+    else if (p.when > 0) line = 'Save up: buy in ' + periodName(p.whenKey);
+    else line = L > 0 ? 'No room to save at your current pace' : 'Set a monthly limit to plan this';
+    var pc = w.price > 0 ? Math.min(100, p.covered / w.price * 100) : 0;
+    return '<button class="brow" data-act="wish" data-id="' + esc(w.id) + '"><div class="l1"><span class="nm" dir="auto"><span class="prio p' + w.priority + '"></span>' + esc(w.name) + '</span><span class="amt"><b>' + money(w.price, 0) + '</b></span></div>' +
+      '<div class="track save"><i style="width:' + pc + '%"></i></div><div class="l3"><span>' + line + '</span><span>' + (p.covered ? money(p.covered, 0) + ' in fund' : '') + '</span></div></button>';
+  }).join('');
+  var body = rows || '<div class="empty">Add things you want that don’t fit this month. Masroof plans when to buy each one, or how to spread it.</div>';
+  if (bought.length) body += '<div class="adj" style="padding:10px 14px;border-top:1px solid var(--line)"><span>Bought: ' + bought.slice(-4).map(function (w) { return '<button class="linkish" data-act="wish" data-id="' + esc(w.id) + '" dir="auto" style="border:0;background:none;padding:0;color:var(--ink-2);text-decoration:underline;text-underline-offset:3px">' + esc(w.name) + '</button>'; }).join(', ') + '</span></div>';
+  return '<section><div class="sechead"><h2>Wishlist</h2><button class="aside" data-act="fund" style="border:0;background:none;padding:0;color:var(--ink-3);text-decoration:underline;text-underline-offset:3px">Fund ' + (F < 0 ? '−' : '') + money(F, 0) + ' SAR</button></div><div class="panel">' + body +
+    '</div><div class="foot" style="margin-top:8px"><button data-act="newwish">+ Add a wish</button></div></section>';
 }
 
 function goals() {
@@ -549,8 +805,16 @@ function goals() {
 }
 
 /* ---------- sheets ---------- */
-function openSheet(title, html, mount) {
-  var root = $('#sheetRoot');
+function openSheet(title, html, mount, keep) {
+  var root = $('#sheetRoot'), old = $('.sheet', root);
+  if (keep && old) {
+    var top = old.scrollTop;
+    $('.sheethead h3', root).textContent = title;
+    $('.sheetbody', root).innerHTML = html;
+    if (mount) mount($('.sheetbody', root));
+    old.scrollTop = top;
+    return;
+  }
   root.innerHTML = '<div class="scrim" data-close="1"><div class="sheet" role="dialog" aria-modal="true" aria-label="' + esc(title) + '"><div class="grab"></div><div class="sheethead"><h3>' + esc(title) + '</h3><button class="x" data-close="1" aria-label="Close">✕</button></div><div class="sheetbody">' + html + '</div></div></div>';
   var sc = $('.scrim', root);
   sc.addEventListener('click', function (e) { if (e.target.getAttribute('data-close')) closeSheet(); });
@@ -586,7 +850,10 @@ function smsBubble(sms, sender, received) {
 
 function txSheet(id) {
   var x = S.data.tx.find(function (y) { return y.id === id; }); if (!x) return;
+  var w = S.wishByTx[x.id];
   var html = smsBubble(x.sms, x.sender, x.received) +
+    (x.fxCur ? '<div class="est">Charged ' + esc(x.fxCur) + ' ' + money(x.fxAmt, 2) + (x.fxRate ? ' at ' + x.fxRate + ' SAR each' : '') + '</div>' : '') +
+    (w ? '<div class="est">From your wishlist: <b dir="auto">' + esc(w.name) + '</b>' + (w.fromFund ? ' · ' + money(w.fromFund, 0) + ' SAR paid from the fund' : '') + '</div>' : '') +
     '<label class="field"><span>Merchant</span><input class="inp" id="f-mer" dir="auto" value="' + esc(x.merchant) + '"></label>' +
     '<div class="row2"><label class="field"><span>Amount (SAR)</span><input class="inp num" id="f-amt" type="number" inputmode="decimal" step="0.01" value="' + x.amount + '"></label>' +
     '<label class="field"><span>Date</span><input class="inp" id="f-date" type="date" value="' + esc(x.date) + '"></label></div>' +
@@ -594,14 +861,19 @@ function txSheet(id) {
     '<label class="field"><span>Category</span><select class="inp" id="f-cat">' + catOptions(x.category, x.direction) + '</select></label>' +
     '<label class="check" id="f-rulewrap" hidden><input type="checkbox" id="f-rule" checked><span>Always file <b dir="auto">' + esc(x.merchant) + '</b> under this category, including past transactions</span></label>' +
     '<label class="field"><span>Note</span><input class="inp" id="f-note" value="' + esc(x.note) + '" placeholder="Optional"></label>' +
+    '<div id="f-limit"' + (x.direction === 'in' ? ' hidden' : '') + '><label class="check"><input type="checkbox" id="f-count"' + (x.excl ? '' : ' checked') + '><span>Count toward my monthly limit<br><small class="muted">Switch off for money you’ll get back, like paying for a friend.</small></span></label>' +
+    '<label class="field"><span>Count it in</span><select class="inp" id="f-spread">' + [1, 2, 3, 4, 6, 9, 12].map(function (n) {
+      return '<option value="' + n + '"' + ((x.spread || 1) === n ? ' selected' : '') + '>' + (n === 1 ? 'This month only' : 'Spread over ' + n + ' months (' + money(x.amount / n, 0) + ' a month)') + '</option>';
+    }).join('') + '</select></label></div>' +
     '<div class="btns"><button class="btn" id="f-save">Save</button><button class="btn danger" id="f-del">Delete</button></div>';
   openSheet('Transaction', html, function (r) {
     var cat = $('#f-cat', r);
-    wireToggle(r, function (v) { cat.innerHTML = catOptions(v === 'in' ? 'Other income' : 'Other', v); showRule(); });
+    wireToggle(r, function (v) { cat.innerHTML = catOptions(v === 'in' ? 'Other income' : 'Other', v); $('#f-limit', r).hidden = v === 'in'; showRule(); });
     function showRule() { $('#f-rulewrap', r).hidden = cat.value === x.category; }
     cat.addEventListener('change', showRule);
     $('#f-save', r).onclick = function (e) {
-      var patch = { merchant: $('#f-mer', r).value, amount: $('#f-amt', r).value, date: $('#f-date', r).value, direction: toggleVal(r), category: cat.value, note: $('#f-note', r).value };
+      var patch = { merchant: $('#f-mer', r).value, amount: $('#f-amt', r).value, date: $('#f-date', r).value, direction: toggleVal(r), category: cat.value, note: $('#f-note', r).value,
+        excl: !$('#f-count', r).checked, spread: Number($('#f-spread', r).value) || 1 };
       if (!(Number(patch.amount) > 0)) return toast('Enter an amount above zero.');
       apply(api('apiUpdateTx', id, patch, cat.value !== x.category && $('#f-rule', r).checked), e.currentTarget, 'Saved');
     };
@@ -633,19 +905,93 @@ function addSheet() {
   });
 }
 
-function reviewSheet() {
+/* ---------- review: grouped, 15 at a time, with riyal estimates for foreign amounts ---------- */
+var RV_GROUPS = [['fx', 'Foreign currency'], ['noamt', 'No amount'], ['dir', 'In or out?'], ['other', 'Other']];
+function rvGroup(it) { return it.fxCur ? 'fx' : /no amount/i.test(it.reason) ? 'noamt' : /in or out/i.test(it.reason) ? 'dir' : 'other'; }
+function defaultCat(it, dir) {
+  dir = dir || it.direction || 'out';
+  var c = suggestCat(it.merchant, dir);
+  if (c) return c;
+  if (dir === 'in') return /refund|reversal|استرداد|مسترد|ارجاع|إرجاع|عكس/i.test(it.sms) ? 'Refund' : 'Other income';
+  return 'Other';
+}
+function suggestCat(merchant, dir) {
+  var m = foldS(merchant), best = null;
+  if (!m) return '';
+  (S.data.rules || []).forEach(function (r) { var k = foldS(r.keyword); if (k && m.indexOf(k) >= 0 && (!best || k.length > best.k.length)) best = { k: k, c: r.category }; });
+  if (!best) return '';
+  var kd = kindOf(best.c);
+  return (dir === 'in') === (kd === 'income') || kd === 'ignore' ? best.c : '';
+}
+/* Rate for a currency: what the same bank charged you last time (fees included), else today's market rate, else a rough built-in one. */
+function fxRate(cur, sender) {
+  var b = null;
+  S.data.tx.forEach(function (x) { if (x.fxCur === cur && x.fxRate > 0 && x.sender === sender && (!b || x.date > b.date)) b = x; });
+  if (b) return { rate: b.fxRate, how: 'this bank’s rate on ' + shortDay(b.date) + ' ' + b.date.slice(0, 4) };
+  var live = FX.rates && FX.rates[cur];
+  if (live > 0) return { rate: 1 / live, how: 'today’s market rate, before bank fees' };
+  var ap = S.data.fxApprox && S.data.fxApprox[cur];
+  if (ap) return { rate: ap, how: 'an approximate rate, before bank fees' };
+  return null;
+}
+function estimate(it) {
+  var r = it.fxCur && it.fxAmt ? fxRate(it.fxCur, it.sender) : null;
+  return r ? { sar: Math.round(it.fxAmt * r.rate * 100) / 100, rate: r.rate, how: r.how } : null;
+}
+var FX = { rates: null };
+function loadFx() {
+  try { var c = JSON.parse(localStorage.getItem('masroof-fx') || 'null'); if (c && c.rates && Date.now() - c.at < 864e5) { FX.rates = c.rates; return; } } catch (e) {}
+  if (!window.fetch || DEMO) return;
+  fetch('https://open.er-api.com/v6/latest/SAR').then(function (r) { return r.json(); }).then(function (j) {
+    if (j && j.rates) { FX.rates = j.rates; try { localStorage.setItem('masroof-fx', JSON.stringify({ at: Date.now(), rates: j.rates })); } catch (e) {} }
+  }).catch(function () {});
+}
+
+function reviewSheet(keep) {
   var items = S.data.review;
   if (!items.length) return closeSheet();
-  var html = '<p class="muted" style="margin:0 0 14px;font-size:14px">These texts look like money but I couldn’t read them safely. Fill in what’s missing, or dismiss texts that aren’t transactions.</p>' +
-    items.map(function (it) {
+  var groups = {};
+  items.forEach(function (it) { var g = rvGroup(it); (groups[g] || (groups[g] = [])).push(it); });
+  if (!groups[S.rvTab]) { S.rvTab = RV_GROUPS.map(function (g) { return g[0]; }).filter(function (g) { return groups[g]; })[0]; S.rvShown = 15; }
+  var list = groups[S.rvTab].slice().sort(function (a, b) { return a.received < b.received ? 1 : -1; });
+  var chips = '<div class="chips">' + RV_GROUPS.filter(function (g) { return groups[g[0]]; }).map(function (g) {
+    return '<button class="chip' + (g[0] === S.rvTab ? ' on' : '') + '" data-tab="' + g[0] + '">' + g[1] + ' · ' + groups[g[0]].length + '</button>';
+  }).join('') + '</div>';
+  var intro = {
+    fx: 'Your bank sent the foreign amount but not what it charged in riyals. Each one has an estimate filled in; change any that don’t match your statement.',
+    noamt: 'I couldn’t find an amount in these. Add it, or dismiss texts that aren’t purchases.',
+    dir: 'I couldn’t tell if money came in or went out.',
+    other: 'These look like money but I couldn’t read them safely.'
+  }[S.rvTab];
+  var n = list.length, ests = S.rvTab === 'fx' ? list.filter(function (it) { return estimate(it); }).length : 0;
+  var bulk = '<div class="btns" style="margin:0 0 16px">' + (ests ? '<button class="btn" id="rv-all">Add all ' + ests + ' with these estimates</button>' : '') + '<button class="btn ghost" id="rv-none">Dismiss all ' + n + '</button></div>';
+  var html = chips + '<p class="muted" style="margin:0 0 10px;font-size:14px">' + intro + '</p>' + bulk +
+    list.slice(0, S.rvShown).map(function (it) {
+      var e = estimate(it), dir = it.direction || 'out', cat = defaultCat(it, dir);
       return '<div class="rv" data-id="' + esc(it.id) + '">' + smsBubble(it.sms, it.sender, it.received) + '<div class="reason">' + esc(it.reason) + '</div>' +
-        '<div class="field">' + toggleHTML('dir', 'out') + '</div>' +
-        '<div class="row2"><label class="field"><span>Amount (SAR)</span><input class="inp num r-amt" type="number" inputmode="decimal" step="0.01"></label>' +
-        '<label class="field"><span>Merchant</span><input class="inp r-mer" dir="auto"></label></div>' +
-        '<label class="field"><span>Category</span><select class="inp r-cat">' + catOptions('Other', 'out') + '</select></label>' +
+        (e ? '<div class="est">' + esc(it.fxCur) + ' ' + money(it.fxAmt, 2) + ' ≈ <b>' + money(e.sar, 2) + ' SAR</b> at ' + esc(e.how) + ' (1 ' + esc(it.fxCur) + ' = ' + (Math.round(e.rate * 10000) / 10000) + ' SAR)</div>' : '') +
+        '<div class="field">' + toggleHTML('dir', dir) + '</div>' +
+        '<div class="row2"><label class="field"><span>Amount (SAR)</span><input class="inp num r-amt" type="number" inputmode="decimal" step="0.01" value="' + (e ? e.sar : '') + '"></label>' +
+        '<label class="field"><span>Merchant</span><input class="inp r-mer" dir="auto" value="' + esc(it.merchant) + '"></label></div>' +
+        '<label class="field"><span>Category</span><select class="inp r-cat">' + catOptions(cat, dir) + '</select></label>' +
         '<div class="btns"><button class="btn r-save">Add to budget</button><button class="btn ghost r-skip">Not a transaction</button></div></div>';
-    }).join('');
+    }).join('') +
+    (n > S.rvShown ? '<button class="more" id="rv-more" style="border:1px solid var(--line);border-radius:var(--r-sm);margin-top:14px">Show ' + Math.min(15, n - S.rvShown) + ' more (' + (n - S.rvShown) + ' left)</button>' : '');
   openSheet('Texts to check', html, function (r) {
+    r.querySelectorAll('[data-tab]').forEach(function (b) { b.onclick = function () { S.rvTab = b.dataset.tab; S.rvShown = 15; reviewSheet(true); $('.sheet').scrollTop = 0; }; });
+    var more = $('#rv-more', r); if (more) more.onclick = function () { S.rvShown += 15; reviewSheet(true); };
+    var armAll = false, armNone = false;
+    var all = $('#rv-all', r);
+    if (all) all.onclick = function (e) {
+      if (!armAll) { armAll = true; all.textContent = 'Tap again to add ' + ests; return; }
+      var batch = list.map(function (it) { var est = estimate(it); return est ? { id: it.id, t: { direction: it.direction || 'out', amount: est.sar, merchant: it.merchant, category: defaultCat(it) } } : null; }).filter(Boolean);
+      resolveBatch(batch, e.currentTarget, 'Added ' + batch.length);
+    };
+    $('#rv-none', r).onclick = function (e) {
+      var b = e.currentTarget;
+      if (!armNone) { armNone = true; b.classList.add('danger', 'arm'); b.textContent = 'Tap again to dismiss ' + n; return; }
+      resolveBatch(list.map(function (it) { return { id: it.id, t: null }; }), b, 'Dismissed ' + n);
+    };
     r.querySelectorAll('.rv').forEach(function (box) {
       var id = box.dataset.id;
       wireToggle(box, function (v) { $('.r-cat', box).innerHTML = catOptions(v === 'in' ? 'Other income' : 'Other', v); });
@@ -656,12 +1002,21 @@ function reviewSheet() {
       };
       $('.r-skip', box).onclick = function (e) { resolveReview(id, null, e.currentTarget); };
     });
-  });
+  }, keep);
 }
 function resolveReview(id, t, btn) {
   busy(btn, true);
-  api('apiResolveReview', id, t).then(function (d) { setData(d); toast(t ? 'Added' : 'Dismissed'); if (d.review.length) reviewSheet(); else closeSheet(); })
+  api('apiResolveReview', id, t).then(function (d) { setData(d); toast(t ? 'Added' : 'Dismissed'); if (d.review.length) reviewSheet(true); else closeSheet(); })
     .catch(function (e) { busy(btn, false); fail(e); });
+}
+function resolveBatch(items, btn, msg) {
+  busy(btn, true);
+  var i = 0, N = 60, last = null;
+  (function next() {
+    if (i >= items.length) { setData(last); toast(msg); if (last.review.length) reviewSheet(true); else closeSheet(); return; }
+    api('apiResolveMany', items.slice(i, i + N)).then(function (d) { last = d; i += N; next(); })
+      .catch(function (e) { busy(btn, false); if (last) setData(last); fail(e); });
+  })();
 }
 
 function catSheet(cat) {
@@ -712,6 +1067,192 @@ function goalSheet(id) {
   });
 }
 
+/* ---------- limit, month close, wishlist ---------- */
+function limitSheet() {
+  var L = setting('limit'), U = usualSpend(), cur = periodOf(today()), on = limitOn();
+  var html = '<p class="muted" style="margin:0 0 12px;font-size:14px">Like a calorie budget: one number for the whole month. Spend less and you choose where the rest goes: the next month, spread over a few months, or your wishlist fund. Spend more and you choose how the coming months make up for it.</p>' +
+    '<label class="field"><span>Monthly limit (SAR)</span><input class="inp num" id="l-lim" type="number" inputmode="decimal" value="' + (L || '') + '" placeholder="e.g. ' + (U ? Math.round(U / 500) * 500 : 6000) + '"></label>' +
+    (U ? '<div class="est">Your counted spending averaged ' + money(U, 0) + ' SAR a month over the last 3 months.</div>' : '') +
+    '<div class="row2"><label class="field"><span>Mark purchases from (SAR)</span><input class="inp num" id="l-big" type="number" inputmode="decimal" value="' + (setting('big') || 500) + '"></label>' +
+    '<label class="field"><span>Salary day, if no salary text</span><input class="inp num" id="l-day" type="number" min="1" max="28" value="' + startDay() + '"></label></div>' +
+    '<div class="btns"><button class="btn" id="l-save">Save</button>' + (L ? '<button class="btn ghost" id="l-off">Turn the limit off</button>' : '') + '</div>' +
+    '<div class="h4">How a month is counted</div><ul class="how">' +
+      '<li>Each month starts the day your salary text arrives. This month runs <b>' + periodRange(cur) + '</b>.</li>' +
+      '<li>Counted: everything you spend, including transfers to people, cash withdrawals and installments.</li>' +
+      '<li>Not counted: moves between your own accounts, savings, and any transaction you switch off in its details.</li>' +
+      '<li>A big purchase can be spread over several months from its details, or from the wishlist.</li></ul>';
+  if (on) {
+    var key = S.period >= S.data.settings.limitStart ? S.period : cur, A = allowance(key), C = counted(key), left = A.total - C.total;
+    html += '<div class="h4">' + periodName(key) + '</div><div class="panel" style="padding:4px 14px">' +
+      '<div class="kv"><span>Monthly limit</span><span class="num">' + money(A.base, 0) + '</span></div>' +
+      A.adj.map(function (a) { return '<div class="kv"><span>' + (a.v > 0 ? 'Carried from ' : 'Settling ') + monthName(a.from) + (a.n > 1 ? ' (' + a.i + ' of ' + a.n + ')' : '') + '</span><span class="num">' + (a.v > 0 ? '+' : '−') + money(a.v, 0) + '</span></div>'; }).join('') +
+      '<div class="kv tot"><span>Limit this month</span><span class="num">' + smoney(A.total, 0) + '</span></div>' +
+      '<div class="kv"><span>Counted</span><span class="num">' + money(C.total, 0) + '</span></div>' +
+      '<div class="kv tot"><span>' + (left < 0 ? 'Over' : 'Left') + '</span><span class="num">' + money(left, 0) + '</span></div></div>';
+    var hist = S.data.months.slice().sort(function (a, b) { return a.period < b.period ? 1 : -1; });
+    html += '<div class="h4">Closed months</div>' + (hist.length ? '<div class="panel" style="padding:4px 14px">' + hist.slice(0, 8).map(function (r, i) {
+      return '<div class="kv"><span><b>' + monthName(r.period) + '</b> · ' + esc(closeText(r)) + '</span>' + (i === 0 ? '<button class="iconbtn" id="l-reopen" data-p="' + r.period + '">Change</button>' : '') + '</div>';
+    }).join('') + '</div>' : '<p class="muted" style="font-size:14px">None yet. Counting since ' + periodName(S.data.settings.limitStart) + '; you’ll be asked when it ends.</p>');
+  }
+  openSheet('Monthly limit', html, function (r) {
+    $('#l-save', r).onclick = function (e) {
+      var lim = Number($('#l-lim', r).value) || 0, day = Number($('#l-day', r).value) || 27, big = Number($('#l-big', r).value) || 500;
+      if (lim < 0) return toast('Enter a limit above zero.');
+      S.startCache = {};
+      apply(api('apiSaveSettings', { limit: lim, big: big, startDay: day, limitStart: periodOf(today()) }), e.currentTarget, lim ? 'Limit saved' : 'Saved');
+    };
+    var off = $('#l-off', r); if (off) off.onclick = function (e) { apply(api('apiSaveSettings', { limit: 0 }), e.currentTarget, 'Limit turned off'); };
+    var ro = $('#l-reopen', r); if (ro) ro.onclick = function (e) {
+      var per = ro.dataset.p; busy(e.currentTarget, true);
+      api('apiReopenMonth', per).then(function (d) { setData(d); closeMonthSheet(per); }).catch(function (er) { busy(e.currentTarget, false); fail(er); });
+    };
+  });
+}
+
+function closeMonthSheet(key) {
+  var A = allowance(key), C = counted(key), res = Math.round((A.total - C.total) * 100) / 100, F = fundBalance();
+  var nk = shift(key, 1), nx = monthName(nk), L = setting('limit'), amt = money(Math.abs(res), 0);
+  var html = '<div class="panel" style="padding:4px 14px;margin-bottom:14px"><div class="kv"><span>Limit for ' + monthName(key) + '</span><span class="num">' + smoney(A.total, 0) + '</span></div>' +
+    '<div class="kv"><span>Counted</span><span class="num">' + money(C.total, 0) + '</span></div>' +
+    '<div class="kv tot"><span>' + (res < 0 ? 'Over' : 'Left') + '</span><span class="num">' + amt + ' SAR</span></div></div>';
+  var even = Math.abs(res) < 1, opts = [];
+  var sel = '<select id="c-n">' + [2, 3, 4, 6].map(function (n) { return '<option value="' + n + '"' + (n === 3 ? ' selected' : '') + '>' + n + ' months</option>'; }).join('') + '</select>';
+  if (!even && res > 0) opts = [
+    ['next', 'Add it to ' + nx, nx + '’s limit becomes about ' + smoney(L + res, 0) + ' SAR'],
+    ['spread', 'Spread it over ' + sel, '<span id="c-per"></span>'],
+    ['fund', 'Put it in the wishlist fund', 'The fund goes from ' + money(F, 0) + ' to ' + money(F + res, 0) + ' SAR']];
+  if (!even && res < 0) {
+    opts = [
+      ['next', 'Take it all from ' + nx, nx + '’s limit becomes about ' + smoney(L + res, 0) + ' SAR'],
+      ['spread', 'Spread it over ' + sel, '<span id="c-per"></span>']];
+    if (F >= -res) opts.push(['fund', 'Cover it from the wishlist fund', 'The fund goes from ' + money(F, 0) + ' to ' + money(F + res, 0) + ' SAR']);
+  }
+  html += even ? '<p style="margin:0 0 14px">You ended right on your limit. Nothing to carry.</p>'
+    : '<p style="margin:0 0 10px;font-weight:500">' + (res > 0 ? 'Where should the ' + amt + ' SAR go?' : 'How should the ' + amt + ' SAR be made up?') + '</p>' +
+      opts.map(function (o, i) { return '<label class="opt' + (i === 0 ? ' on' : '') + '"><input type="radio" name="c-d" value="' + o[0] + '"' + (i === 0 ? ' checked' : '') + '><span>' + o[1] + '<small>' + o[2] + '</small></span></label>'; }).join('');
+  html += '<div class="btns"><button class="btn" id="c-go">Close ' + monthName(key) + '</button></div>';
+  openSheet(monthName(key) + ' is done', html, function (r) {
+    function per() { var n = Number(($('#c-n', r) || {}).value) || 3, el = $('#c-per', r); if (el) el.textContent = (res > 0 ? '+' : '−') + money(res / n, 0) + ' SAR a month for the next ' + n + ' months'; }
+    per();
+    var nsel = $('#c-n', r); if (nsel) { nsel.onchange = per; nsel.onclick = function (e) { e.stopPropagation(); }; }
+    r.querySelectorAll('input[name="c-d"]').forEach(function (inp) { inp.onchange = function () { r.querySelectorAll('.opt').forEach(function (o) { o.classList.toggle('on', o.contains(inp) && inp.checked); }); }; });
+    $('#c-go', r).onclick = function (e) {
+      var pick = $('input[name="c-d"]:checked', r), d = even ? 'none' : (pick ? pick.value : 'next');
+      var rec = { period: key, limit: L, allowance: Math.round(A.total * 100) / 100, counted: Math.round(C.total * 100) / 100, result: res, decision: d, months: d === 'spread' ? Number($('#c-n', r).value) || 3 : d === 'next' ? 1 : 0 };
+      busy(e.currentTarget, true);
+      api('apiCloseMonth', rec).then(function (dd) {
+        setData(dd); toast(monthName(key) + ' closed');
+        var nxt = pendingClose(); if (nxt) closeMonthSheet(nxt); else closeSheet();
+      }).catch(function (er) { busy(e.currentTarget, false); fail(er); });
+    };
+  });
+}
+
+function planHTML(w) {
+  var p = plan()[w.id], L = setting('limit');
+  if (!p) return '';
+  if (!L) return '<div class="plan">Set a monthly limit and Masroof will tell you when this fits, or what spreading it would cost each month. <div class="btns"><button class="btn ghost" id="w-setlim">Set a limit</button></div></div>';
+  var F = Math.max(0, fundBalance()), fromF = Math.min(F, w.price), base = w.price - fromF, h = '<div class="plan">';
+  if (p.when === 0) h += 'Your wishlist fund (' + money(F, 0) + ' SAR) covers it. Buy it whenever you like without touching your monthly limit.';
+  else {
+    h += '<div><b>Save up:</b> ' + (p.when > 0 ? 'buy in <b>' + periodName(p.whenKey) + '</b>, if each month’s leftover goes to the fund. At your usual spending that’s about ' + money(p.R, 0) + ' SAR a month' + (p.covered < w.price && p.when > 0 && wishAhead(w) ? ', after the wishes ranked above it' : '') + '.' : 'your usual spending (' + money(p.U, 0) + ' SAR) already uses your whole limit, so nothing is left to save at this pace.') + '</div>';
+    h += '<div style="margin-top:10px"><b>Or buy now and spread it</b>' + (fromF > 0 ? ', after ' + money(fromF, 0) + ' SAR from the fund' : '') + ':</div>';
+    [3, 6, 12].forEach(function (n) {
+      var per = base / n, st = per <= p.R ? ['ok', 'Fits'] : per <= p.R + 0.1 * L ? ['warn', 'Tight'] : ['bad', 'Too much'];
+      h += '<div class="pl"><span>' + n + ' months: ' + money(per, 0) + ' a month, your limit feels like ' + smoney(L - per, 0) + '</span><span class="pill ' + st[0] + '">' + st[1] + '</span></div>';
+    });
+    h += '<div class="muted" style="font-size:12.5px;margin-top:4px">Fits means your usual spending (' + money(p.U, 0) + ' SAR) still stays inside the smaller limit.</div>';
+  }
+  return h + '</div>';
+}
+function wishAhead(w) { return S.data.wishes.some(function (o) { return o.status !== 'bought' && o.id !== w.id && wishOrder(o, w) < 0; }); }
+
+function wishSheet(id) {
+  var w = null; S.data.wishes.forEach(function (o) { if (o.id === id) w = o; });
+  var bought = w && w.status === 'bought', html = '';
+  if (w && !bought) html += planHTML(w) + '<div class="btns" style="margin:4px 0 20px"><button class="btn" id="w-buy">I bought it</button></div><div class="label" style="margin-bottom:10px">Edit</div>';
+  if (bought) {
+    var tx = null; S.data.tx.forEach(function (x) { if (x.id === w.txId) tx = x; });
+    html += '<div class="plan">Bought' + (w.boughtAt ? ' in ' + periodName(w.boughtAt) : '') + (tx ? ': ' + money(tx.amount, 2) + ' SAR at <span dir="auto">' + esc(tx.merchant) + '</span>' : '') +
+      (w.fromFund ? '<br>' + money(w.fromFund, 0) + ' SAR came from the wishlist fund' : '') + (w.spread > 1 ? '<br>The rest is spread over ' + w.spread + ' months' : '') + '</div>' +
+      '<div class="btns" style="margin-bottom:20px"><button class="btn ghost" id="w-unbuy">Mark as not bought</button></div>';
+  }
+  html += '<label class="field"><span>What is it</span><input class="inp" id="w-name" dir="auto" value="' + esc(w ? w.name : '') + '" placeholder="e.g. New laptop"></label>' +
+    '<div class="row2"><label class="field"><span>Price (SAR)</span><input class="inp num" id="w-price" type="number" inputmode="decimal" value="' + (w ? w.price : '') + '"></label>' +
+    '<label class="field"><span>Priority</span><select class="inp" id="w-prio">' + [[1, 'High'], [2, 'Medium'], [3, 'Low']].map(function (o) { return '<option value="' + o[0] + '"' + ((w ? w.priority : 2) === o[0] ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select></label></div>' +
+    '<label class="field"><span>Note</span><input class="inp" id="w-note" dir="auto" value="' + esc(w ? w.note : '') + '" placeholder="Optional: link, model, size"></label>' +
+    '<div class="btns"><button class="btn' + (w ? ' ghost' : '') + '" id="w-save">' + (w ? 'Save changes' : 'Add to wishlist') + '</button>' + (w ? '<button class="btn danger" id="w-del">Delete</button>' : '') + '</div>';
+  openSheet(w ? w.name : 'New wish', html, function (r) {
+    $('#w-save', r).onclick = function (e) {
+      var o = { id: w ? w.id : '', name: $('#w-name', r).value.trim(), price: Number($('#w-price', r).value) || 0, priority: Number($('#w-prio', r).value) || 2, note: $('#w-note', r).value };
+      if (!o.name || !(o.price > 0)) return toast('Give it a name and a price.');
+      apply(api('apiSaveWish', o), e.currentTarget, w ? 'Saved' : 'Added to your wishlist');
+    };
+    var del = $('#w-del', r), armed = false;
+    if (del) del.onclick = function (e) { if (!armed) { armed = true; del.classList.add('arm'); del.textContent = 'Tap again to delete'; return; } apply(api('apiDeleteWish', w.id), del, 'Deleted'); };
+    var b = $('#w-buy', r); if (b) b.onclick = function () { buySheet(w); };
+    var u = $('#w-unbuy', r); if (u) u.onclick = function (e) { apply(api('apiUnbuyWish', w.id), e.currentTarget, 'Back on your wishlist'); };
+    var sl = $('#w-setlim', r); if (sl) sl.onclick = limitSheet;
+  });
+}
+
+function buySheet(w) {
+  var F = Math.max(0, fundBalance()), t0 = today();
+  var cands = S.data.tx.filter(function (x) { var k = kindOf(x.category); return x.direction === 'out' && (k === 'expense' || k === 'debt') && dayDiff(x.date, t0) <= 120 && dayDiff(x.date, t0) >= -1 && x.amount >= w.price * 0.6 && x.amount <= w.price * 1.4 && !S.wishByTx[x.id]; })
+    .sort(function (a, b) { return Math.abs(a.amount - w.price) - Math.abs(b.amount - w.price) || (a.date < b.date ? 1 : -1); }).slice(0, 6);
+  var html = '<p style="margin:0 0 6px;font-weight:500">Which transaction was it?</p><div class="panel" style="padding:0 12px;margin-bottom:14px">' +
+    cands.map(function (x, i) { return '<label class="cand"><input type="radio" name="b-tx" value="' + esc(x.id) + '"' + (i === 0 ? ' checked' : '') + '><span class="mid"><span dir="auto" style="display:block;font-weight:500">' + esc(x.merchant) + '</span><span class="muted" style="font-size:12.5px">' + dayLabel(x.date) + ' · ' + esc(x.category) + '</span></span><span class="num">' + money(x.amount, 2) + '</span></label>'; }).join('') +
+    '<label class="cand"><input type="radio" name="b-tx" value=""' + (cands.length ? '' : ' checked') + '><span class="mid">Not here: add it as a cash purchase</span></label></div>' +
+    '<div id="b-new"' + (cands.length ? ' hidden' : '') + '><div class="row2"><label class="field"><span>Amount (SAR)</span><input class="inp num" id="b-amt" type="number" inputmode="decimal" value="' + w.price + '"></label>' +
+    '<label class="field"><span>Date</span><input class="inp" id="b-date" type="date" value="' + t0 + '"></label></div></div>' +
+    '<label class="field"><span>From the wishlist fund (SAR)</span><input class="inp num" id="b-fund" type="number" inputmode="decimal" value="' + (Math.round(Math.min(F, w.price) * 100) / 100 || '') + '" placeholder="0"></label>' +
+    '<div class="est">The fund has ' + money(F, 0) + ' SAR. That part doesn’t count toward your monthly limit.</div>' +
+    '<label class="field"><span>Count the rest</span><select class="inp" id="b-spread">' + [1, 2, 3, 4, 6, 9, 12].map(function (n) { return '<option value="' + n + '"' + (n === 1 ? ' selected' : '') + '>' + (n === 1 ? 'All in its month' : 'Spread over ' + n + ' months') + '</option>'; }).join('') + '</select></label>' +
+    '<div class="est" id="b-hint"></div><div class="btns"><button class="btn" id="b-go">Mark as bought</button></div>';
+  openSheet('Bought: ' + w.name, html, function (r) {
+    function amt() { var c = $('input[name="b-tx"]:checked', r); if (c && c.value) { var a = 0; S.data.tx.forEach(function (x) { if (x.id === c.value) a = x.amount; }); return a; } return Number($('#b-amt', r).value) || 0; }
+    function hint() {
+      var a = amt(), f = Math.min(Number($('#b-fund', r).value) || 0, F, a), n = Number($('#b-spread', r).value) || 1, rest = a - f;
+      $('#b-new', r).hidden = !!(($('input[name="b-tx"]:checked', r) || {}).value);
+      $('#b-hint', r).textContent = rest <= 0 ? 'Nothing counts toward your limit.' : n > 1 ? money(rest / n, 0) + ' SAR counts toward your limit in each of the next ' + n + ' months.' : money(rest, 0) + ' SAR counts toward your limit in the month you bought it.';
+    }
+    r.querySelectorAll('input[name="b-tx"], #b-fund, #b-spread, #b-amt').forEach(function (el) { el.oninput = hint; el.onchange = hint; });
+    hint();
+    $('#b-go', r).onclick = function (e) {
+      var c = $('input[name="b-tx"]:checked', r), id = c ? c.value : '', a = amt(), date = t0;
+      if (id) S.data.tx.forEach(function (x) { if (x.id === id) date = x.date; }); else date = $('#b-date', r).value || t0;
+      if (!(a > 0)) return toast('Enter what you paid.');
+      var f = Math.max(0, Math.min(Number($('#b-fund', r).value) || 0, F, a));
+      var body = { txId: id, fromFund: f, spread: Number($('#b-spread', r).value) || 1, period: periodOf(date) };
+      if (!id) body.newTx = { amount: a, date: date, merchant: w.name, category: 'Shopping' };
+      apply(api('apiBuyWish', w.id, body), e.currentTarget, 'Marked as bought');
+    };
+  });
+}
+
+function fundSheet() {
+  var log = fundLog(), F = fundBalance();
+  var html = '<div class="big" style="font:600 40px/1 var(--font-display);margin:4px 0 8px">' + (F < 0 ? '−' : '') + money(F, 0) + '<span class="cur">SAR</span></div>' +
+    '<p class="muted" style="margin:0 0 14px;font-size:14px">Money set aside for your wishlist. Leftovers you send here at the end of a month add to it; what you use for a wish doesn’t count toward that month’s limit.</p>' +
+    (log.length ? '<div class="panel" style="padding:4px 14px;margin-bottom:16px">' + log.map(function (e) { return '<div class="kv"><span dir="auto">' + esc(e.what) + '</span><span class="num">' + (e.v < 0 ? '−' : '+') + money(e.v, 0) + '</span></div>'; }).join('') + '</div>' : '') +
+    '<label class="field"><span>Starting amount (SAR)</span><input class="inp num" id="fd-seed" type="number" inputmode="decimal" value="' + (setting('fundSeed') || '') + '" placeholder="0"></label>' +
+    '<div class="est">Already saved something toward your wishes? Put it here.</div><div class="btns"><button class="btn" id="fd-save">Save</button></div>';
+  openSheet('Wishlist fund', html, function (r) {
+    $('#fd-save', r).onclick = function (e) { apply(api('apiSaveSettings', { fundSeed: Number($('#fd-seed', r).value) || 0 }), e.currentTarget, 'Saved'); };
+  });
+}
+
+function reparse(el) {
+  if (S.reparsing) return;
+  S.reparsing = true;
+  if (el) { el.disabled = true; var sp = el.querySelector('span'); if (sp) sp.innerHTML = '<b>Re-reading your texts…</b> This can take up to a minute. Keep this page open.'; var g = el.querySelector('.go'); if (g) g.textContent = ''; }
+  api('apiReparse').then(function (res) {
+    S.reparsing = false; setData(res.data);
+    var c = res.counts;
+    toast('Done: ' + c.updated.toLocaleString('en-US') + ' updated, ' + c.toBudget + ' moved from review into your budget, ' + c.dropped + ' removed (codes, notices, declined).', 9000);
+  }).catch(function (e) { S.reparsing = false; render(); fail(e); });
+}
+
 function copyRow(text, id) {
   return '<div class="copy"><code id="' + id + '">' + esc(text) + '</code><button type="button" data-copy="' + id + '">Copy</button></div>';
 }
@@ -734,8 +1275,8 @@ function setupSheet() {
       '<li>Name the macro Masroof and save it.</li></ol></div></div>' +
     '<div class="step"><span class="n">3</span><div><h4>Keep it running on your Samsung</h4><p>Settings → Apps → MacroDroid → Battery → <b>Unrestricted</b>. Without this, Samsung puts MacroDroid to sleep and texts get missed.</p><p>Personal texts and one-time codes are thrown away on arrival. Only money texts are saved, to a Google Sheet in your own Drive.</p></div></div>' +
     '<div class="step"><span class="n">4</span><div><h4>Status</h4>' + status + '</div></div>' +
-    '<div class="step"><span class="n">5</span><div><h4>Budget month</h4><p>Saudi salaries usually land on the 27th, so each month runs from the 27th to the 26th. Change it if you’re paid on another day (1 = calendar months).</p>' +
-      '<div class="copy"><input class="inp num" id="s-day" type="number" min="1" max="28" value="' + startDay() + '" style="max-width:110px"><button type="button" id="s-daybtn">Save</button></div></div></div>' +
+    '<div class="step"><span class="n">5</span><div><h4>Budget month &amp; limit</h4><p>Each month starts the day your salary text arrives. This month runs ' + periodRange(periodOf(today())) + '.</p>' +
+      '<div class="btns"><button class="btn ghost" id="s-limit">Limit &amp; month settings</button></div></div></div>' +
     '<div class="step"><span class="n">6</span><div><h4>Try a text</h4><p>Paste any bank text to see how it’s read. Handy for checking your bank’s format.</p>' +
       '<textarea class="inp" id="t-sms" dir="auto" placeholder="Paste a bank SMS here"></textarea><div class="btns"><button class="btn ghost" id="t-read">Read it</button><button class="btn" id="t-add" hidden>Add to budget</button></div><div id="t-out"></div></div></div>' +
     '<div class="step"><span class="n">7</span><div><h4>Import older texts</h4><p>Only new texts arrive automatically. To bring in months of past transactions at once, load a backup of your texts.</p><div class="btns" style="margin-bottom:12px"><button class="btn" id="i-backup">Import from a backup file</button></div><p>Or paste a few texts here, with a blank line between each. Dates are read from the texts.</p>' +
@@ -754,7 +1295,7 @@ function setupSheet() {
         else { selectText(el); toast('Selected. Long-press to copy.'); }
       };
     });
-    $('#s-daybtn', r).onclick = function (e) { apply(api('apiSetStartDay', Number($('#s-day', r).value)), e.currentTarget, 'Budget month updated'); };
+    $('#s-limit', r).onclick = limitSheet;
     var lastText = '';
     $('#t-read', r).onclick = function () {
       lastText = $('#t-sms', r).value.trim(); if (!lastText) return toast('Paste a text first.');
@@ -939,6 +1480,17 @@ document.addEventListener('click', function (e) {
   else if (a === 'newgoal') goalSheet(null);
   else if (a === 'setup') setupSheet();
   else if (a === 'import') importSheet();
+  else if (a === 'limit') limitSheet();
+  else if (a === 'close') closeMonthSheet(el.dataset.p);
+  else if (a === 'reparse') reparse(el);
+  else if (a === 'wish') wishSheet(el.dataset.id);
+  else if (a === 'newwish') wishSheet(null);
+  else if (a === 'fund') fundSheet();
+});
+document.addEventListener('input', function (e) {
+  if (e.target.id !== 'q') return;
+  S.q = e.target.value; S.shown = 60;
+  var b = $('#ledgerBody'); if (b) b.innerHTML = ledgerBody(totals(S.period));
 });
 var rz; window.addEventListener('resize', function () { clearTimeout(rz); rz = setTimeout(drawTrend, 150); });
 
@@ -946,6 +1498,7 @@ function setData(d, keepSheet) {
   if (S.seen) d.tx.forEach(function (x) { if (!S.seen[x.id]) S.fresh[x.id] = 1; });
   S.seen = {}; d.tx.forEach(function (x) { S.seen[x.id] = 1; });
   S.data = d;
+  derive();
   render();
   setTimeout(function () { S.fresh = {}; }, 2500);
 }
@@ -962,8 +1515,10 @@ if (!GAS && !DEMO && !CFG) {
   load().then(function () { if (BOOT.first && !DEMO) setupSheet(); });
 }
 if (GAS || DEMO || CFG) {
-  setInterval(function () { if (!document.hidden && !$('#sheetRoot').innerHTML) load(true); }, 45000);
-  document.addEventListener('visibilitychange', function () { if (!document.hidden && !$('#sheetRoot').innerHTML) load(true); });
+  var quiet = function () { return !document.hidden && !$('#sheetRoot').innerHTML && !S.reparsing && document.activeElement !== $('#q'); };
+  setInterval(function () { if (quiet()) load(true); }, 45000);
+  document.addEventListener('visibilitychange', function () { if (quiet()) load(true); });
+  loadFx();
 }
 
 /* ---------- example data, used only when this file is opened outside Google ---------- */
@@ -973,6 +1528,20 @@ function demoApi(fn, args) {
   var d = DEMO_DB;
   if (fn === 'apiSetBudget') { if (args[1] > 0) d.budgets[args[0]] = args[1]; else delete d.budgets[args[0]]; }
   if (fn === 'apiSetStartDay') d.settings.startDay = args[0];
+  if (fn === 'apiSaveSettings') { var st = args[0]; ['limit', 'big', 'startDay', 'fundSeed'].forEach(function (k) { if (st[k] !== undefined) d.settings[k] = +st[k]; }); if (st.limit === 0) d.settings.limitStart = ''; else if (st.limit && !d.settings.limitStart) d.settings.limitStart = st.limitStart; }
+  if (fn === 'apiCloseMonth') { d.months = d.months.filter(function (r) { return r.period !== args[0].period; }); d.months.push(args[0]); }
+  if (fn === 'apiReopenMonth') d.months = d.months.filter(function (r) { return r.period !== args[0]; });
+  if (fn === 'apiSaveWish') { var w = args[0]; if (w.id) d.wishes.forEach(function (x) { if (x.id === w.id) Object.assign(x, w); }); else d.wishes.push(Object.assign({ status: 'want', fromFund: 0, spread: 1, added: d.now.slice(0, 10) }, w, { id: 'w' + Date.now() })); }
+  if (fn === 'apiDeleteWish') d.wishes = d.wishes.filter(function (x) { return x.id !== args[0]; });
+  if (fn === 'apiBuyWish') d.wishes.forEach(function (x) {
+    if (x.id !== args[0]) return; var b = args[1], tid = b.txId;
+    if (!tid) { tid = 'd' + Date.now(); d.tx.push({ id: tid, received: d.now, date: b.newTx.date, direction: 'out', amount: +b.newTx.amount, merchant: b.newTx.merchant, category: 'Shopping', source: 'manual', sender: '', sms: '', note: '' }); }
+    d.tx.forEach(function (t) { if (t.id === tid) t.spread = b.spread > 1 ? b.spread : 0; });
+    Object.assign(x, { status: 'bought', txId: tid, fromFund: b.fromFund, spread: b.spread, boughtAt: b.period });
+  });
+  if (fn === 'apiUnbuyWish') d.wishes.forEach(function (x) { if (x.id === args[0]) Object.assign(x, { status: 'want', txId: '', fromFund: 0, spread: 1, boughtAt: '' }); });
+  if (fn === 'apiResolveMany') { var ids = {}; args[0].forEach(function (it) { ids[it.id] = 1; }); d.review = d.review.filter(function (x) { return !ids[x.id]; }); }
+  if (fn === 'apiReparse') { d.settings.parsedWith = d.settings.parserVersion; return { counts: { updated: 0, toBudget: 0, dropped: 0 }, data: d }; }
   if (fn === 'apiAddTx') d.tx.push(Object.assign({ id: 'd' + Date.now(), received: d.now, source: 'manual', sender: '', sms: '' }, args[0], { amount: +args[0].amount }));
   if (fn === 'apiDeleteTx') d.tx = d.tx.filter(function (x) { return x.id !== args[0]; });
   if (fn === 'apiUpdateTx') d.tx.forEach(function (x) { if (x.id === args[0]) Object.assign(x, args[1], { amount: +args[1].amount }); });
@@ -1012,7 +1581,10 @@ function buildDemo() {
   }
   return {
     tx: tx,
-    review: [{ id: 'r1', received: iso(now, 11, 3), sender: 'AlRajhiBank', sms: 'شراء دولي\nمبلغ: USD 20.00\nلدى: OPENAI *CHATGPT SUBSCR\nفي: ' + iso(now, 11, 3).slice(2, 10), reason: 'Foreign currency (USD 20), enter the SAR amount' }],
+    review: [{ id: 'r1', received: iso(now, 11, 3), sender: 'AlRajhiBank', sms: 'شراء دولي\nمبلغ: USD 20.00\nلدى: OPENAI *CHATGPT SUBSCR\nفي: ' + iso(now, 11, 3).slice(2, 10), reason: 'Foreign currency (USD 20): enter what was charged in SAR', fxCur: 'USD', fxAmt: 20, merchant: 'OPENAI *CHATGPT SUBSCR', direction: 'out' }],
+    months: [], fxApprox: { USD: 3.75, EUR: 4.35 },
+    wishes: [{ id: 'w1', name: 'iPad Pro', price: 4800, priority: 1, note: '', status: 'want', txId: '', fromFund: 0, spread: 1, boughtAt: '', added: '2026-10-01' },
+      { id: 'w2', name: 'Padel racket', price: 950, priority: 2, note: '', status: 'want', txId: '', fromFund: 0, spread: 1, boughtAt: '', added: '2026-10-05' }],
     rules: [{ keyword: 'jahez', category: 'Food & dining' }, { keyword: 'barn', category: 'Coffee' }, { keyword: 'panda', category: 'Groceries' }],
     budgets: { 'Food & dining': 1200, 'Coffee': 450, 'Groceries': 1500, 'Shopping': 800, 'Transport & fuel': 500 },
     goals: [{ id: 'g1', name: 'Travel fund', target: 8000, saved: 3200 }, { id: 'g2', name: 'Emergency fund', target: 30000, saved: 12400 }],
@@ -1021,7 +1593,7 @@ function buildDemo() {
       { name: 'Housing', kind: 'expense' }, { name: 'Travel', kind: 'expense' }, { name: 'Government & fees', kind: 'expense' }, { name: 'Family & giving', kind: 'expense' },
       { name: 'Transfers out', kind: 'expense' }, { name: 'Cash withdrawal', kind: 'expense' }, { name: 'Other', kind: 'expense' }, { name: 'Installments', kind: 'debt' },
       { name: 'Savings & investing', kind: 'savings' }, { name: 'Salary', kind: 'income' }, { name: 'Refund', kind: 'income' }, { name: 'Other income', kind: 'income' }, { name: 'Own accounts', kind: 'ignore' }],
-    settings: { startDay: 27 },
+    settings: { startDay: 27, limit: 6000, limitStart: '', big: 500, fundSeed: 1200, parserVersion: '3', parsedWith: '3' },
     last: { at: iso(now, 14, 22), from: 'AlRajhiBank', status: 'tx' },
     sheetUrl: '',
     now: iso(now, 15, 40)
