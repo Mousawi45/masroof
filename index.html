@@ -457,6 +457,23 @@ function derive() {
   S.tripTx = {}; S.tripById = {};
   d.trips.forEach(function (t) { S.tripById[t.id] = t; S.tripTx[t.id] = []; });
   d.tx.forEach(function (x) { if (x.trip && S.tripTx[x.trip]) S.tripTx[x.trip].push(x); else if (x.trip) delete x.trip; });
+  d.people = d.people || []; d.loanEntries = d.loanEntries || [];
+  S.personById = {}; S.loanOf = {}; S.loanTx = {};
+  var keys = [];
+  d.people.forEach(function (p) {
+    S.personById[p.id] = p; S.loanTx[p.id] = [];
+    if (p.auto) aliasesOf(p).forEach(function (a) { keys.push({ k: a, p: p }); });
+  });
+  keys.sort(function (a, b) { return b.k.length - a.k.length; });
+  d.tx.forEach(function (x) {
+    var pid = '';
+    if (x.loan === '-') return;
+    if (x.loan && S.personById[x.loan]) pid = x.loan;
+    else if (!x.trip && x.category !== 'Own accounts' && keys.length) {
+      for (var i = 0; i < keys.length; i++) if (x.date >= keys[i].p.since && nameHit(x.merchant, keys[i].k)) { pid = keys[i].p.id; break; }
+    }
+    if (pid) { S.loanOf[x.id] = pid; S.loanTx[pid].push(x); }
+  });
   d.tx.forEach(function (x) {
     var p = periodOf(x.date); S.perOf[x.id] = p;
     (S.byPeriod[p] || (S.byPeriod[p] = [])).push(x);
@@ -483,10 +500,11 @@ function totals(key) {
 function limitOn() { return setting('limit') > 0 && !!(S.data.settings.limitStart); }
 function countsToLimit(x) {
   if (x.direction !== 'out' || x.excl) return false;
+  if (S.loanOf && S.loanOf[x.id]) return false;                      // money you lent comes back
   if (x.trip) return x.category !== 'Own accounts';                // everything on a trip is trip spending
   var k = kindOf(x.category); return k === 'expense' || k === 'debt';
 }
-function isTripBack(x) { return x.trip && x.direction === 'in' && !x.excl && x.category !== 'Own accounts'; }
+function isTripBack(x) { return x.trip && x.direction === 'in' && !x.excl && x.category !== 'Own accounts' && !(S.loanOf && S.loanOf[x.id]); }
 function fundPart(x) { var w = S.wishByTx[x.id]; return w ? Math.min(w.fromFund || 0, x.amount) : 0; }
 /* What counts against the limit in a month: all spending, minus what you switched off, minus what the
    wishlist fund paid. A purchase spread over n months counts 1/n in each of them. */
@@ -594,7 +612,7 @@ function catActuals(key) {
   (S.byPeriod[key] || []).forEach(function (x) {
     if (isTripBack(x)) { a.Travel = (a.Travel || 0) - x.amount; return; }
     if (x.trip && countsToLimit(x)) { if (!(x.spread > 1)) a.Travel = (a.Travel || 0) + x.amount - fundPart(x); return; }
-    if (x.direction !== 'out' || x.excl) return;
+    if (x.direction !== 'out' || x.excl || S.loanOf[x.id]) return;
     var k = kindOf(x.category);
     if (k === 'ignore' || k === 'income') return;
     if (x.spread > 1 && (k === 'expense' || k === 'debt')) return;
@@ -720,10 +738,11 @@ function render() {
   var t = totals(S.period);
   var h = '';
   h += header(d, cur);
-  h += '<div class="tabs" role="tablist">' + [['home', 'Overview'], ['plan', 'Budget plan'], ['trips', 'Trips']].map(function (v) {
+  h += '<div class="tabs" role="tablist">' + [['home', 'Overview'], ['plan', 'Plan'], ['trips', 'Trips'], ['loans', 'Loans']].map(function (v) {
     return '<button data-act="view" data-v="' + v[0] + '" class="' + (S.view === v[0] ? 'on' : '') + '">' + v[1] + '</button>'; }).join('') + '</div>';
   if (S.view === 'plan') { $('#app').innerHTML = h + planView(); $('#fab').hidden = false; return; }
   if (S.view === 'trips') { $('#app').innerHTML = h + tripsView(); $('#fab').hidden = false; return; }
+  if (S.view === 'loans') { $('#app').innerHTML = h + loansView(); $('#fab').hidden = false; return; }
   if (GAS && appLink()) h += '<div class="banner demo"><span>Open Masroof from its own app page to get rid of Google’s banner.</span><a class="go" href="' + esc(appLink()) + '" target="_blank" rel="noopener" style="color:var(--good)">Open app</a></div>';
   if (DEMO) h += '<div class="banner demo"><span>Preview with <b>example data</b>. Your real budget fills in from your bank texts once the script is deployed.</span></div>';
   var st = d.settings || {}, stored = d.tx.length + d.review.length;
@@ -918,6 +937,138 @@ function heatmap(key) {
     '<p class="muted" style="font-size:12.5px;margin:6px 2px 0">Months before you made a plan are measured against your current standard plan. Tap a month to open it.</p></section>';
 }
 
+/* ---------- loans ---------- */
+function dayY(d) { return dayLabel(d) + (d.slice(0, 4) !== today().slice(0, 4) ? ' ' + d.slice(0, 4) : ''); }
+function aliasesOf(p) {
+  var a = String(p.aliases || '').trim() ? String(p.aliases).split(/[,،\n\/]/) : [p.name];
+  return a.map(function (x) { return foldS(x).replace(/\s+/g, ' ').trim(); }).filter(function (x, i, arr) { return x.length >= 3 && arr.indexOf(x) === i; });
+}
+/* A name matches only at the start of a word: "hashim" finds "HASHIM AL TAAHA" but not "ALHASHIM". */
+function nameHit(merchant, alias) {
+  var m = ' ' + foldS(merchant).replace(/[^a-z0-9\u0600-\u06FF]+/g, ' ') + ' ', a = alias.replace(/[^a-z0-9\u0600-\u06FF]+/g, ' ').trim();
+  return !!a && m.indexOf(' ' + a) >= 0;
+}
+/* Positive = they owe you. Money you send raises it, money they send lowers it. */
+function loanHistory(p) {
+  var rows = (S.loanTx[p.id] || []).map(function (x) { return { date: x.date, at: x.received, what: x.merchant, amt: x.direction === 'out' ? x.amount : -x.amount, x: x }; })
+    .concat(S.data.loanEntries.filter(function (e) { return e.person === p.id; }).map(function (e) { return { date: e.date, at: e.date, what: e.note || 'Cash', amt: e.amount, e: e }; }));
+  rows.sort(function (a, b) { return (a.date + a.at) < (b.date + b.at) ? -1 : 1; });
+  var bal = 0; rows.forEach(function (r) { bal += r.amt; r.bal = bal; });
+  return { rows: rows, bal: Math.round(bal * 100) / 100 };
+}
+function oweText(p, bal) {
+  if (Math.abs(bal) < 1) return 'All settled with ' + p.name;
+  return bal > 0 ? p.name + ' owes you ' + money(bal, 0) : 'You owe ' + p.name + ' ' + money(-bal, 0);
+}
+/* People you move money with but haven't added, by how often. */
+function loanSuggestions() {
+  var since = addDays(today(), -365), c = {}, known = [];
+  S.data.people.forEach(function (p) { known = known.concat(aliasesOf(p)); });
+  S.data.tx.forEach(function (x) {
+    if (x.date < since || S.loanOf[x.id] || x.trip) return;
+    if (known.some(function (a) { return nameHit(x.merchant, a); })) return;
+    if (['Loans & pass-through', 'Transfers out', 'Other income'].indexOf(x.category) < 0) return;
+    var k = x.merchant.trim(); if (!k || /^(salary|refund|own transfer|transfer)$/i.test(k)) return;
+    var e = c[k] || (c[k] = { name: k, n: 0, out: 0, inn: 0 }); e.n++; if (x.direction === 'out') e.out += x.amount; else e.inn += x.amount;
+  });
+  return Object.keys(c).map(function (k) { return c[k]; }).filter(function (e) { return e.n >= 3; }).sort(function (a, b) { return b.n - a.n; }).slice(0, 6);
+}
+function loansView() {
+  var ps = S.data.people.map(function (p) { var h = loanHistory(p); return { p: p, bal: h.bal, last: h.rows.length ? h.rows[h.rows.length - 1].date : '', n: h.rows.length }; });
+  var owed = 0, owe = 0; ps.forEach(function (o) { if (o.bal > 0) owed += o.bal; else owe -= o.bal; });
+  var h = '<div class="hero"><div class="label">Loans</div>';
+  if (!ps.length) h += '<p style="margin:8px 0 4px;font-size:15px">Keep a running balance with each person you lend to or borrow from. Bank transfers with them are added by themselves; cash you add by hand. You start from what each of you owes today.</p>';
+  else h += '<div class="tripstat" style="grid-template-columns:1fr 1fr;margin-bottom:0"><div><div class="k">Owed to you</div><div class="v" style="color:var(--good)">' + money(owed, 0) + '</div></div><div><div class="k">You owe</div><div class="v" style="color:' + (owe ? 'var(--warn)' : 'var(--ink)') + '">' + money(owe, 0) + '</div></div></div>';
+  h += '</div>';
+  if (ps.length) {
+    ps.sort(function (a, b) { return Math.abs(b.bal) - Math.abs(a.bal); });
+    h += '<section><div class="sechead"><h2>People</h2></div><div class="panel">' + ps.map(function (o) {
+      var col = Math.abs(o.bal) < 1 ? 'var(--ink-3)' : o.bal > 0 ? 'var(--good)' : 'var(--warn)';
+      return '<button class="brow" data-act="person" data-id="' + esc(o.p.id) + '"><div class="l1"><span class="nm" dir="auto">' + esc(o.p.name) + '</span><span class="amt" style="color:' + col + '"><b style="color:inherit">' + (Math.abs(o.bal) < 1 ? 'settled' : money(o.bal, 0)) + '</b></span></div>' +
+        '<div class="l3"><span>' + (Math.abs(o.bal) < 1 ? 'Even' : o.bal > 0 ? 'Owes you' : 'You owe') + (o.last ? ' · last ' + shortDay(o.last) + ' ' + o.last.slice(0, 4) : '') + '</span><span>' + o.n + (o.n === 1 ? ' entry' : ' entries') + '</span></div></button>';
+    }).join('') + '</div></section>';
+  }
+  var sug = loanSuggestions();
+  if (sug.length) h += '<section><div class="sechead"><h2>People you often transfer with</h2></div><div class="panel" style="padding:0 12px">' + sug.map(function (e, i) {
+    return '<div class="trx"><span class="mid"><b dir="auto">' + esc(e.name) + '</b><small>' + e.n + ' transfers this year · out ' + money(e.out, 0) + ' · in ' + money(e.inn, 0) + '</small></span><button class="chipbtn" data-act="personadd" data-i="' + i + '">Add</button></div>';
+  }).join('') + '</div></section>';
+  h += '<div class="foot" style="margin-top:12px"><button data-act="personnew">+ Add a person</button></div>' +
+    '<p class="muted" style="font-size:12.5px;margin:10px 2px 0">Transfers with the people here don’t count as spending or income in your limit and plan, since the money comes back. A transfer that wasn’t a loan can be switched off from its details or from the person’s page.</p>';
+  return h;
+}
+
+function personSheet(id) {
+  var p = S.personById[id];
+  if (!p) return closeSheet();
+  var hist = loanHistory(p), bal = hist.bal;
+  var html = '<div class="settle' + (bal < -0.5 ? ' owe' : '') + '" style="margin-top:0"><b class="big" dir="auto">' + esc(oweText(p, bal)) + '</b>' + (Math.abs(bal) >= 1 ? 'SAR, counting from ' + shortDay(p.since) + ' ' + p.since.slice(0, 4) : '') + '</div>' +
+    '<div class="qbtns"><button type="button" data-k="lent">I lent (cash)</button><button type="button" data-k="borrowed">I borrowed (cash)</button><button type="button" data-k="back">They paid me back</button><button type="button" data-k="paid">I paid them back</button>' + (Math.abs(bal) >= 1 ? '<button type="button" data-k="settle">Mark as settled</button>' : '') + '</div>' +
+    '<div id="pe-form" hidden><div class="row2"><label class="field"><span id="pe-lbl">Amount (SAR)</span><input class="inp num" id="pe-amt" type="number" inputmode="decimal"></label><label class="field"><span>Date</span><input class="inp" id="pe-date" type="date" value="' + today() + '"></label></div>' +
+    '<label class="field"><span>Note</span><input class="inp" id="pe-note" dir="auto" placeholder="Optional"></label><div class="btns" style="margin-top:0"><button class="btn" id="pe-go">Add</button></div></div>' +
+    '<div class="muted" style="font-size:12.5px;margin:2px 0 6px">Bank transfers with ' + esc(p.name) + ' are added by themselves. Use these buttons for cash or anything the bank didn’t see.</div>' +
+    '<div class="h4">History · ' + hist.rows.length + '</div><div class="panel" style="padding:0 12px">' + (hist.rows.length ? hist.rows.slice().reverse().map(function (r) {
+      return '<div class="trx"><span class="mid"><b dir="auto">' + esc(r.what) + '</b><small>' + dayY(r.date) + ' · ' + (r.x ? 'bank' : 'added by you') + ' · balance ' + smoney(r.bal, 0) + '</small></span>' +
+        '<span class="num" style="color:' + (r.amt > 0 ? 'var(--ink)' : 'var(--good)') + '">' + (r.amt > 0 ? '+' : '−') + money(r.amt, 2) + '</span>' +
+        (r.x ? '<button class="xbtn pe-not" data-id="' + esc(r.x.id) + '" aria-label="Not a loan" title="Not a loan">×</button>' : '<button class="xbtn pe-del" data-id="' + esc(r.e.id) + '" aria-label="Delete">×</button>') + '</div>';
+    }).join('') : '<div class="empty">Nothing yet.</div>') + '</div>' +
+    '<div class="muted" style="font-size:12.5px;margin:8px 2px 0">+ raises what they owe you (you sent money), − lowers it (they sent money). × on a bank transfer means it wasn’t a loan.</div>' +
+    '<div class="btns" style="margin-top:18px"><button class="btn ghost" id="pe-edit">Edit</button><button class="btn danger" id="pe-delp">Remove person</button></div>';
+  openSheet(p.name, html, function (r) {
+    var kind = '';
+    var labels = { lent: 'You lent (SAR)', borrowed: 'You borrowed (SAR)', back: 'They paid you (SAR)', paid: 'You paid them (SAR)' };
+    r.querySelectorAll('.qbtns [data-k]').forEach(function (b) { b.onclick = function () {
+      kind = b.dataset.k;
+      if (kind === 'settle') { busy(b, true); api('apiAddLoanEntry', { person: id, date: today(), amount: -bal, note: 'Settled' }).then(function (d) { setData(d); toast('Settled'); personSheet(id); }).catch(function (e) { busy(b, false); fail(e); }); return; }
+      $('#pe-form', r).hidden = false; $('#pe-lbl', r).textContent = labels[kind]; $('#pe-amt', r).focus();
+    }; });
+    $('#pe-go', r).onclick = function (e) {
+      var a = Number($('#pe-amt', r).value) || 0; if (!(a > 0)) return toast('Enter the amount.');
+      var sign = kind === 'lent' || kind === 'paid' ? 1 : -1;
+      busy(e.currentTarget, true);
+      api('apiAddLoanEntry', { person: id, date: $('#pe-date', r).value || today(), amount: sign * a, note: $('#pe-note', r).value || { lent: 'Lent in cash', borrowed: 'Borrowed in cash', back: 'Paid me back', paid: 'I paid back' }[kind] })
+        .then(function (d) { setData(d); toast('Added'); personSheet(id); }).catch(function (er) { busy(e.currentTarget, false); fail(er); });
+    };
+    r.querySelectorAll('.pe-not').forEach(function (b) { b.onclick = function () { busy(b, true); api('apiUpdateTx', b.dataset.id, { loan: '-' }, false).then(function (d) { setData(d); personSheet(id); }).catch(function (e) { busy(b, false); fail(e); }); }; });
+    r.querySelectorAll('.pe-del').forEach(function (b) { b.onclick = function () { busy(b, true); api('apiDeleteLoanEntry', b.dataset.id).then(function (d) { setData(d); personSheet(id); }).catch(function (e) { busy(b, false); fail(e); }); }; });
+    $('#pe-edit', r).onclick = function () { personEdit(p); };
+    var del = $('#pe-delp', r), armed = false;
+    del.onclick = function () { if (!armed) { armed = true; del.classList.add('arm'); del.textContent = 'Tap again to remove'; return; } apply(api('apiDeletePerson', id), del, 'Removed'); };
+  }, true);
+}
+
+function personEdit(p, pre) {
+  var isNew = !p; p = p || { name: pre ? pre.name : '', aliases: pre ? pre.name : '', since: today(), auto: true };
+  var html = '<label class="field"><span>Name</span><input class="inp" id="pp-name" dir="auto" value="' + esc(p.name) + '" placeholder="e.g. Hashim"></label>' +
+    '<label class="field"><span>How the bank writes their name</span><input class="inp" id="pp-al" dir="auto" value="' + esc(p.aliases) + '" placeholder="HASHIM AL TAAHA / هاشم ال طه"></label>' +
+    '<div class="est" id="pp-match"></div>' +
+    (isNew ? '<p style="margin:14px 0 8px;font-weight:500">Right now</p>' +
+      '<label class="opt on"><input type="radio" name="pp-st" value="1" checked><span>They owe me</span></label><label class="opt"><input type="radio" name="pp-st" value="-1"><span>I owe them</span></label><label class="opt"><input type="radio" name="pp-st" value="0"><span>We’re even</span></label>' +
+      '<label class="field" id="pp-amtw"><span>How much (SAR)</span><input class="inp num" id="pp-amt" type="number" inputmode="decimal"></label>' : '') +
+    '<label class="field"><span>Count bank transfers from</span><input class="inp" id="pp-since" type="date" value="' + esc(p.since) + '"></label>' +
+    '<div class="est">Leave it at today if you set the balance above; older transfers are already part of it.</div>' +
+    '<label class="check"><input type="checkbox" id="pp-auto"' + (p.auto ? ' checked' : '') + '><span>Add bank transfers with them by themselves</span></label>' +
+    '<div class="btns"><button class="btn" id="pp-save">' + (isNew ? 'Add' : 'Save') + '</button></div>';
+  openSheet(isNew ? 'Add a person' : 'Edit ' + p.name, html, function (r) {
+    function preview() {
+      var al = aliasesOf({ name: $('#pp-name', r).value, aliases: $('#pp-al', r).value }), since = $('#pp-since', r).value || today();
+      var hits = S.data.tx.filter(function (x) { if (x.trip || x.category === 'Own accounts') return false; return al.some(function (a) { return nameHit(x.merchant, a); }); });
+      var names = {}; hits.forEach(function (x) { names[x.merchant] = 1; });
+      var after = hits.filter(function (x) { return x.date >= since; }).length;
+      $('#pp-match', r).textContent = al.length ? (hits.length ? 'Matches ' + hits.length + ' transfers in your history (' + after + ' from the start date): ' + Object.keys(names).slice(0, 4).join(', ') : 'No transfers match yet. Separate spellings with a slash.') : 'Separate spellings with a slash.';
+    }
+    r.addEventListener('input', preview); preview();
+    r.querySelectorAll('input[name="pp-st"]').forEach(function (inp) { inp.onchange = function () { r.querySelectorAll('.opt').forEach(function (o) { o.classList.toggle('on', o.contains(inp)); }); $('#pp-amtw', r).hidden = inp.value === '0'; }; });
+    $('#pp-save', r).onclick = function (e) {
+      var o = { id: isNew ? '' : p.id, name: $('#pp-name', r).value.trim(), aliases: $('#pp-al', r).value, since: $('#pp-since', r).value || today(), auto: $('#pp-auto', r).checked };
+      if (!o.name) return toast('Add their name.');
+      var opening = null;
+      if (isNew) { var st = Number(($('input[name="pp-st"]:checked', r) || {}).value || 0), a = Number($('#pp-amt', r).value) || 0; if (st && a > 0) opening = { amount: st * a, date: o.since, note: 'Starting balance' }; }
+      busy(e.currentTarget, true);
+      api('apiSavePerson', o, opening).then(function (d) { setData(d); toast(isNew ? 'Added' : 'Saved'); personSheet(d.personId || o.id); }).catch(function (er) { busy(e.currentTarget, false); fail(er); });
+    };
+  });
+}
+
 /* ---------- trips ---------- */
 var CUR_COUNTRY = { GEL: 'Georgia', TRY: 'Turkey', QAR: 'Qatar', AED: 'UAE', BHD: 'Bahrain', KWD: 'Kuwait', OMR: 'Oman', JOD: 'Jordan', EGP: 'Egypt',
   GBP: 'UK', MAD: 'Morocco', CHF: 'Switzerland', PLN: 'Poland', CZK: 'Czechia', HUF: 'Hungary', ALL: 'Albania', RSD: 'Serbia', BAM: 'Bosnia',
@@ -931,7 +1082,7 @@ function peopleOf(str) {
     return al.length ? { name: al[0], keys: al.map(foldS) } : null;
   }).filter(Boolean);
 }
-function isPerson(merchant, ppl) { var m = foldS(merchant); return ppl.some(function (p) { return p.keys.some(function (k) { return m.indexOf(k) >= 0; }); }); }
+function isPerson(merchant, ppl) { return ppl.some(function (p) { return p.keys.some(function (k) { return nameHit(merchant, k); }); }); }
 function countryOf(txs) {
   var c = {};
   txs.forEach(function (x) {
@@ -1044,7 +1195,7 @@ function tripSheet(id) {
   function row(x, inTrip, why) {
     var person = st.ppl.length && isPerson(x.merchant, st.ppl), sh = '';
     if (inTrip && st.ppl.length && x.direction === 'out' && !person) sh = '<button class="chipbtn t-sh' + (x.shared ? ' on' : '') + '" data-id="' + esc(x.id) + '">' + (x.shared ? 'shared' : 'mine') + '</button>';
-    return '<div class="trx"><span class="mid"><b dir="auto">' + esc(x.merchant) + '</b><small>' + dayLabel(x.date) + ' ' + x.date.slice(0, 4) + ' · ' + esc(why || x.category) + (x.fxCur ? ' · ' + esc(x.fxCur) + ' ' + money(x.fxAmt, 2) : '') + '</small></span>' + sh +
+    return '<div class="trx"><span class="mid"><b dir="auto">' + esc(x.merchant) + '</b><small>' + dayY(x.date) + ' · ' + esc(why || x.category) + (x.fxCur ? ' · ' + esc(x.fxCur) + ' ' + money(x.fxAmt, 2) : '') + '</small></span>' + sh +
       '<span class="num" style="color:' + (x.direction === 'in' ? 'var(--good)' : 'var(--ink)') + '">' + (x.direction === 'in' ? '+' : '−') + money(x.amount, 2) + '</span>' +
       (inTrip ? '<button class="xbtn t-rm" data-id="' + esc(x.id) + '" aria-label="Remove from trip">×</button>' : '<button class="chipbtn t-add" data-id="' + esc(x.id) + '">Add</button>') + '</div>';
   }
@@ -1259,6 +1410,7 @@ function ledgerBody(t) {
     if (x.spread > 1) extra += ' · spread over ' + x.spread + ' months';
     if (S.wishByTx[x.id]) extra += ' · wishlist';
     if (x.trip && S.tripById[x.trip]) extra += ' · ' + S.tripById[x.trip].name;
+    if (S.loanOf[x.id]) extra += ' · loan: ' + S.personById[S.loanOf[x.id]].name;
     body += '<button class="trow' + (S.fresh[x.id] ? ' fresh' : '') + '" data-act="tx" data-id="' + esc(x.id) + '">' +
       '<span class="ic' + (isIn ? ' in' : '') + '" dir="auto">' + esc(initials(x.merchant)) + '</span>' +
       '<span class="mid"><span class="mer" dir="auto" style="display:block">' + esc(x.merchant) + '</span><span class="meta" style="display:block">' + esc(x.category) + extra + (timeOf(x.received) && x.source === 'sms' ? ' · ' + timeOf(x.received) : '') + '<span class="src">' + src + '</span></span></span>' +
@@ -1309,10 +1461,11 @@ function goals() {
 function openSheet(title, html, mount, keep) {
   var root = $('#sheetRoot'), old = $('.sheet', root);
   if (keep && old) {
-    var top = old.scrollTop;
+    var top = old.scrollTop, ob = $('.sheetbody', root), nb = ob.cloneNode(false);   // fresh body: no listeners from the last page
     $('.sheethead h3', root).textContent = title;
-    $('.sheetbody', root).innerHTML = html;
-    if (mount) mount($('.sheetbody', root));
+    ob.parentNode.replaceChild(nb, ob);
+    nb.innerHTML = html;
+    if (mount) mount(nb);
     old.scrollTop = top;
     return;
   }
@@ -1365,6 +1518,9 @@ function txSheet(id) {
     (S.data.trips.length ? '<label class="field"><span>Trip</span><select class="inp" id="f-trip"><option value="">Not part of a trip</option>' + S.data.trips.slice().sort(function (a, b) { return a.start < b.start ? 1 : -1; }).map(function (t) {
       return '<option value="' + esc(t.id) + '"' + (x.trip === t.id ? ' selected' : '') + '>' + esc(t.name) + ' · ' + shortDay(t.start) + ' ' + t.start.slice(0, 4) + '</option>'; }).join('') + '</select></label>' +
       '<label class="check" id="f-sharedw"' + (x.trip && x.direction === 'out' ? '' : ' hidden') + '><input type="checkbox" id="f-shared"' + (x.shared ? ' checked' : '') + '><span>Shared with my travel companions<br><small class="muted">Split equally when working out who owes whom.</small></span></label>' : '') +
+    (S.data.people.length ? '<label class="field"><span>Loan</span><select class="inp" id="f-loan"><option value="">' + (x.loan !== '-' && !x.loan && S.loanOf[x.id] ? 'Automatic: ' + esc(S.personById[S.loanOf[x.id]].name) + '’s balance' : 'Automatic (no one matched)') + '</option>' +
+      S.data.people.map(function (pp) { return '<option value="' + esc(pp.id) + '"' + (x.loan === pp.id ? ' selected' : '') + '>' + esc(pp.name) + '’s balance</option>'; }).join('') +
+      '<option value="-"' + (x.loan === '-' ? ' selected' : '') + '>Not a loan</option></select></label>' : '') +
     '<div id="f-limit"' + (x.direction === 'in' ? ' hidden' : '') + '><label class="check"><input type="checkbox" id="f-count"' + (x.excl ? '' : ' checked') + '><span>Count toward my monthly limit<br><small class="muted">Switch off for money you’ll get back, like paying for a friend.</small></span></label>' +
     '<label class="field"><span>Count it in</span><select class="inp" id="f-spread">' + [1, 2, 3, 4, 6, 9, 12].map(function (n) {
       return '<option value="' + n + '"' + ((x.spread || 1) === n ? ' selected' : '') + '>' + (n === 1 ? 'This month only' : 'Spread over ' + n + ' months (' + money(x.amount / n, 0) + ' a month)') + '</option>';
@@ -1380,6 +1536,7 @@ function txSheet(id) {
       var patch = { merchant: $('#f-mer', r).value, amount: $('#f-amt', r).value, date: $('#f-date', r).value, direction: toggleVal(r), category: cat.value, note: $('#f-note', r).value,
         excl: !$('#f-count', r).checked, spread: Number($('#f-spread', r).value) || 1 };
       if ($('#f-trip', r)) { patch.trip = $('#f-trip', r).value; patch.shared = !!(patch.trip && $('#f-shared', r).checked); }
+      if ($('#f-loan', r)) patch.loan = $('#f-loan', r).value;
       if (!(Number(patch.amount) > 0)) return toast('Enter an amount above zero.');
       apply(api('apiUpdateTx', id, patch, cat.value !== x.category && $('#f-rule', r).checked), e.currentTarget, 'Saved');
     };
@@ -1986,6 +2143,9 @@ document.addEventListener('click', function (e) {
   else if (a === 'view') { S.view = el.dataset.v; render(); window.scrollTo(0, 0); }
   else if (a === 'planedit') planEditor(el.dataset.fill);
   else if (a === 'trip') tripSheet(el.dataset.id);
+  else if (a === 'person') personSheet(el.dataset.id);
+  else if (a === 'personnew') personEdit(null);
+  else if (a === 'personadd') { var sg = loanSuggestions()[+el.dataset.i]; if (sg) personEdit(null, sg); }
   else if (a === 'tripnew') tripEdit(null);
   else if (a === 'tripadd') { var c = detectTrips()[+el.dataset.i]; if (c) tripEdit({ name: c.name, start: c.start, end: c.end }, c.tx.map(function (x) { return x.id; })); }
   else if (a === 'gomonth') { S.period = el.dataset.p; render(); window.scrollTo(0, 0); }
@@ -2046,6 +2206,15 @@ function demoApi(fn, args) {
     d.tx.forEach(function (x) { if (add[x.id]) x.trip = ex.id; if (rem[x.id]) { delete x.trip; delete x.shared; } if (st2.shared && x.id in st2.shared && x.trip === ex.id) { if (st2.shared[x.id]) x.shared = 1; else delete x.shared; } });
     d.tripId = ex.id;
   }
+  if (fn === 'apiSavePerson') {
+    var pr = args[0], ex2 = null; d.people.forEach(function (x) { if (x.id === pr.id) ex2 = x; });
+    if (ex2) Object.assign(ex2, pr); else { ex2 = Object.assign({ aliases: '', auto: true, note: '' }, pr, { id: 'p' + Date.now() }); d.people.push(ex2); }
+    if (args[1]) d.loanEntries.push({ id: 'l' + Date.now(), person: ex2.id, date: args[1].date, amount: args[1].amount, note: args[1].note });
+    d.personId = ex2.id;
+  }
+  if (fn === 'apiAddLoanEntry') d.loanEntries.push(Object.assign({ id: 'l' + Date.now() }, args[0]));
+  if (fn === 'apiDeleteLoanEntry') d.loanEntries = d.loanEntries.filter(function (x) { return x.id !== args[0]; });
+  if (fn === 'apiDeletePerson') { d.people = d.people.filter(function (x) { return x.id !== args[0]; }); d.loanEntries = d.loanEntries.filter(function (x) { return x.person !== args[0]; }); }
   if (fn === 'apiDeleteTrip') { d.trips = d.trips.filter(function (x) { return x.id !== args[0]; }); d.tx.forEach(function (x) { if (x.trip === args[0]) { delete x.trip; delete x.shared; } }); }
   if (fn === 'apiSetStartDay') d.settings.startDay = args[0];
   if (fn === 'apiSaveSettings') { var st = args[0]; ['limit', 'big', 'startDay', 'fundSeed'].forEach(function (k) { if (st[k] !== undefined) d.settings[k] = +st[k]; }); if (st.limit === 0) d.settings.limitStart = ''; else if (st.limit && !d.settings.limitStart) d.settings.limitStart = st.limitStart; }
@@ -2064,7 +2233,7 @@ function demoApi(fn, args) {
   if (fn === 'apiReparse') { d.settings.parsedWith = d.settings.parserVersion; return { counts: { updated: 0, toBudget: 0, dropped: 0 }, data: d }; }
   if (fn === 'apiAddTx') d.tx.push(Object.assign({ id: 'd' + Date.now(), received: d.now, source: 'manual', sender: '', sms: '' }, args[0], { amount: +args[0].amount }));
   if (fn === 'apiDeleteTx') d.tx = d.tx.filter(function (x) { return x.id !== args[0]; });
-  if (fn === 'apiUpdateTx') d.tx.forEach(function (x) { if (x.id === args[0]) Object.assign(x, args[1], { amount: +args[1].amount }); });
+  if (fn === 'apiUpdateTx') d.tx.forEach(function (x) { if (x.id === args[0]) { Object.assign(x, args[1]); if (args[1].amount !== undefined) x.amount = +args[1].amount; } });
   if (fn === 'apiResolveReview') d.review = d.review.filter(function (x) { return x.id !== args[0]; });
   if (fn === 'apiSaveGoal') { var g = args[0]; if (g.id) d.goals.forEach(function (x) { if (x.id === g.id) Object.assign(x, g); }); else d.goals.push(Object.assign({}, g, { id: 'g' + Date.now() })); }
   if (fn === 'apiAddToGoal') d.goals.forEach(function (x) { if (x.id === args[0]) x.saved += args[1]; });
@@ -2106,7 +2275,7 @@ function buildDemo() {
     wishes: [{ id: 'w1', name: 'iPad Pro', price: 4800, priority: 1, note: '', status: 'want', txId: '', fromFund: 0, spread: 1, boughtAt: '', added: '2026-10-01' },
       { id: 'w2', name: 'Padel racket', price: 950, priority: 2, note: '', status: 'want', txId: '', fromFund: 0, spread: 1, boughtAt: '', added: '2026-10-05' }],
     rules: [{ keyword: 'jahez', category: 'Food & dining' }, { keyword: 'barn', category: 'Coffee' }, { keyword: 'panda', category: 'Groceries' }],
-    budgets: { 'Food & dining': 1200, 'Coffee': 450, 'Groceries': 1500, 'Shopping': 800, 'Transport & fuel': 500, 'Savings & investing': 3000 }, budgetRoll: { 'Shopping': 1 }, plans: [], trips: [],
+    budgets: { 'Food & dining': 1200, 'Coffee': 450, 'Groceries': 1500, 'Shopping': 800, 'Transport & fuel': 500, 'Savings & investing': 3000 }, budgetRoll: { 'Shopping': 1 }, plans: [], trips: [], people: [], loanEntries: [],
     goals: [{ id: 'g1', name: 'Travel fund', target: 8000, saved: 3200 }, { id: 'g2', name: 'Emergency fund', target: 30000, saved: 12400 }],
     categories: [{ name: 'Food & dining', kind: 'expense' }, { name: 'Coffee', kind: 'expense' }, { name: 'Groceries', kind: 'expense' }, { name: 'Transport & fuel', kind: 'expense' },
       { name: 'Bills & utilities', kind: 'expense' }, { name: 'Subscriptions', kind: 'expense' }, { name: 'Shopping', kind: 'expense' }, { name: 'Health & fitness', kind: 'expense' },
