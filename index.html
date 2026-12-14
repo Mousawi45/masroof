@@ -45,13 +45,13 @@
 [hidden]{display:none!important}
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:400 15px/1.5 var(--font-body);-webkit-font-smoothing:antialiased;
-  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 96px}
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 160px}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .wrap{max-width:760px;margin:0 auto}
 .num{font-family:var(--font-mono);font-variant-numeric:tabular-nums}
-.cur{font-family:var(--font-body);font-size:.62em;font-weight:500;letter-spacing:.08em;color:var(--ink-3);margin-left:.3em}
+.cur{font-family:var(--font-body);font-size:.62em;font-weight:500;letter-spacing:.08em;color:var(--ink-3);margin-inline-start:.3em}
 .muted{color:var(--ink-3)}
 .label{font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3)}
 
@@ -73,9 +73,9 @@ button{cursor:pointer}
 .arrows button:disabled{opacity:.35;cursor:default}
 
 /* banners */
-.banner{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:0;border-radius:var(--r);padding:12px 14px;margin-bottom:12px;background:var(--warn-soft);color:var(--ink)}
+.banner{display:flex;align-items:center;gap:12px;width:100%;text-align:start;border:0;border-radius:var(--r);padding:12px 14px;margin-bottom:12px;background:var(--warn-soft);color:var(--ink)}
 .banner b{font-weight:600}
-.banner .go{margin-left:auto;font-size:13px;font-weight:600;color:var(--warn)}
+.banner .go{margin-inline-start:auto;font-size:13px;font-weight:600;color:var(--warn)}
 .banner.demo{background:var(--accent-soft)}
 .badge{flex:none;display:inline-grid;place-items:center;min-width:24px;height:24px;border-radius:999px;background:var(--warn);color:var(--surface);font:600 13px/1 var(--font-body);padding:0 7px}
 
@@ -103,14 +103,14 @@ section{margin-top:26px}
 .empty{padding:22px 16px;color:var(--ink-2);font-size:14px;text-align:center}
 
 /* budgets */
-.brow{display:block;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:12px 14px}
+.brow{display:block;width:100%;text-align:start;background:none;border:0;border-top:1px solid var(--line);padding:12px 14px}
 .brow:first-child{border-top:0}
 .brow .l1{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
 .brow .nm{font-weight:500;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .brow .amt{font:400 13.5px var(--font-mono);font-variant-numeric:tabular-nums;color:var(--ink-2);white-space:nowrap}
 .brow .amt b{font-weight:500;color:var(--ink)}
 .track{position:relative;height:8px;border-radius:4px;background:var(--surface-2);margin-top:8px;overflow:hidden}
-.track i{position:absolute;left:0;top:0;bottom:0;border-radius:4px;background:var(--c-out)}
+.track i{position:absolute;inset-inline-start:0;top:0;bottom:0;border-radius:4px;background:var(--c-out)}
 .track.nob i{opacity:.55}
 .track.over i{background:var(--bad)}
 .track.save i{background:var(--c-save)}
@@ -141,7 +141,7 @@ section{margin-top:26px}
 .seg button.on{background:var(--surface);color:var(--ink);font-weight:500;box-shadow:0 1px 2px color-mix(in srgb,var(--ink) 15%,transparent)}
 .day{display:flex;justify-content:space-between;padding:14px 14px 6px;font-size:12px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)}
 .day:first-child{padding-top:10px}
-.trow{display:flex;align-items:center;gap:12px;width:100%;background:none;border:0;text-align:left;padding:10px 14px}
+.trow{display:flex;align-items:center;gap:12px;width:100%;background:none;border:0;text-align:start;padding:10px 14px}
 .trow+.trow{border-top:1px solid var(--line)}
 .trow .ic{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;flex:none;background:var(--surface-2);color:var(--ink-2);font:600 13px/1 var(--font-display)}
 .trow .ic.in{background:var(--accent-soft);color:var(--good)}
@@ -152,12 +152,12 @@ section{margin-top:26px}
 .trow .val.in{color:var(--good)}
 .trow.fresh{animation:fresh 2.2s ease-out}
 @keyframes fresh{from{background:var(--accent-soft)}to{background:transparent}}
-.src{font:500 10px/1 var(--font-mono);letter-spacing:.06em;border:1px solid var(--line);border-radius:4px;padding:2px 4px;margin-left:4px;vertical-align:1px}
+.src{font:500 10px/1 var(--font-mono);letter-spacing:.06em;border:1px solid var(--line);border-radius:4px;padding:2px 4px;margin-inline-start:4px;vertical-align:1px}
 .more{display:block;width:100%;border:0;border-top:1px solid var(--line);background:none;padding:12px;color:var(--accent);font-weight:500}
 
 /* goals */
 .goals{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
-.goal{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px;text-align:left;width:100%}
+.goal{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px;text-align:start;width:100%}
 .goal .gn{font-weight:500}
 .goal .gv{font:400 13px var(--font-mono);color:var(--ink-2);margin-top:2px;font-variant-numeric:tabular-nums}
 .goal .gp{display:flex;justify-content:space-between;font-size:12px;color:var(--ink-3);margin-top:6px}
@@ -166,7 +166,7 @@ section{margin-top:26px}
 .foot{margin-top:28px;display:flex;flex-wrap:wrap;gap:8px 16px;font-size:13px;color:var(--ink-3)}
 .foot a,.foot button{color:var(--ink-2);background:none;border:0;padding:0;text-decoration:underline;text-underline-offset:3px}
 
-.fab{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));border:0;border-radius:999px;background:var(--accent);color:var(--accent-ink);font-weight:600;padding:13px 18px;box-shadow:0 6px 18px color-mix(in srgb,var(--ink) 25%,transparent);z-index:5}
+.fab{position:fixed;inset-inline-end:max(16px,env(safe-area-inset-right,0px));bottom:calc(92px + env(safe-area-inset-bottom,0px));border:0;border-radius:999px;background:var(--accent);color:var(--accent-ink);font-weight:600;padding:13px 18px;box-shadow:0 6px 18px color-mix(in srgb,var(--ink) 25%,transparent);z-index:5}
 
 /* bottom sheet */
 .scrim{position:fixed;inset:0;background:color-mix(in srgb,#000 45%,transparent);z-index:20;display:flex;align-items:flex-end;justify-content:center}
@@ -205,7 +205,7 @@ textarea.inp{min-height:110px;resize:vertical;font-size:14px}
 .step .n{width:28px;height:28px;border-radius:50%;background:var(--accent-soft);color:var(--good);display:grid;place-items:center;font:600 13px/1 var(--font-display)}
 .step h4{margin:2px 0 6px;font:600 15px/1.3 var(--font-display)}
 .step p,.step li{margin:0 0 6px;font-size:14px;color:var(--ink-2)}
-.step ol{margin:0;padding-left:18px}
+.step ol{margin:0;padding-inline-start:18px}
 .copy{display:flex;gap:8px;align-items:stretch;margin:6px 0 8px}
 .copy code{flex:1;min-width:0;overflow-x:auto;white-space:nowrap;font:12.5px/1.4 var(--font-mono);background:var(--bg);border:1px solid var(--line);border-radius:var(--r-sm);padding:9px 10px;user-select:all}
 .copy button{border:0;border-radius:var(--r-sm);background:var(--surface-2);padding:0 12px;font-size:13px;font-weight:600}
@@ -218,7 +218,7 @@ kbd{font:500 12px var(--font-mono);background:var(--surface-2);border-radius:4px
 .rule .cat{color:var(--ink-3);font-size:12.5px;white-space:nowrap}
 .rule button{border:0;background:none;color:var(--ink-3);font-size:16px;padding:0 4px}
 .result{background:var(--bg);border:1px solid var(--line);border-radius:var(--r-sm);padding:10px 12px;font-size:14px;margin:8px 0}
-.how{margin:0 0 14px;padding-left:20px;font-size:14px;color:var(--ink-2)}
+.how{margin:0 0 14px;padding-inline-start:20px;font-size:14px;color:var(--ink-2)}
 .how li{margin-bottom:6px}
 .senders{border:1px solid var(--line);border-radius:var(--r-sm);margin:10px 0 12px;max-height:340px;overflow:auto}
 .sender{display:flex;gap:12px;align-items:flex-start;padding:10px 12px;font-size:14px;cursor:pointer}
@@ -229,6 +229,50 @@ kbd{font:500 12px var(--font-mono);background:var(--surface-2);border-radius:4px
 .sender .ex{font-size:12.5px;color:var(--ink-2);margin-top:3px;unicode-bidi:plaintext;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .prog{height:8px;border-radius:4px;background:var(--surface-2);overflow:hidden;margin:10px 0 6px}
 .prog i{display:block;height:100%;width:0;background:var(--accent);transition:width .3s}
+
+/* bottom navigation */
+.bnav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom,0px));width:min(560px,calc(100% - 24px));display:flex;background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:5px 4px;box-shadow:0 8px 26px color-mix(in srgb,var(--ink) 16%,transparent);z-index:6}
+.bnav button{flex:1;border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:1px;padding:6px 2px 5px;font-size:11.5px;color:var(--ink-3);border-radius:16px;min-width:0}
+.bnav button.on{color:var(--ink);font-weight:600;background:var(--surface-2)}
+.bnav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.viewtitle{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;margin:16px 0 4px}
+.viewtitle h1{margin:0;font:600 26px/1.15 var(--font-display)}
+/* pulse grid */
+.pulse{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0 4px}
+.pc{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:12px 13px;text-align:start;min-width:0}
+.pc .k{font-size:12.5px;color:var(--ink-3);display:flex;justify-content:space-between;gap:6px}
+.pc .v{font:600 19px/1.3 var(--font-mono);font-variant-numeric:tabular-nums;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pc small{display:block;font-size:12px;color:var(--ink-3);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.score{display:flex;align-items:baseline;gap:4px}
+.score i{font-style:normal;font-size:13px;color:var(--ink-3)}
+/* review */
+.rvseg{display:flex;gap:4px;background:var(--surface-2);border-radius:999px;padding:3px;margin:10px 0 12px}
+.rvseg button{flex:1;border:0;background:none;border-radius:999px;padding:7px 4px;font-weight:500;font-size:13.5px;color:var(--ink-2)}
+.rvseg button.on{background:var(--surface);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.1)}
+.rvnav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+.rvnav b{font:600 17px var(--font-display)}
+.ins{display:flex;gap:10px;padding:10px 14px;border-top:1px solid var(--line);font-size:14px}
+.ins:first-child{border-top:0}
+.ins .dotk{width:8px;height:8px;border-radius:50%;margin-top:7px;flex:none;background:var(--ink-3)}
+.mrow{display:flex;align-items:center;gap:10px;padding:10px 14px;border-top:1px solid var(--line)}
+.mrow:first-child{border-top:0}
+.mrow .mid{flex:1;min-width:0}
+.mrow .mid b{display:block;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mrow .mid small{color:var(--ink-3);font-size:12px}
+.mrow .r{text-align:end;white-space:nowrap}
+.mrow .r small{display:block;color:var(--ink-3);font-size:12px}
+.ybar{display:grid;grid-template-columns:42px 1fr 76px;gap:8px;align-items:center;padding:6px 14px;font-size:13px}
+.ybar .track{margin:0}
+.hrow{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:11px 14px;border-top:1px solid var(--line)}
+.hrow:first-child{border-top:0}
+.hrow .pts{font:600 14px var(--font-mono);text-align:end}
+.hrow small{grid-column:1/-1;color:var(--ink-3);font-size:12.5px}
+.num,.val,.v,.amt,.pts,.big{unicode-bidi:plaintext}
+[dir=rtl] #trendsvg{direction:ltr}
+[dir=rtl] .brand span{display:none}
+[dir=rtl] .v,[dir=rtl] .num,[dir=rtl] .amt,[dir=rtl] .val,[dir=rtl] .pts,[dir=rtl] .tripstat .v{font-family:"IBM Plex Mono","Readex Pro","Noto Sans Arabic",monospace;letter-spacing:0}
+[dir=rtl] .cur,[dir=rtl] .label,[dir=rtl] .ghead,[dir=rtl] .pgh{letter-spacing:0}
+[dir=rtl] .arrows,[dir=rtl] .rvnav{flex-direction:row-reverse}
 
 /* trips */
 .trx{display:flex;align-items:center;gap:8px;padding:9px 0;border-top:1px solid var(--line);font-size:14px}
@@ -256,17 +300,17 @@ kbd{font:500 12px var(--font-mono);background:var(--surface-2);border-radius:4px
 .gbar i{display:block;height:100%;min-width:3px}
 .glegend{display:grid;grid-template-columns:1fr 1fr;gap:7px 16px;font-size:13px}
 .glegend div{display:flex;align-items:center;gap:7px;min-width:0}
-.glegend .v{margin-left:auto;font:500 12.5px var(--font-mono);color:var(--ink-2);white-space:nowrap}
+.glegend .v{margin-inline-start:auto;font:500 12.5px var(--font-mono);color:var(--ink-2);white-space:nowrap}
 .gsw{width:10px;height:10px;border-radius:3px;flex:none}
 .gs-save{background:var(--g-save)} .gs-need{background:var(--g-need)} .gs-want{background:var(--g-want)} .gs-fam{background:var(--g-fam)} .gs-debt{background:var(--g-debt)} .gs-free{background:var(--surface-2);outline:1px solid var(--line)}
 .ghead{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 14px 4px;font:600 11.5px var(--font-body);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);border-top:1px solid var(--line)}
 .ghead:first-child{border-top:0}
 .ghead .v{font:500 12px var(--font-mono);letter-spacing:0;text-transform:none}
 .track b{position:absolute;top:0;bottom:0;width:2px;background:var(--ink);opacity:.4}
-.roll{display:inline-block;font-size:11px;border:1px solid var(--line);border-radius:4px;padding:1px 5px;margin-left:6px;color:var(--ink-3);vertical-align:1px}
+.roll{display:inline-block;font-size:11px;border:1px solid var(--line);border-radius:4px;padding:1px 5px;margin-inline-start:6px;color:var(--ink-3);vertical-align:1px}
 .heatwrap{overflow-x:auto;padding:12px 14px}
 .heat{display:grid;grid-template-columns:minmax(92px,1.5fr) repeat(6,minmax(42px,1fr));gap:3px;font-size:12px}
-.heat .hn{align-self:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12.5px;padding-right:4px}
+.heat .hn{align-self:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12.5px;padding-inline-end:4px}
 .heat .hm{border:0;background:none;text-align:center;color:var(--ink-3);font-size:11.5px;padding:0 0 3px}
 .heat .hm.on{color:var(--ink);font-weight:600}
 .hc{padding:7px 2px;text-align:center;border-radius:5px;font:500 11.5px var(--font-mono);font-variant-numeric:tabular-nums}
@@ -274,7 +318,7 @@ kbd{font:500 12px var(--font-mono);background:var(--surface-2);border-radius:4px
 .heat .tot{font-weight:600}
 .prow{display:grid;grid-template-columns:1fr 118px;gap:3px 12px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}
 .prow .pn{font-weight:500;font-size:14.5px}
-.prow .inp{padding:8px 10px;text-align:right}
+.prow .inp{padding:8px 10px;text-align:end}
 .prow .u{grid-column:1/-1;display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--ink-3)}
 .prow .u label{display:inline-flex;align-items:center;gap:5px}
 .prow .u input{accent-color:var(--accent);width:15px;height:15px}
@@ -290,7 +334,7 @@ kbd{font:500 12px var(--font-mono);background:var(--surface-2);border-radius:4px
 .safe{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;font-size:14px;color:var(--ink-2)}
 .safe b{font:600 18px/1.2 var(--font-mono);color:var(--ink);font-variant-numeric:tabular-nums}
 .meter{position:relative;height:12px;border-radius:6px;background:var(--surface-2);margin:16px 0 14px;overflow:hidden}
-.meter i{position:absolute;left:0;top:0;bottom:0;background:var(--c-out);border-radius:6px}
+.meter i{position:absolute;inset-inline-start:0;top:0;bottom:0;background:var(--c-out);border-radius:6px}
 .meter.over i{background:var(--bad)}
 .meter b{position:absolute;top:0;bottom:0;width:2px;background:var(--ink);opacity:.45}
 .adj{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:var(--ink-2);padding-top:6px}
@@ -298,7 +342,7 @@ kbd{font:500 12px var(--font-mono);background:var(--surface-2);border-radius:4px
 .trow .val.above{color:var(--warn)}
 .trow .val.big{color:var(--bad)}
 .trow .val.off{color:var(--ink-3);text-decoration:line-through;text-decoration-thickness:1px}
-.flag{display:inline-block;font:600 10px/1 var(--font-body);letter-spacing:.04em;border-radius:4px;padding:3px 5px;margin-left:6px;vertical-align:1px;background:var(--bad-soft);color:var(--bad)}
+.flag{display:inline-block;font:600 10px/1 var(--font-body);letter-spacing:.04em;border-radius:4px;padding:3px 5px;margin-inline-start:6px;vertical-align:1px;background:var(--bad-soft);color:var(--bad)}
 .keyline{display:flex;gap:6px 14px;flex-wrap:wrap;font-size:12px;color:var(--ink-3);padding:8px 2px 0}
 .keyline span{display:inline-flex;align-items:center;gap:6px}
 .kd{width:8px;height:8px;border-radius:50%;flex:none}
@@ -318,7 +362,7 @@ kbd{font:500 12px var(--font-mono);background:var(--surface-2);border-radius:4px
 .kv.tot{font-weight:600}
 .plan{border:1px solid var(--line);border-radius:var(--r-sm);padding:10px 12px;margin:8px 0;font-size:14px}
 .plan .pl{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:5px 0}
-.prio{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:8px;vertical-align:1px}
+.prio{display:inline-block;width:8px;height:8px;border-radius:50%;margin-inline-end:8px;vertical-align:1px}
 .p1{background:var(--bad)} .p2{background:var(--warn)} .p3{background:var(--ink-3)}
 .h4{margin:20px 0 6px;font:600 15px var(--font-display)}
 .cand{display:flex;gap:10px;align-items:center;padding:9px 0;border-top:1px solid var(--line);font-size:14px;cursor:pointer}
@@ -363,7 +407,7 @@ function readCfg() {
 }
 function scriptId() { var m = /\/s\/([^\/]+)\/(?:exec|dev)/.exec(BOOT.url || ''); return m ? m[1] : ''; }
 function appLink() { var id = scriptId(); return BOOT.app && id ? BOOT.app + '#s=' + encodeURIComponent(id) + '&k=' + encodeURIComponent(BOOT.key) : ''; }
-var S = { view: 'home', data: null, period: null, filter: 'all', shown: 60, ruleQuery: '', seen: null, fresh: {}, q: '', rvTab: '', rvShown: 15 };
+var S = { view: 'home', lang: 'en', rv: { mode: 'week', anchor: '' }, data: null, period: null, filter: 'all', shown: 60, ruleQuery: '', seen: null, fresh: {}, q: '', rvTab: '', rvShown: 15 };
 var MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 var DOW = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
 var nf2 = new Intl.NumberFormat('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -396,6 +440,455 @@ function toast(msg, ms) {
   clearTimeout(toast._t); toast._t = setTimeout(function () { t.hidden = true; }, ms || 2600);
 }
 function fail(e) { toast((e && e.message) ? e.message.replace(/^Error:\s*/, '') : 'Something went wrong. Try again.'); }
+
+/* ---------- Arabic ----------
+   The page is written in English; in Arabic each visible text is looked up here after it is drawn.
+   Exact phrases first, then patterns for sentences with numbers, then dates and categories inside mixed lines. */
+var AR_MON = { Jan: 'يناير', Feb: 'فبراير', Mar: 'مارس', Apr: 'أبريل', May: 'مايو', Jun: 'يونيو', Jul: 'يوليو', Aug: 'أغسطس', Sep: 'سبتمبر', Oct: 'أكتوبر', Nov: 'نوفمبر', Dec: 'ديسمبر',
+  January: 'يناير', February: 'فبراير', March: 'مارس', April: 'أبريل', June: 'يونيو', July: 'يوليو', August: 'أغسطس', September: 'سبتمبر', October: 'أكتوبر', November: 'نوفمبر', December: 'ديسمبر' };
+var AR_DAY = { Sun: 'الأحد', Mon: 'الإثنين', Tue: 'الثلاثاء', Wed: 'الأربعاء', Thu: 'الخميس', Fri: 'الجمعة', Sat: 'السبت' };
+var AR_CAT = {
+  'Groceries': 'بقالة ومواد غذائية', 'Food & dining': 'مطاعم', 'Coffee': 'قهوة', 'Shopping': 'تسوق', 'Transport & fuel': 'مواصلات ووقود',
+  'Bills & utilities': 'فواتير وخدمات', 'Housing': 'سكن', 'Health & fitness': 'صحة ولياقة', 'Subscriptions': 'اشتراكات', 'Travel': 'سفر',
+  'Government & fees': 'رسوم حكومية', 'Family & giving': 'عائلة وعطاء', 'Transfers out': 'حوالات صادرة', 'Cash withdrawal': 'سحب نقدي',
+  'Installments': 'أقساط', 'Savings & investing': 'ادخار واستثمار', 'Other': 'أخرى', 'Salary': 'راتب', 'Refund': 'استرداد',
+  'Investment income': 'دخل استثمار', 'Other income': 'دخل آخر', 'Own accounts': 'بين حساباتي', 'Loans & pass-through': 'سلف وأموال عابرة',
+  'Savings': 'ادخار', 'Needs': 'ضروريات', 'Wants': 'كماليات', 'Family & people': 'العائلة والناس', 'Flights & hotels': 'طيران وفنادق', 'Settling up': 'تسوية الحساب',
+  'All spending': 'كل المصروف', 'Foreign currency': 'عملة أجنبية', 'No amount': 'بلا مبلغ', 'In or out?': 'داخل أم خارج؟'
+};
+var AR = {
+  'Masroof': 'مصروف', 'SAR': 'ر.س', 'Setup': 'الإعداد', 'Language': 'اللغة', 'Sections': 'الأقسام',
+  'Home': 'الرئيسية', 'Plan': 'الخطة', 'Review': 'المراجعة', 'Trips': 'الرحلات', 'Loans': 'الديون',
+  'Waiting for your first bank text': 'بانتظار أول رسالة من البنك', 'Previous month': 'الشهر السابق', 'Next month': 'الشهر التالي', 'Earlier': 'السابق', 'Later': 'التالي',
+  'Left this month': 'المتبقي هذا الشهر', 'Left to spend': 'المتبقي للصرف', 'Over the limit': 'تجاوزت الحد', 'Set a monthly limit': 'ضع حداً شهرياً', 'Limit': 'الحد',
+  'Spent': 'المصروف', 'Saved': 'المدّخر', 'Left': 'المتبقي', 'Money in': 'الوارد', 'Counted': 'المحسوب', 'Over': 'تجاوز', 'Kept': 'ما بقي لك',
+  'Safe to spend today': 'المتاح للصرف اليوم', 'Where an even pace would be today': 'أين يفترض أن تكون اليوم لو صرفت بالتساوي',
+  'Net worth': 'صافي الثروة', 'net worth': 'صافي الثروة', 'Health score': 'الصحة المالية', 'This week': 'هذا الأسبوع', 'No open loans': 'لا ديون مفتوحة',
+  'Set up': 'إعداد', 'Add balances once; texts keep them current': 'أدخل الأرصدة مرة؛ والرسائل تحدّثها', 'Not enough data yet': 'البيانات غير كافية بعد',
+  'Strong': 'قوية', 'Good': 'جيدة', 'Needs work': 'تحتاج تحسيناً', 'At risk': 'في خطر',
+  'Budget plan': 'خطة الميزانية', 'Draft my plan': 'جهّز خطتي', 'Start empty': 'ابدأ فارغة', 'Open the full plan': 'افتح الخطة كاملة', 'Edit': 'تعديل',
+  'Give every riyal of your salary a job: needs, wants, family, savings. Masroof can draft it from what you actually spent in your last 3 months.': 'أعطِ كل ريال من راتبك مهمة: ضروريات، كماليات، عائلة، ادخار. يقدر مصروف يجهّزها لك مما صرفته فعلاً في آخر 3 أشهر.',
+  'Split your salary into envelopes, one per category, then watch each one fill as your bank texts arrive. Masroof drafts it from the middle of your last 3 months so it starts realistic.': 'قسّم راتبك على مظاريف، مظروف لكل فئة، وتابع امتلاء كل واحد مع وصول رسائل البنك. يجهّزها مصروف من متوسط آخر 3 أشهر لتبدأ واقعية.',
+  'Envelopes': 'المظاريف', 'Outside the plan': 'خارج الخطة', 'No envelope for this': 'لا مظروف لهذا', 'Add envelopes': 'أضف مظاريف', 'Report card': 'كشف الأداء',
+  'Under 90% of the envelope': 'أقل من 90% من المظروف', 'Savings: green when met': 'الادخار: أخضر عند تحقيقه',
+  'Months before you made a plan are measured against your current standard plan. Tap a month to open it.': 'الأشهر قبل إنشاء خطتك تُقاس على خطتك الحالية. اضغط على أي شهر لفتحه.',
+  'Ahead of pace': 'أسرع من المعتاد', 'Changes saved': 'تم الحفظ', 'saves up': 'يدّخر', 'Unspent money carries to next month': 'ما لا يُصرف ينتقل للشهر التالي',
+  'Income (your last salary)': 'الدخل (آخر راتب)', 'Income planned': 'الدخل المخطط', 'Every riyal of your income has a job.': 'كل ريال من دخلك له مهمة.',
+  'Add your expected income to see how it splits.': 'أضف دخلك المتوقع لترى كيف يتوزع.', 'Use plan': 'استخدم الخطة', 'How the plan splits your income': 'كيف تقسّم الخطة دخلك',
+  'Standard plan': 'الخطة الأساسية', 'Your budget plan': 'خطة ميزانيتك', 'Every month': 'كل شهر', 'Your standard plan. Months you customise keep their own.': 'خطتك الأساسية. الأشهر التي تخصصها تحتفظ بخطتها.',
+  'For a month that’s different: travel, Ramadan, a big bill.': 'لشهر مختلف: سفر، رمضان، فاتورة كبيرة.', 'Income to plan with (SAR)': 'الدخل للتخطيط (ر.س)',
+  'Fill with my usual': 'املأ بمعدلي المعتاد', 'Clear all': 'امسح الكل', 'save up unspent': 'ادّخر غير المصروف', 'comes in bursts': 'يأتي على دفعات', 'Save plan': 'احفظ الخطة', 'Plan saved': 'تم حفظ الخطة',
+  'Put an amount in at least one envelope.': 'ضع مبلغاً في مظروف واحد على الأقل.',
+  'Monthly limit': 'الحد الشهري', 'Monthly limit (SAR)': 'الحد الشهري (ر.س)', 'Mark purchases from (SAR)': 'ميّز المشتريات من (ر.س)', 'Salary day, if no salary text': 'يوم الراتب إذا لم تصل رسالة',
+  'Turn the limit off': 'أوقف الحد', 'How a month is counted': 'كيف يُحسب الشهر', 'Closed months': 'الأشهر المغلقة', 'Limit this month': 'حد هذا الشهر',
+  'Counted: everything you spend, including transfers to people, cash withdrawals and installments.': 'يُحسب: كل ما تصرفه، بما فيه الحوالات للأشخاص والسحب النقدي والأقساط.',
+  'Not counted: moves between your own accounts, savings, and any transaction you switch off in its details.': 'لا يُحسب: التحويل بين حساباتك، والادخار، وأي عملية توقفها من تفاصيلها.',
+  'A big purchase can be spread over several months from its details, or from the wishlist.': 'يمكن توزيع الشراء الكبير على عدة أشهر من تفاصيله أو من قائمة الأمنيات.',
+  'Like a calorie budget: one number for the whole month. Spend less and you choose where the rest goes: the next month, spread over a few months, or your wishlist fund. Spend more and you choose how the coming months make up for it.': 'مثل حساب السعرات: رقم واحد للشهر كله. اصرف أقل وتختار أين يذهب الباقي: للشهر التالي، أو موزعاً على عدة أشهر، أو لصندوق الأمنيات. اصرف أكثر وتختار كيف تعوّضه الأشهر القادمة.',
+  'Enter a limit above zero.': 'أدخل حداً أكبر من صفر.', 'Limit saved': 'تم حفظ الحد', 'Limit turned off': 'تم إيقاف الحد', 'Change': 'تغيير', 'Decide': 'قرّر',
+  'Month finished. Choose what happens to the leftover.': 'انتهى الشهر. اختر ماذا تفعل بالمتبقي.', 'Month finished. Choose what happens to the overspend.': 'انتهى الشهر. اختر كيف تعالج التجاوز.',
+  'Put it in the wishlist fund': 'ضعه في صندوق الأمنيات', 'Cover it from the wishlist fund': 'غطّه من صندوق الأمنيات', 'Spread it over': 'وزّعه على',
+  'You ended right on your limit. Nothing to carry.': 'أنهيت الشهر على حدك تماماً. لا شيء ينتقل.', 'You ended right on your limit.': 'أنهيت الشهر على حدك تماماً.', 'Ended right on the limit.': 'انتهى على الحد تماماً.',
+  'Transactions': 'العمليات', 'All': 'الكل', 'Out': 'خارج', 'In': 'داخل', 'Search every month: name, amount, note': 'ابحث في كل الأشهر: اسم، مبلغ، ملاحظة',
+  'Show 60 more': 'اعرض 60 أخرى', 'in every month': 'في كل الأشهر', 'No transactions in this month.': 'لا عمليات في هذا الشهر.',
+  'Your bank texts will land here within seconds of each purchase.': 'ستظهر رسائل البنك هنا خلال ثوانٍ من كل عملية.', 'SMS': 'رسالة', 'IMPORT': 'مستورد', 'CASH': 'نقد',
+  'Last 6 months': 'آخر 6 أشهر', 'Money in and spending for the last six months': 'الداخل والمصروف لآخر ستة أشهر', 'Money in vs spent': 'الداخل مقابل المصروف',
+  'Savings goals': 'أهداف الادخار', '+ New goal': '+ هدف جديد', 'Tap a goal to add money': 'اضغط على الهدف لإضافة مبلغ', 'New savings goal': 'هدف ادخار جديد', 'Edit goal': 'تعديل الهدف',
+  'Target (SAR)': 'المبلغ المستهدف (ر.س)', 'Saved so far': 'المدّخر حتى الآن', 'Create goal': 'أنشئ الهدف', 'Delete goal': 'احذف الهدف', 'Give the goal a name and a target.': 'أعطِ الهدف اسماً ومبلغاً.',
+  'Wishlist': 'قائمة الأمنيات', 'Wishlist fund': 'صندوق الأمنيات', '+ Add a wish': '+ أضف أمنية', 'New wish': 'أمنية جديدة', 'What is it': 'ما هي', 'Price (SAR)': 'السعر (ر.س)', 'Priority': 'الأولوية',
+  'High': 'عالية', 'Medium': 'متوسطة', 'Low': 'منخفضة', 'Optional: link, model, size': 'اختياري: رابط، موديل، مقاس', 'Add to wishlist': 'أضف للقائمة', 'Added to your wishlist': 'أُضيفت لقائمتك',
+  'Save changes': 'احفظ التغييرات', 'I bought it': 'اشتريتها', 'Mark as bought': 'علّمها كمشتراة', 'Mark as not bought': 'علّمها كغير مشتراة', 'Back on your wishlist': 'عادت لقائمتك', 'Marked as bought': 'علّمت كمشتراة',
+  'The fund covers it now': 'الصندوق يغطيها الآن', 'No room to save at your current pace': 'لا مجال للادخار بمعدلك الحالي', 'Set a monthly limit to plan this': 'ضع حداً شهرياً للتخطيط لها',
+  'Add things you want that don’t fit this month. Masroof plans when to buy each one, or how to spread it.': 'أضف ما تريده ولا يتسع له هذا الشهر. يخطط مصروف متى تشتري كل واحدة أو كيف توزعها.',
+  'Or buy now and spread it': 'أو اشترِ الآن ووزّعها', 'Fits': 'مناسب', 'Tight': 'ضيق', 'Too much': 'كثير', 'Save up:': 'ادّخر:', 'Set a limit': 'ضع حداً',
+  'Which transaction was it?': 'أي عملية كانت؟', 'Not here: add it as a cash purchase': 'ليست هنا: أضفها كشراء نقدي', 'From the wishlist fund (SAR)': 'من صندوق الأمنيات (ر.س)', 'Count the rest': 'احسب الباقي',
+  'All in its month': 'كله في شهره', 'Enter what you paid.': 'أدخل ما دفعته.', 'Nothing counts toward your limit.': 'لا شيء يُحسب على حدك.',
+  'Money set aside for your wishlist. Leftovers you send here at the end of a month add to it; what you use for a wish doesn’t count toward that month’s limit.': 'مال مخصص لأمنياتك. ما ترسله من متبقي نهاية الشهر يُضاف إليه، وما تستخدمه لأمنية لا يُحسب على حد ذلك الشهر.',
+  'Starting amount (SAR)': 'المبلغ الابتدائي (ر.س)', 'Already saved something toward your wishes? Put it here.': 'ادخرت شيئاً لأمنياتك مسبقاً؟ ضعه هنا.', 'Starting amount': 'المبلغ الابتدائي',
+  'Save': 'احفظ', 'Delete': 'احذف', 'Deleted': 'تم الحذف', 'Add': 'أضف', 'Added': 'تمت الإضافة', 'Close': 'إغلاق', 'Copy': 'انسخ', 'Optional': 'اختياري', 'Note': 'ملاحظة', 'Date': 'التاريخ',
+  'Transaction': 'العملية', 'Merchant': 'الجهة', 'Amount (SAR)': 'المبلغ (ر.س)', 'Category': 'الفئة', 'Direction': 'الاتجاه', 'Money out': 'الصادر', 'Status': 'الحالة', 'Type': 'النوع', 'Name': 'الاسم',
+  'Count toward my monthly limit': 'احسبها على حدي الشهري', 'Switch off for money you’ll get back, like paying for a friend.': 'أوقفها للمال الذي سيعود لك، مثل الدفع عن صديق.',
+  'Count it in': 'احسبها في', 'This month only': 'هذا الشهر فقط', 'Not counted': 'غير محسوبة', 'not counted': 'غير محسوبة', 'wishlist': 'أمنيات',
+  'Trip': 'الرحلة', 'Not part of a trip': 'ليست ضمن رحلة', 'Shared with my travel companions': 'مشتركة مع رفاق السفر', 'Split equally when working out who owes whom.': 'تُقسم بالتساوي عند حساب من يدين لمن.',
+  'Loan': 'دين', 'Not a loan': 'ليست ديناً', 'Automatic (no one matched)': 'تلقائي (لا أحد مطابق)',
+  'Always file': 'صنّف دائماً', 'under this category, including past transactions': 'تحت هذه الفئة، بما فيها العمليات السابقة',
+  'Add a cash payment': 'أضف دفعة نقدية', '+ Cash': '+ نقد', 'What for': 'مقابل ماذا', 'e.g. Barber, cash at the souq': 'مثلاً: حلاق، نقد في السوق', 'Enter an amount.': 'أدخل مبلغاً.', 'Enter an amount above zero.': 'أدخل مبلغاً أكبر من صفر.', 'Enter the amount.': 'أدخل المبلغ.', 'Enter the amount in SAR.': 'أدخل المبلغ بالريال.',
+  'Texts to check': 'رسائل للمراجعة', 'Add to budget': 'أضف للميزانية', 'Not a transaction': 'ليست عملية', 'Dismissed': 'تم التجاهل', 'Review': 'المراجعة',
+  'I couldn’t read it with confidence.': 'لم أستطع قراءتها بثقة.', 'I couldn’t read them with confidence.': 'لم أستطع قراءتها بثقة.',
+  'Your bank sent the foreign amount but not what it charged in riyals. Each one has an estimate filled in; change any that don’t match your statement.': 'أرسل البنك المبلغ الأجنبي دون ما خصمه بالريال. لكل واحدة تقدير جاهز؛ غيّر ما لا يطابق كشفك.',
+  'I couldn’t find an amount in these. Add it, or dismiss texts that aren’t purchases.': 'لم أجد مبلغاً في هذه. أضفه، أو تجاهل ما ليس عمليات شراء.',
+  'I couldn’t tell if money came in or went out.': 'لم أعرف إن كان المال داخلاً أم خارجاً.', 'These look like money but I couldn’t read them safely.': 'تبدو رسائل مالية لكن لم أقرأها بأمان.',
+  'Accounts & net worth': 'الحسابات وصافي الثروة', 'Accounts': 'الحسابات', 'Owed to you': 'لك عند الناس', 'You owe people': 'عليك للناس', 'You owe': 'عليك', '+ Add account': '+ أضف حساباً', 'Add account': 'أضف حساباً',
+  'Found in your texts': 'وجدتها في رسائلك', 'Bank account': 'حساب بنكي', 'Credit card': 'بطاقة ائتمانية', 'Cash': 'نقد', 'Investments': 'استثمارات', 'Bank texts from': 'رسائل البنك من',
+  'None (I’ll update it by hand)': 'لا شيء (سأحدّثه يدوياً)', 'Card or account digits (optional)': 'أرقام البطاقة أو الحساب (اختياري)', 'Balance now': 'الرصيد الآن', 'Set a new balance': 'ضع رصيداً جديداً',
+  'Balance (SAR)': 'الرصيد (ر.س)', 'You owe (SAR)': 'المستحق عليك (ر.س)', 'As of': 'بتاريخ', 'Now about': 'الآن تقريباً',
+  'Copy it from your bank app. Texts after this moment move it.': 'انسخه من تطبيق البنك. الرسائل بعد هذه اللحظة تحرّكه.', 'Leave empty to keep the current starting point.': 'اتركه فارغاً لإبقاء نقطة البداية الحالية.',
+  'Cash moves with your “+ Cash” entries and ATM withdrawals.': 'النقد يتحرك مع إدخالات «+ نقد» والسحب من الصراف.', 'No bank texts: you update this balance yourself.': 'لا رسائل بنكية: تحدّث هذا الرصيد بنفسك.',
+  'Set each balance once, from your bank app. Every bank text after that moves it. Some changes never reach you as a text (fees, interest, transfers between your own accounts at the same bank), so update a balance whenever it drifts.': 'أدخل كل رصيد مرة من تطبيق البنك، وكل رسالة بعدها تحرّكه. بعض التغييرات لا تصلك برسالة (رسوم، أرباح، تحويل بين حساباتك في نفس البنك)، فحدّث الرصيد متى ما انحرف.',
+  'looks like a credit card': 'تبدو بطاقة ائتمانية', 'account or card': 'حساب أو بطاقة', 'e.g. SNB credit card': 'مثلاً: بطاقة الأهلي الائتمانية',
+  'The formula': 'المعادلة', 'Savings rate': 'نسبة الادخار', 'Emergency fund': 'صندوق الطوارئ', 'Staying on plan': 'الالتزام بالخطة', 'Debt load': 'عبء الديون', 'Months in surplus': 'أشهر الفائض',
+  'add accounts': 'أضف الحسابات', 'no limit or plan': 'لا حد ولا خطة',
+  'Income left after spending, last 3 months. Full points at 20% or more, none at 0%.': 'ما يبقى من الدخل بعد الصرف، آخر 3 أشهر. الدرجة الكاملة عند 20% أو أكثر، وصفر عند 0%.',
+  'Money you can reach (bank, cash, savings, minus card balances) ÷ usual monthly spending. Full points at 6 months.': 'المال الذي تصل إليه (البنك، النقد، الادخار، ناقص أرصدة البطاقات) ÷ الصرف الشهري المعتاد. الدرجة الكاملة عند 6 أشهر.',
+  'Closed months that stayed within your monthly limit (last 3).': 'الأشهر المغلقة التي بقيت ضمن حدك الشهري (آخر 3).', 'Envelopes last month that stayed within 110% of the plan.': 'مظاريف الشهر الماضي التي بقيت ضمن 110% من الخطة.',
+  'Set a monthly limit or a budget plan to include this.': 'ضع حداً شهرياً أو خطة ميزانية لإدخال هذا الجزء.',
+  'Card balances plus what you owe people, against one month’s income. Full points at none, zero at a full month’s income or more.': 'أرصدة البطاقات وما عليك للناس، مقارنة بدخل شهر. الدرجة الكاملة عند لا شيء، وصفر عند دخل شهر كامل أو أكثر.',
+  'Card balances plus what you owe people, against one month’s income. Full points at none, zero at a full month’s income or more. Add your credit cards so their balances count.': 'أرصدة البطاقات وما عليك للناس، مقارنة بدخل شهر. الدرجة الكاملة عند لا شيء، وصفر عند دخل شهر كامل أو أكثر. أضف بطاقاتك الائتمانية لتُحسب أرصدتها.',
+  'Months where income covered spending, last 6.': 'الأشهر التي غطى فيها الدخل الصرف، آخر 6.',
+  'Score = (savings rate points + emergency fund points + on-plan points + debt points + surplus-month points) ÷ the points available × 100.': 'الدرجة = (نقاط الادخار + نقاط الطوارئ + نقاط الالتزام + نقاط الديون + نقاط أشهر الفائض) ÷ النقاط المتاحة × 100.',
+  'Savings rate: 25 × (rate ÷ 20%), capped at 25.': 'نسبة الادخار: 25 × (النسبة ÷ 20%)، بحد أقصى 25.', 'Emergency fund: 25 × (months ÷ 6), capped at 25.': 'صندوق الطوارئ: 25 × (الأشهر ÷ 6)، بحد أقصى 25.',
+  'Staying on plan: 20 × share of months (or envelopes) within it.': 'الالتزام بالخطة: 20 × نسبة الأشهر (أو المظاريف) الملتزمة.', 'Debt load: 15 × (1 − debt ÷ monthly income), not below 0.': 'عبء الديون: 15 × (1 − الديون ÷ الدخل الشهري)، لا يقل عن صفر.',
+  'Months in surplus: 15 × share of the last 6 months where income covered spending.': 'أشهر الفائض: 15 × نسبة آخر 6 أشهر التي غطى فيها الدخل الصرف.',
+  'The weights are my choice, not a scientific standard. The thresholds are common rules of thumb: save about 20% of income, and keep 3–6 months of spending within reach. Bands: 80+ strong, 60–79 good, 40–59 needs work, under 40 at risk.': 'الأوزان اختياري وليست معياراً علمياً. والحدود قواعد شائعة: ادخر نحو 20% من الدخل، واحتفظ بصرف 3–6 أشهر في متناولك. التصنيف: 80+ قوية، 60–79 جيدة، 40–59 تحتاج تحسيناً، أقل من 40 في خطر.',
+  'Day': 'يوم', 'Week': 'أسبوع', 'Month': 'شهر', 'Year': 'سنة', 'Put in savings': 'للادخار', 'A day': 'في اليوم', 'Purchases': 'المشتريات', 'Where it went': 'أين ذهب', 'Top places': 'أكثر الأماكن',
+  'Today’s spending': 'مصروف اليوم', 'Month by month': 'شهراً بشهر', 'Biggest purchases': 'أكبر المشتريات', 'Worth knowing': 'يستحق الانتباه', 'Given to family': 'للعائلة',
+  'spent ·': 'مصروف ·', 'This hasn’t happened yet.': 'لم يحدث هذا بعد.', 'No transactions in this day.': 'لا عمليات في هذا اليوم.', 'No transactions in this week.': 'لا عمليات في هذا الأسبوع.', 'No transactions in this month.': 'لا عمليات في هذا الشهر.', 'No transactions in this year.': 'لا عمليات في هذه السنة.',
+  'Trips': 'الرحلات', 'Your trips': 'رحلاتك', '+ Add a trip': '+ أضف رحلة', 'Add trip': 'أضف رحلة', 'New trip': 'رحلة جديدة', 'Edit trip': 'تعديل الرحلة', 'Delete trip': 'احذف الرحلة', 'Create trip': 'أنشئ الرحلة',
+  'Trip added': 'أُضيفت الرحلة', 'Trip saved': 'حُفظت الرحلة', 'Trip deleted': 'حُذفت الرحلة', 'what the trip really cost you': 'ما كلفتك الرحلة فعلاً', 'You paid': 'دفعت', 'Paid back': 'رُدّ لك',
+  'See what a trip really cost you: bookings before, everything during, and what friends paid you back after. Shared costs are split so you can see who owes whom until it’s even.': 'اعرف كم كلفتك الرحلة فعلاً: الحجوزات قبلها، وكل ما صرفته خلالها، وما ردّه لك الأصدقاء بعدها. تُقسم التكاليف المشتركة لتعرف من يدين لمن حتى تتساوى.',
+  'Mark everything during the trip as shared': 'اجعل كل ما خلال الرحلة مشتركاً', 'Clear shared': 'ألغِ المشترك', 'Mark what you shared to see who owes whom': 'حدّد ما تشاركتموه لتعرف من يدين لمن',
+  'Tap “shared” on what you split, and add what they paid for shared things in Edit.': 'اضغط «مشترك» على ما تقاسمتموه، وأضف ما دفعوه للأشياء المشتركة من التعديل.',
+  'Travelled with someone? Add them in Edit to find their paybacks and split shared costs.': 'سافرت مع أحد؟ أضفه من التعديل لإيجاد ما يردّه وتقسيم المشترك.',
+  'Nothing yet. Add from the suggestions below.': 'لا شيء بعد. أضف من الاقتراحات أدناه.', 'Remove from trip': 'أزل من الرحلة', 'mine': 'لي', 'shared': 'مشترك',
+  'Booked before': 'حُجز قبلها', 'Foreign, during the trip': 'أجنبية، خلال الرحلة', 'In riyals, during the trip': 'بالريال، خلال الرحلة', 'Right after': 'بعدها مباشرة', 'From your companion': 'من رفيقك', 'To your companion': 'لرفيقك',
+  'First day': 'أول يوم', 'Last day': 'آخر يوم', 'Who went with you': 'من رافقك', 'What they paid for shared things (SAR)': 'ما دفعوه للأشياء المشتركة (ر.س)',
+  'Names as they show in your bank transfers. Separate people with commas; add another spelling after a slash.': 'الأسماء كما تظهر في حوالاتك. افصل بين الأشخاص بفاصلة، وأضف تهجئة أخرى بعد شرطة مائلة.',
+  'Give the trip a name.': 'أعطِ الرحلة اسماً.', 'Pick the dates.': 'اختر التواريخ.', 'e.g. Georgia with Ali': 'مثلاً: جورجيا مع علي',
+  'Loans': 'الديون', 'People': 'الأشخاص', 'People you often transfer with': 'أشخاص تتحول معهم كثيراً', '+ Add a person': '+ أضف شخصاً', 'Add a person': 'أضف شخصاً', 'Remove person': 'أزل الشخص', 'Removed': 'أُزيل',
+  'Keep a running balance with each person you lend to or borrow from. Bank transfers with them are added by themselves; cash you add by hand. You start from what each of you owes today.': 'تابع رصيداً جارياً مع كل من تقرضه أو تقترض منه. الحوالات البنكية معهم تُضاف تلقائياً، والنقد تضيفه بيدك. تبدأ مما يدين به كل منكما اليوم.',
+  'Transfers with the people here don’t count as spending or income in your limit and plan, since the money comes back. A transfer that wasn’t a loan can be switched off from its details or from the person’s page.': 'الحوالات مع هؤلاء لا تُحسب صرفاً ولا دخلاً في حدك وخطتك لأن المال يعود. الحوالة التي ليست ديناً تُستثنى من تفاصيلها أو من صفحة الشخص.',
+  'I lent (cash)': 'أقرضت (نقداً)', 'I borrowed (cash)': 'اقترضت (نقداً)', 'They paid me back': 'ردّ لي', 'I paid them back': 'رددت له', 'Mark as settled': 'علّمه كمُسدّد', 'Settled': 'تمت التسوية', 'settled': 'مُسدّد', 'Even': 'متساويان',
+  'Owes you': 'يدين لك', 'You lent (SAR)': 'أقرضت (ر.س)', 'You borrowed (SAR)': 'اقترضت (ر.س)', 'They paid you (SAR)': 'دفع لك (ر.س)', 'You paid them (SAR)': 'دفعت له (ر.س)',
+  'Lent in cash': 'إقراض نقدي', 'Borrowed in cash': 'اقتراض نقدي', 'Paid me back': 'ردّ لي', 'I paid back': 'رددت', 'Starting balance': 'الرصيد الابتدائي',
+  '+ raises what they owe you (you sent money), − lowers it (they sent money). × on a bank transfer means it wasn’t a loan.': '+ يزيد ما يدين لك (أرسلت مالاً)، − ينقصه (أرسل مالاً). × على حوالة بنكية تعني أنها ليست ديناً.',
+  'Right now': 'الآن', 'They owe me': 'يدين لي', 'I owe them': 'أدين له', 'We’re even': 'متساويان', 'How much (SAR)': 'كم (ر.س)', 'Count bank transfers from': 'احسب الحوالات البنكية من',
+  'How the bank writes their name': 'كيف يكتب البنك اسمه', 'Add bank transfers with them by themselves': 'أضف الحوالات معه تلقائياً', 'Add their name.': 'أضف اسمه.',
+  'Leave it at today if you set the balance above; older transfers are already part of it.': 'اتركه على اليوم إذا أدخلت الرصيد أعلاه؛ فالحوالات الأقدم جزء منه.',
+  'Separate spellings with a slash.': 'افصل التهجئات بشرطة مائلة.', 'No transfers match yet. Separate spellings with a slash.': 'لا حوالات مطابقة بعد. افصل التهجئات بشرطة مائلة.', 'e.g. Ali': 'مثلاً: علي', 'Nothing yet.': 'لا شيء بعد.', 'bank': 'بنك', 'added by you': 'أضفته أنت',
+  'Setup & rules': 'الإعداد والقواعد', 'Import past texts': 'استورد رسائل سابقة', 'Open the Google Sheet': 'افتح ملف Google Sheet', 'Limit & month': 'الحد والشهر', 'Limit & month settings': 'إعدادات الحد والشهر', 'Budget month & limit': 'شهر الميزانية والحد',
+  'Category rules': 'قواعد الفئات', 'Add rule': 'أضف قاعدة', 'Delete rule': 'احذف القاعدة', 'Rule added': 'أُضيفت القاعدة', 'Rule removed': 'حُذفت القاعدة', 'Type a keyword.': 'اكتب كلمة مفتاحية.', 'Keyword, e.g. jahez': 'كلمة مفتاحية، مثلاً jahez',
+  'A merchant name containing the keyword goes to that category. Fixing a transaction’s category adds a rule for you.': 'أي جهة يحتوي اسمها الكلمة تذهب لتلك الفئة. تصحيح فئة عملية يضيف قاعدة لك.',
+  'Try a text': 'جرّب رسالة', 'Read it': 'اقرأها', 'Paste a bank SMS here': 'الصق رسالة بنك هنا', 'Paste a text first.': 'الصق رسالة أولاً.', 'Paste some texts first.': 'الصق بعض الرسائل أولاً.',
+  'Paste any bank text to see how it’s read. Handy for checking your bank’s format.': 'الصق أي رسالة بنك لترى كيف تُقرأ. مفيد للتحقق من صيغة بنكك.',
+  'Personal texts and one-time codes are thrown away on arrival. Only money texts are saved, to a Google Sheet in your own Drive.': 'الرسائل الشخصية ورموز التحقق تُحذف فور وصولها. تُحفظ الرسائل المالية فقط في Google Sheet داخل Drive الخاص بك.',
+  'Your private link': 'رابطك الخاص', 'Your Masroof app link': 'رابط تطبيق مصروف', 'Selected. Long-press to copy.': 'تم التحديد. اضغط مطولاً للنسخ.', 'Open app': 'افتح التطبيق',
+  'Forward bank texts with MacroDroid': 'حوّل رسائل البنك بـ MacroDroid', 'Keep it running on your Samsung': 'أبقه يعمل على جوالك سامسونج', 'Add to Home screen': 'أضف للشاشة الرئيسية', 'Install': 'تثبيت', 'Install app': 'ثبّت التطبيق',
+  'Import from a backup file': 'استورد من ملف نسخة احتياطية', 'Import older texts': 'استورد الرسائل الأقدم', 'Choose backup file': 'اختر ملف النسخة', 'Set up a backup': 'جهّز نسخة احتياطية', 'Back up now': 'انسخ الآن', 'Import': 'استيراد',
+  'MacroDroid only catches texts that arrive from now on. To add your older bank texts, save a backup of your texts on this phone and load it here.': 'MacroDroid يلتقط الرسائل الجديدة فقط. لإضافة رسائل البنك الأقدم، احفظ نسخة احتياطية من رسائلك على هذا الجوال وحمّلها هنا.',
+  'Only new texts arrive automatically. To bring in months of past transactions at once, load a backup of your texts.': 'الرسائل الجديدة فقط تصل تلقائياً. لإدخال أشهر من العمليات السابقة دفعة واحدة، حمّل نسخة احتياطية من رسائلك.',
+  'Or paste a few texts here, with a blank line between each. Dates are read from the texts.': 'أو الصق بعض الرسائل هنا مع سطر فارغ بين كل رسالة. التواريخ تُقرأ من الرسائل.',
+  'No bank text received yet. This page updates by itself when the first one arrives.': 'لم تصل أي رسالة بنك بعد. تتحدث هذه الصفحة تلقائياً عند وصول أولها.',
+  'Preview with': 'معاينة بـ', 'example data': 'بيانات تجريبية', 'Open Masroof from its own app page to get rid of Google’s banner.': 'افتح مصروف من صفحة التطبيق للتخلص من شريط Google.',
+  'Masroof reads bank texts better now.': 'أصبح مصروف يقرأ رسائل البنك بشكل أفضل.', 'Re-read': 'أعد القراءة', 'Re-reading your texts…': 'جاري إعادة قراءة رسائلك…', 'This can take up to a minute. Keep this page open.': 'قد يستغرق دقيقة. أبقِ الصفحة مفتوحة.',
+  'Loading your budget…': 'جاري تحميل ميزانيتك…', 'Not connected yet': 'غير متصل بعد', 'Language': 'اللغة', 'Previous': 'السابق', 'Next': 'التالي',
+  'Today': 'اليوم', 'Yesterday': 'أمس', 'today': 'اليوم', 'Tap again to delete': 'اضغط مرة أخرى للحذف', 'Tap again to remove': 'اضغط مرة أخرى للإزالة',
+  'Envelope saved': 'حُفظ المظروف', 'Envelope removed': 'أُزيل المظروف', 'Remove envelope': 'أزل المظروف', 'Standard monthly envelope': 'المظروف الشهري الأساسي',
+  'Bought': 'اشتُريت', 'Usual': 'المعتاد', 'Gone over': 'تجاوز', 'More': 'المزيد', 'Show more': 'اعرض المزيد', 'Spread over': 'وزّع على', 'Next salary': 'الراتب القادم',
+  'Paid from the wishlist fund': 'مدفوع من صندوق الأمنيات', 'Paid back by travel companions': 'ردّه رفاق السفر', 'Carried from': 'منقول من', 'Settling': 'تسوية',
+  'Look at': 'انظر', 'Done': 'تم', 'Status': 'الحالة',
+  'No envelope': 'بلا مظروف', 'No job yet': 'بلا مهمة بعد', 'Nothing in this category this month.': 'لا شيء في هذه الفئة هذا الشهر.', 'in': 'داخل', 'Tap': 'اضغط', 'Optional: add': 'اختياري: أضف',
+  'Only if you split costs. Your bank can’t see what they paid, so put their total here; leave 0 if you paid for everything shared.': 'فقط إذا تقاسمتم التكاليف. بنكك لا يرى ما دفعوه، فضع مجموعه هنا؛ واتركه 0 إذا دفعت كل المشترك.',
+  'While a trip is on, new foreign card payments and travel bookings join it by themselves, and so do transfers to or from the people you list, up to 45 days after. In your budget plan, everything on a trip counts under Travel, minus what you were paid back.': 'أثناء الرحلة، تنضم إليها تلقائياً مدفوعات البطاقة الأجنبية وحجوزات السفر الجديدة، وكذلك الحوالات من وإلى رفاقك حتى 45 يوماً بعدها. في خطة الميزانية، كل ما في الرحلة يُحسب تحت «سفر» ناقص ما رُدّ لك.',
+  'Ali / علي, Fahad': 'علي / Ali، فهد', 'Text 1 Text 2 Text 3': 'رسالة 1 رسالة 2 رسالة 3', 'All data lives in': 'كل البيانات محفوظة في',
+  '(by SyncTech) from the Play Store.': '(من SyncTech) من متجر Play.', '(or': '(أو',
+  '). It opens without Google’s banner and remembers you after the first visit. Anyone with this link can see your budget, so keep it to yourself.': '). يفتح دون شريط Google ويتذكرك بعد أول زيارة. أي شخص لديه هذا الرابط يرى ميزانيتك، فاحتفظ به لنفسك.',
+  ', and turn off MMS and media to keep the file small. Save it to this phone and tap': '، وأوقف MMS والوسائط ليبقى الملف صغيراً. احفظه على هذا الجوال واضغط',
+  ', choose': '، اختر', ', then use the magic text button to insert': '، ثم استخدم زر النص السحري لإدراج', ', turn off': '، أوقف', '. Allow the SMS permission.': '. اسمح بصلاحية الرسائل.',
+  '. Anyone with it can see your budget, so keep it to yourself.': '. أي شخص لديه يرى ميزانيتك، فاحتفظ به لنفسك.', '. If your private link ever leaks, run': '. إذا تسرب رابطك الخاص، شغّل',
+  '. It shows as': '. يظهر باسم', '. Set method to': '. اجعل الطريقة', '. Turn on': '. فعّل', '. Under Triggers tap +, search': '. تحت Triggers اضغط +، وابحث عن',
+  '. Without this, Samsung puts MacroDroid to sleep and texts get missed.': '. بدون هذا، يُنيم سامسونج MacroDroid وتضيع الرسائل.',
+  '. Your real budget fills in from your bank texts once the script is deployed.': '. ميزانيتك الحقيقية تمتلئ من رسائل البنك بعد نشر السكربت.',
+  'Come back here and choose the file. Its name starts with': 'ارجع هنا واختر الملف. يبدأ اسمه بـ', 'In the request body, set content type to': 'في جسم الطلب، اجعل نوع المحتوى',
+  'Name the macro Masroof and save it.': 'سمِّ الماكرو Masroof واحفظه.', 'Open this in Chrome on each device you use, then tap': 'افتح هذا في Chrome على كل جهاز تستخدمه، ثم اضغط',
+  'Under Actions tap +, search': 'تحت Actions اضغط +، وابحث عن', 'after it, so the sender shows up here.': 'بعده، ليظهر اسم المرسل هنا.', 'and content': 'والمحتوى', 'and ends in': 'وينتهي بـ',
+  'and paste this as the URL:': 'والصق هذا كرابط URL:', 'from the Play Store and open it. The free version is enough.': 'من متجر Play وافتحه. النسخة المجانية تكفي.',
+  'to the end of the URL and insert': 'إلى نهاية الرابط وأدرج', 'in the script editor and open the web app URL again for a new one.': 'في محرر السكربت وافتح رابط التطبيق مجدداً للحصول على رابط جديد.', 'Changes saved': 'تم الحفظ'
+};
+
+function arPlural(n, one, two, few, many) {
+  var v = Math.abs(Number(String(n).replace(/[^0-9.]/g, '')));
+  return v === 1 ? one : v === 2 ? two : (v >= 3 && v <= 10) ? n + ' ' + few : n + ' ' + many;
+}
+function arDate(s) {
+  return String(s)
+    .replace(/\b(January|February|March|April|May|June|July|August|September|October|November|December|Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\b/g, function (m) { return AR_MON[m] || m; })
+    .replace(/\b(Sun|Mon|Tue|Wed|Thu|Fri|Sat)\b/g, function (m) { return AR_DAY[m]; })
+    .replace(/\bToday\b|\btoday\b/g, 'اليوم').replace(/\bYesterday\b/g, 'أمس').replace(/\bSAR\b/g, 'ر.س');
+}
+function arCat(c) { return AR_CAT[c] || AR[c] || arDate(c); }
+function arWhen(w) { return { 'yesterday': 'بالأمس', 'last week': 'بالأسبوع الماضي', 'last month': 'بالشهر الماضي', 'last year': 'بالسنة الماضية' }[w] || w; }
+var N = '([−+-]?[0-9][0-9,]*(?:\\.[0-9]+)?)';
+function rx(s) { return new RegExp('^' + s.replace(/#/g, N) + '$'); }
+var AR_RX = [
+  [rx('# SAR'), function (m, a) { return a + ' ر.س'; }],
+  [rx('# / # SAR'), function (m, a, b) { return a + ' / ' + b + ' ر.س'; }],
+  [rx('# SAR or more'), function (m, a) { return a + ' ر.س أو أكثر'; }],
+  [rx('# SAR a month for the next # months'), function (m, a, b) { return a + ' ر.س شهرياً لمدة ' + arPlural(b, 'شهر', 'شهرين', 'أشهر', 'شهراً'); }],
+  [rx('# SAR counts toward your limit in the month you bought it.'), function (m, a) { return 'يُحسب ' + a + ' ر.س على حدك في شهر الشراء.'; }],
+  [rx('# SAR counts toward your limit in each of the next # months.'), function (m, a, b) { return 'يُحسب ' + a + ' ر.س على حدك في كل شهر من ' + arPlural(b, 'الشهر القادم', 'الشهرين القادمين', 'أشهر قادمة', 'شهراً قادماً') + '.'; }],
+  [rx('# SAR has no job yet. Give it one, or it ends up as leftover.'), function (m, a) { return a + ' ر.س بلا مهمة بعد. أعطه مهمة، وإلا يصبح متبقياً.'; }],
+  [rx('# SAR over your limit. Choose how to settle it.'), function (m, a) { return 'تجاوزت حدك بـ ' + a + ' ر.س. اختر كيف تسوّيه.'; }],
+  [rx('# SAR left from your limit. Choose where it goes.'), function (m, a) { return 'بقي ' + a + ' ر.س من حدك. اختر أين يذهب.'; }],
+  [/^(.+) is done\.?$/, function (m, a) { return 'انتهى ' + arDate(a) + '.'; }],
+  [rx('# accounts · cards #'), function (m, a, b) { return arPlural(a, 'حساب', 'حسابان', 'حسابات', 'حساباً') + ' · بطاقات ' + b; }],
+  [rx('# account · cards #'), function (m, a, b) { return 'حساب واحد · بطاقات ' + b; }],
+  [rx('# accounts'), function (m, a) { return arPlural(a, 'حساب', 'حسابان', 'حسابات', 'حساباً'); }],
+  [rx('# account'), function () { return 'حساب واحد'; }],
+  [rx('# card payments abroad, # SAR.'), function (m, a, b) { return arPlural(a, 'دفعة', 'دفعتان', 'دفعات', 'دفعة') + ' بالبطاقة في الخارج، ' + b + ' ر.س.'; }],
+  [/^Looks like you were in (.+), (.+)\.$/, function (m, a, b) { return 'يبدو أنك كنت في ' + a + '، ' + arDate(b) + '.'; }],
+  [rx('# days until your next salary, expected (.+)'), function (m, a, b) { return arPlural(a, 'يوم', 'يومان', 'أيام', 'يوماً') + ' حتى راتبك القادم، المتوقع ' + arDate(b); }],
+  [rx('# day until your next salary, expected (.+)'), function (m, a, b) { return 'يوم واحد حتى راتبك القادم، المتوقع ' + arDate(b); }],
+  [rx('# days left'), function (m, a) { return 'باقي ' + arPlural(a, 'يوم', 'يومان', 'أيام', 'يوماً'); }],
+  [rx('# day left'), function () { return 'باقي يوم'; }],
+  [rx('# entries'), function (m, a) { return arPlural(a, 'قيد', 'قيدان', 'قيود', 'قيداً'); }],
+  [rx('# entry'), function () { return 'قيد واحد'; }],
+  [rx('# in fund'), function (m, a) { return a + ' في الصندوق'; }],
+  [rx('# in numbers'), function (m, a) { return a + ' بالأرقام'; }],
+  [rx('# left'), function (m, a) { return 'باقي ' + a; }],
+  [rx('# a day'), function (m, a) { return a + ' في اليوم'; }],
+  [rx('# matches'), function (m, a) { return arPlural(a, 'نتيجة', 'نتيجتان', 'نتائج', 'نتيجة'); }],
+  [rx('# match'), function () { return 'نتيجة واحدة'; }],
+  [rx('# months'), function (m, a) { return arPlural(a, 'شهر', 'شهران', 'أشهر', 'شهراً'); }],
+  [rx('# month'), function () { return 'شهر واحد'; }],
+  [rx('# days'), function (m, a) { return arPlural(a, 'يوم', 'يومان', 'أيام', 'يوماً'); }],
+  [rx('# months, against each month’s plan'), function (m, a) { return arPlural(a, 'شهر', 'شهران', 'أشهر', 'شهراً') + '، مقارنة بخطة كل شهر'; }],
+  [rx('# months: # a month, your limit feels like #'), function (m, a, b, c) { return arPlural(a, 'شهر', 'شهران', 'أشهر', 'شهراً') + ': ' + b + ' شهرياً، ويصبح حدك فعلياً ' + c; }],
+  [rx('# more'), function (m, a) { return a + ' أخرى'; }],
+  [rx('# more. Search to narrow down.'), function (m, a) { return a + ' أخرى. ابحث للتضييق.'; }],
+  [rx('# new places?: (.+)'), function (m, a, b) { return arPlural(a, 'مكان جديد', 'مكانان جديدان', 'أماكن جديدة', 'مكاناً جديداً') + ': ' + b; }],
+  [rx('# of # days with no spending.'), function (m, a, b) { return a + ' من ' + b + ' أيام بلا صرف.'; }],
+  [rx('# of # on track'), function (m, a, b) { return a + ' من ' + b + ' ملتزمة'; }],
+  [rx('# of # envelopes on track'), function (m, a, b) { return a + ' من ' + b + ' مظاريف ملتزمة'; }],
+  [rx('saved # of #'), function (m, a, b) { return 'ادخرت ' + a + ' من ' + b; }],
+  [rx('# outside the plan'), function (m, a) { return a + ' خارج الخطة'; }],
+  [rx('# places'), function (m, a) { return arPlural(a, 'مكان', 'مكانان', 'أماكن', 'مكاناً'); }],
+  [rx('# since (.+)'), function (m, a, b) { return a + ' منذ ' + arDate(b); }],
+  [/^set (.+)$/, function (m, a) { return 'ضُبط ' + arDate(a); }],
+  [rx('# texts? needs? a look\\.'), function (m, a) { return arPlural(a, 'رسالة تحتاج', 'رسالتان تحتاجان', 'رسائل تحتاج', 'رسالة تحتاج') + ' مراجعة.'; }],
+  [rx('# times? · average #'), function (m, a, b) { return arPlural(a, 'مرة', 'مرتان', 'مرات', 'مرة') + ' · بمتوسط ' + b; }],
+  [rx('# to go'), function (m, a) { return 'باقي ' + a; }],
+  [rx('# transactions matched in the last # days.'), function (m, a, b) { return a + ' عملية مطابقة في آخر ' + b + ' يوماً.'; }],
+  [rx('# transfers this year · out # · in #'), function (m, a, b, c) { return a + ' حوالة هذه السنة · خارج ' + b + ' · داخل ' + c; }],
+  [rx('# trips?'), function (m, a) { return arPlural(a, 'رحلة', 'رحلتان', 'رحلات', 'رحلة'); }],
+  [rx('# with no job'), function (m, a) { return a + ' بلا مهمة'; }],
+  [rx('# over income'), function (m, a) { return a + ' فوق الدخل'; }],
+  [/^every riyal has a job$/, function () { return 'كل ريال له مهمة'; }],
+  [rx('# · arrived #'), function (m, a, b) { return a + ' · وصل ' + b; }],
+  [rx('#% of this month’s money in is still unspent.'), function (m, a) { return a + '% من دخل هذا الشهر لم يُصرف بعد.'; }],
+  [rx('You’ve spent #% more than came in this month.'), function (m, a) { return 'صرفت ' + a + '% أكثر مما دخل هذا الشهر.'; }],
+  [rx('#: # trips? · # SAR'), function (m, a, b, c) { return a + ': ' + arPlural(b, 'رحلة', 'رحلتان', 'رحلات', 'رحلة') + ' · ' + c + ' ر.س'; }],
+  [rx('#k'), function (m, a) { return a + 'k'; }],
+  [rx(', after # SAR from the fund:'), function (m, a) { return '، بعد ' + a + ' ر.س من الصندوق:'; }],
+  [rx(', if each month’s leftover goes to the fund. At your usual spending that’s about # SAR a month.'), function (m, a) { return '، إذا ذهب متبقي كل شهر للصندوق. بصرفك المعتاد هذا نحو ' + a + ' ر.س شهرياً.'; }],
+  [rx(', if each month’s leftover goes to the fund. At your usual spending that’s about # SAR a month, after the wishes ranked above it.'), function (m, a) { return '، إذا ذهب متبقي كل شهر للصندوق. بصرفك المعتاد هذا نحو ' + a + ' ر.س شهرياً، بعد الأمنيات الأعلى منها.'; }],
+  [/^: (.+?) on (.+?), then (.+?) transactions \((.+)\)\.$/, function (m, a, b, c, d) { return ': ' + a + ' في ' + arDate(b) + '، ثم ' + c + ' عملية (' + d + ').'; }],
+  [/^: (.+?) on (.+?)\.$/, function (m, a, b) { return ': ' + a + ' في ' + arDate(b) + '.'; }],
+  [/^owed ([−+-]?[0-9][0-9,.]*)$/, function (m, a) { return 'مستحق ' + a; }],
+  [/^([+−][0-9][0-9,]*) carried$/, function (m, a) { return 'منقول ' + a; }],
+  [rx('owe #'), function (m, a) { return 'عليك ' + a; }],
+  [/^Now about$/, function () { return 'الآن تقريباً'; }],
+  [/^(.+) plan · just this month$/, function (m, a) { return 'خطة ' + arDate(a) + ' · لهذا الشهر فقط'; }],
+  [/^(.+) plan · your standard plan$/, function (m, a) { return 'خطة ' + arDate(a) + ' · خطتك الأساسية'; }],
+  [/^([A-Z][a-z]+) plan$/, function (m, a) { return 'خطة ' + arDate(a); }],
+  [/^(\w+)’s limit becomes about (.+) SAR$/, function (m, a, b) { return 'يصبح حد ' + arDate(a) + ' نحو ' + b + ' ر.س'; }],
+  [/^Add it to (\w+)$/, function (m, a) { return 'أضفه إلى ' + arDate(a); }],
+  [/^Take it all from (\w+)$/, function (m, a) { return 'خذه كله من ' + arDate(a); }],
+  [/^Close (\w+)$/, function (m, a) { return 'أغلق ' + arDate(a); }],
+  [/^Only (\w+)$/, function (m, a) { return 'فقط ' + arDate(a); }],
+  [/^Copy (\w+)’s plan$/, function (m, a) { return 'انسخ خطة ' + arDate(a); }],
+  [/^Use standard for (\w+)$/, function (m, a) { return 'استخدم الأساسية لـ' + arDate(a); }],
+  [/^(\w+) follows your standard plan$/, function (m, a) { return 'يتبع ' + arDate(a) + ' خطتك الأساسية'; }],
+  [/^(\w+) closed$/, function (m, a) { return 'أُغلق ' + arDate(a); }],
+  [/^Limit for (\w+)$/, function (m, a) { return 'حد ' + arDate(a); }],
+  [/^Where should the (.+) SAR go\?$/, function (m, a) { return 'أين تذهب الـ ' + a + ' ر.س؟'; }],
+  [/^How should the (.+) SAR be made up\?$/, function (m, a) { return 'كيف تُعوَّض الـ ' + a + ' ر.س؟'; }],
+  [/^The fund goes from (.+) to (.+) SAR$/, function (m, a, b) { return 'يتحول الصندوق من ' + a + ' إلى ' + b + ' ر.س'; }],
+  [/^(.+) SAR left, added to (\w+)\.$/, function (m, a, b) { return 'بقي ' + a + ' ر.س، أُضيف إلى ' + arDate(b) + '.'; }],
+  [/^(.+) SAR left, spread over the next (\d+) months\.$/, function (m, a, b) { return 'بقي ' + a + ' ر.س، وُزّع على ' + arPlural(b, 'الشهر القادم', 'الشهرين القادمين', 'أشهر قادمة', 'شهراً قادماً') + '.'; }],
+  [/^(.+) SAR left, put in the wishlist fund\.$/, function (m, a) { return 'بقي ' + a + ' ر.س، ذهب لصندوق الأمنيات.'; }],
+  [/^(.+) SAR over, taken from (\w+)\.$/, function (m, a, b) { return 'تجاوز ' + a + ' ر.س، أُخذ من ' + arDate(b) + '.'; }],
+  [/^(.+) SAR over, spread over the next (\d+) months\.$/, function (m, a, b) { return 'تجاوز ' + a + ' ر.س، وُزّع على ' + arPlural(b, 'الشهر القادم', 'الشهرين القادمين', 'أشهر قادمة', 'شهراً قادماً') + '.'; }],
+  [/^(.+) SAR over, covered from the wishlist fund\.$/, function (m, a) { return 'تجاوز ' + a + ' ر.س، غُطّي من صندوق الأمنيات.'; }],
+  [/^None yet\. Counting since (.+); you’ll be asked when it ends\.$/, function (m, a) { return 'لا شيء بعد. الحساب منذ ' + arDate(a) + '، وستُسأل عند انتهائه.'; }],
+  [/^Carried from (\w+)( \((\d+) of (\d+)\))?$/, function (m, a, b, c, d) { return 'منقول من ' + arDate(a) + (b ? ' (' + c + ' من ' + d + ')' : ''); }],
+  [/^Settling (\w+)( \((\d+) of (\d+)\))?$/, function (m, a, b, c, d) { return 'تسوية ' + arDate(a) + (b ? ' (' + c + ' من ' + d + ')' : ''); }],
+  [/^(.+), (\d+) of (\d+) months$/, function (m, a, b, c) { return a + '، ' + b + ' من ' + c + ' أشهر'; }],
+  [rx('# transactions? you switched off'), function (m, a) { return arPlural(a, 'عملية أوقفتها', 'عمليتان أوقفتهما', 'عمليات أوقفتها', 'عملية أوقفتها'); }],
+  [rx('# not counted'), function (m, a) { return a + ' غير محسوبة'; }],
+  [rx('−# not counted'), function (m, a) { return a + ' غير محسوبة'; }],
+  [/^At this pace you’ll keep about$/, function () { return 'بهذا المعدل سيبقى لك نحو'; }],
+  [/^by (.+?)(, on top of the (.+) you put in savings)?\.$/, function (m, a, b, c) { return 'بحلول ' + arDate(a) + (b ? '، فوق الـ ' + c + ' التي ادخرتها' : '') + '.'; }],
+  [/^Your monthly limit is (.+); this plan spends (.+)\.$/, function (m, a, b) { return 'حدك الشهري ' + a + '؛ وهذه الخطة تصرف ' + b + '.'; }],
+  [rx('of # spent'), function (m, a) { return 'من ' + a + ' مصروف'; }],
+  [rx('Above this month’s average purchase \\(#\\)'), function (m, a) { return 'أعلى من متوسط مشتريات الشهر (' + a + ')'; }],
+  [rx('Add all #'), function (m, a) { return 'أضف الكل (' + a + ')'; }],
+  [rx('Add all # with these estimates'), function (m, a) { return 'أضف الكل (' + a + ') بهذه التقديرات'; }],
+  [rx('Tap again to add #'), function (m, a) { return 'اضغط مرة أخرى لإضافة ' + a; }],
+  [rx('Dismiss all #'), function (m, a) { return 'تجاهل الكل (' + a + ')'; }],
+  [rx('Tap again to dismiss #'), function (m, a) { return 'اضغط مرة أخرى لتجاهل ' + a; }],
+  [rx('Added #'), function (m, a) { return 'أُضيفت ' + a; }],
+  [rx('Dismissed #'), function (m, a) { return 'تم تجاهل ' + a; }],
+  [/^(.+) ••(\d+)$/, function (m, a, b) { return a + ' ••' + b; }],
+  [rx('Also set my monthly limit to this plan’s spending \\(#\\)'), function (m, a) { return 'واجعل حدي الشهري مساوياً لصرف هذه الخطة (' + a + ')'; }],
+  [rx('Planned # of #'), function (m, a, b) { return 'المخطط ' + a + ' من ' + b; }],
+  [/^Bars show your last (\d+) months\..*$/, function (m, a) { return 'الأعمدة تعرض آخر ' + a + ' أشهر. «المعتاد» متوسطها بعد استبعاد أكبر شهر، كي لا يضخمه صرف استثنائي. للتكاليف التي تأتي على دفعات، يجعل «ادّخر غير المصروف» المظروف يمتلئ حتى تصل الفاتورة.'; }],
+  [/^Your last salary: (.+) SAR on (.+?)\. Plan with what you can count on; extras become leftover\.$/, function (m, a, b) { return 'آخر راتب: ' + a + ' ر.س في ' + arDate(b) + '. خطط بما تضمنه؛ والزيادات تصبح متبقياً.'; }],
+  [/^Plan with what you can count on; extras become leftover\.$/, function () { return 'خطط بما تضمنه؛ والزيادات تصبح متبقياً.'; }],
+  [rx('typical #'), function (m, a) { return 'المعتاد ' + a; }],
+  [rx('usual #'), function (m, a) { return 'المعتاد ' + a; }],
+  [/^Typical: (.+) SAR a month( \(last (\d+) months: (.+)\))?$/, function (m, a, b, c, d) { return 'المعتاد: ' + a + ' ر.س شهرياً' + (b ? ' (آخر ' + c + ' أشهر: ' + d + ')' : ''); }],
+  [/^Last (\d+) months: (.+)$/, function (m, a, b) { return 'آخر ' + a + ' أشهر: ' + b; }],
+  [/^Before (.+) · During (.+) · After (.+)$/, function (m, a, b, c) { return 'قبل ' + a + ' · خلال ' + b + ' · بعد ' + c; }],
+  [/^Biggest day: (.+), (.+) SAR\.$/, function (m, a, b) { return 'أكبر يوم: ' + arDate(a) + '، ' + b + ' ر.س.'; }],
+  [/^(.+) rose by (.+) compared with (yesterday|last week|last month|last year) \((.+) → (.+)\)\.$/, function (m, c, a, w, x, y) { return 'ارتفع «' + arCat(c) + '» بـ ' + a + ' مقارنة ' + arWhen(w) + ' (' + x + ' ← ' + y + ').'; }],
+  [/^(.+) fell by (.+) compared with (yesterday|last week|last month|last year)\.$/, function (m, c, a, w) { return 'انخفض «' + arCat(c) + '» بـ ' + a + ' مقارنة ' + arWhen(w) + '.'; }],
+  [/^Delivery apps: (.+) orders?, (.+) SAR\.$/, function (m, a, b) { return 'تطبيقات التوصيل: ' + arPlural(a, 'طلب', 'طلبان', 'طلبات', 'طلباً') + '، ' + b + ' ر.س.'; }],
+  [/^Possible double charge: (.+)\. Check with your bank\.$/, function (m, a) { return 'خصم مكرر محتمل: ' + arDate(a.replace(/ twice on /g, ' مرتين في ')) + '. راجع بنكك.'; }],
+  [/^Travel companions paid you back (.+) SAR\.$/, function (m, a) { return 'ردّ لك رفاق السفر ' + a + ' ر.س.'; }],
+  [/^Charged (\w+) (.+?)( at (.+) SAR each)?$/, function (m, c, a, b, r) { return 'خُصم ' + c + ' ' + a + (b ? ' بسعر ' + r + ' ر.س للوحدة' : ''); }],
+  [/^From your wishlist:$/, function () { return 'من قائمة أمنياتك:'; }],
+  [/^(.+) SAR paid from the fund$/, function (m, a) { return a + ' ر.س دُفعت من الصندوق'; }],
+  [/^Connected\. Last bank text (.+) from (.+)\.$/, function (m, a, b) { return 'متصل. آخر رسالة بنك ' + arDate(a) + ' من ' + b + '.'; }],
+  [/^Last bank text (.+)$/, function (m, a) { return 'آخر رسالة بنك ' + arDate(a); }],
+  [/^Counted (.+) of (.+) SAR$/, function (m, a, b) { return 'المحسوب ' + a + ' من ' + b + ' ر.س'; }],
+  [/^Monthly limit: counted (.+) of (.+) — (.+) (left|over)\.$/, function (m, a, b, c, d) { return 'الحد الشهري: المحسوب ' + a + ' من ' + b + ' — ' + (d === 'left' ? 'باقي ' + c : 'تجاوز ' + c) + '.'; }],
+  [/^Safe to spend today was about (.+)\. You (stayed under it\.|went (.+) over\.)$/, function (m, a, b, c) { return 'كان المتاح للصرف اليوم نحو ' + a + '. ' + (c ? 'تجاوزته بـ ' + c + '.' : 'بقيت تحته.'); }],
+  [/^Each month starts the day your salary text arrives\. This month runs (.+)\.$/, function (m, a) { return 'يبدأ كل شهر يوم وصول رسالة راتبك. هذا الشهر من ' + arDate(a) + '.'; }],
+  [/^Each month starts the day your salary text arrives\. This month runs$/, function () { return 'يبدأ كل شهر يوم وصول رسالة راتبك. هذا الشهر من'; }],
+  [/^Your counted spending averaged (.+) SAR a month over the last (\d+) months\.$/, function (m, a, b) { return 'متوسط صرفك المحسوب ' + a + ' ر.س شهرياً في آخر ' + b + ' أشهر.'; }],
+  [/^Fits means your usual spending \((.+) SAR\) still stays inside the smaller limit\.$/, function (m, a) { return '«مناسب» يعني أن صرفك المعتاد (' + a + ' ر.س) يبقى ضمن الحد الأصغر.'; }],
+  [/^your usual spending \((.+) SAR\) already uses your whole limit, so nothing is left to save at this pace\.$/, function (m, a) { return 'صرفك المعتاد (' + a + ' ر.س) يستهلك حدك كله، فلا يبقى شيء للادخار بهذا المعدل.'; }],
+  [/^Your wishlist fund \((.+) SAR\) covers it\. Buy it whenever you like without touching your monthly limit\.$/, function (m, a) { return 'صندوق أمنياتك (' + a + ' ر.س) يغطيها. اشترِها متى شئت دون المساس بحدك الشهري.'; }],
+  [/^Set a monthly limit and Masroof will tell you when this fits, or what spreading it would cost each month\.$/, function () { return 'ضع حداً شهرياً وسيخبرك مصروف متى تناسبك هذه، أو كم يكلف توزيعها شهرياً.'; }],
+  [/^buy in (.+)$/, function (m, a) { return 'اشترِها في ' + arDate(a); }],
+  [/^Save up: buy in (.+)$/, function (m, a) { return 'ادّخر: اشترِها في ' + arDate(a); }],
+  [/^The fund has (.+) SAR\. That part doesn’t count toward your monthly limit\.$/, function (m, a) { return 'في الصندوق ' + a + ' ر.س. هذا الجزء لا يُحسب على حدك الشهري.'; }],
+  [/^Fund (.+) SAR$/, function (m, a) { return 'الصندوق ' + a + ' ر.س'; }],
+  [/^Bought( in (.+))?: (.+) SAR at$/, function (m, a, b, c) { return 'اشتُريت' + (a ? ' في ' + arDate(b) : '') + ': ' + c + ' ر.س من'; }],
+  [/^Bought: (.+)$/, function (m, a) { return 'اشتُريت: ' + a; }],
+  [/^(.+) SAR came from the wishlist fund$/, function (m, a) { return a + ' ر.س من صندوق الأمنيات'; }],
+  [/^The rest is spread over (\d+) months$/, function (m, a) { return 'الباقي موزع على ' + arPlural(a, 'شهر', 'شهرين', 'أشهر', 'شهراً'); }],
+  [/^Spread over (\d+) months( \((.+) a month\))?$/, function (m, a, b, c) { return 'وزّعه على ' + arPlural(a, 'شهر', 'شهرين', 'أشهر', 'شهراً') + (b ? ' (' + c + ' شهرياً)' : ''); }],
+  [/^(.+) SAR a month for the next (\d+) months$/, function (m, a, b) { return a + ' ر.س شهرياً لـ' + arPlural(b, 'الشهر القادم', 'الشهرين القادمين', 'أشهر قادمة', 'شهراً قادماً'); }],
+  [rx('Show # more'), function (m, a) { return 'اعرض ' + a + ' أخرى'; }],
+  [rx('Show # more \\(# left\\)'), function (m, a, b) { return 'اعرض ' + a + ' أخرى (باقي ' + b + ')'; }],
+  [/^Spent (.+), saved (.+), left (.+) SAR$/, function (m, a, b, c) { return 'صُرف ' + a + '، ادُّخر ' + b + '، بقي ' + c + ' ر.س'; }],
+  [/^(.+) · based on (\d+) of 100 points; parts without data are left out$/, function (m, a, b) { return (AR[a] || a) + ' · محسوبة من ' + b + ' من 100 نقطة؛ الأجزاء بلا بيانات مستبعدة'; }],
+  [/^(\d+) of (\d+) months$/, function (m, a, b) { return a + ' من ' + b + ' أشهر'; }],
+  [/^(\d+) of (\d+) envelopes$/, function (m, a, b) { return a + ' من ' + b + ' مظاريف'; }],
+  [/^(.+) \((\d+)% of a month’s income\)$/, function (m, a, b) { return a + ' (' + b + '% من دخل شهر)'; }],
+  [/^(.+) months?$/, function (m, a) { return /^[0-9.]+$/.test(a) ? a + ' ' + (a === '1' ? 'شهر' : 'أشهر') : m; }],
+  [/^Income left after spending, last (\d+) months\. Full points at 20% or more, none at 0%\.$/, function (m, a) { return 'ما يبقى من الدخل بعد الصرف، آخر ' + a + ' أشهر. الدرجة الكاملة عند 20% أو أكثر، وصفر عند 0%.'; }],
+  [/^Shared costs: you paid (.+), they paid (.+)\. Fair share each: (.+)\.$/, function (m, a, b, c) { return 'المشترك: دفعت ' + a + '، ودفعوا ' + b + '. نصيب كل شخص: ' + c + '.'; }],
+  [/^Paid back to you so far: (.+)\.$/, function (m, a) { return 'رُدّ لك حتى الآن: ' + a + '.'; }],
+  [/^You sent them (.+)\.$/, function (m, a) { return 'أرسلت لهم ' + a + '.'; }],
+  [/^All square with (.+)$/, function (m, a) { return 'متساوٍ مع ' + a; }],
+  [/^All settled with (.+)$/, function (m, a) { return 'تمت التسوية مع ' + a; }],
+  [/^(.+) owes you (.+)$/, function (m, a, b) { return a + ' يدين لك بـ ' + b; }],
+  [/^(.+) owe you (.+?)( \((.+) each\))?$/, function (m, a, b, c, d) { return a + ' يدينون لك بـ ' + b + (c ? ' (' + d + ' لكل واحد)' : ''); }],
+  [/^You owe (.+?) (−?[0-9][0-9,.]*)$/, function (m, a, b) { return 'عليك لـ' + a + ' ' + b; }],
+  [/^SAR, counting from (.+)$/, function (m, a) { return 'ر.س، محسوبة من ' + arDate(a); }],
+  [/^(Owes you|You owe|Even) · last (.+)$/, function (m, a, b) { return (AR[a] || a) + ' · آخر قيد ' + arDate(b); }],
+  [/^Bank transfers with (.+) are added by themselves\. Use these buttons for cash or anything the bank didn’t see\.$/, function (m, a) { return 'الحوالات البنكية مع ' + a + ' تُضاف تلقائياً. استخدم هذه الأزرار للنقد أو لما لم يره البنك.'; }],
+  [/^Matches (\d+) transfers in your history \((\d+) from the start date\): (.+)$/, function (m, a, b, c) { return 'يطابق ' + a + ' حوالة في سجلك (' + b + ' من تاريخ البداية): ' + c; }],
+  [/^Automatic: (.+)’s balance$/, function (m, a) { return 'تلقائي: رصيد ' + a; }],
+  [/^(.+)’s balance$/, function (m, a) { return 'رصيد ' + a; }],
+  [/^Edit (.+)$/, function (m, a) { return 'تعديل ' + a; }],
+  [/^loan: (.+)$/, function (m, a) { return 'دين: ' + a; }],
+  [/^History · (\d+)$/, function (m, a) { return 'السجل · ' + a; }],
+  [/^On this trip · (\d+)$/, function (m, a) { return 'في هذه الرحلة · ' + a; }],
+  [/^Might belong here · (\d+)$/, function (m, a) { return 'قد تنتمي هنا · ' + a; }],
+  [/^balance (.+)$/, function (m, a) { return 'الرصيد ' + a; }],
+  [/^with (.+)$/, function (m, a) { return 'مع ' + a; }],
+  [/^(\d+) days$/, function (m, a) { return arPlural(a, 'يوم', 'يومان', 'أيام', 'يوماً'); }],
+  [/^(\w+) ([0-9.,]+) → ([0-9,]+) SAR \(([0-9.]+)\)$/, function (m, c, a, b, r) { return c + ' ' + a + ' ← ' + b + ' ر.س (' + r + ')'; }],
+  [/^(\w{3}) (.+) ≈$/, function (m, c, a) { return c + ' ' + a + ' ≈'; }],
+  [/^at (this bank’s rate on (.+?)|today’s market rate, before bank fees|an approximate rate, before bank fees) \((.+) = (.+) SAR\)$/, function (m, a, d, x, y) {
+    return 'بسعر ' + (d ? 'هذا البنك في ' + arDate(d) : /market/.test(a) ? 'السوق اليوم، قبل رسوم البنك' : 'تقريبي، قبل رسوم البنك') + ' (' + x + ' = ' + y + ' ر.س)'; }],
+  [/^Foreign currency \((.+)\): enter what was charged in SAR$/, function (m, a) { return 'عملة أجنبية (' + a + '): أدخل المبلغ المخصوم بالريال'; }],
+  [/^No amount found.*$/, function () { return 'لم يُعثر على مبلغ'; }],
+  [/^Nothing matches “(.+)” in any month\.$/, function (m, a) { return 'لا شيء يطابق «' + a + '» في أي شهر.'; }],
+  [/^(\d+) ·$/, function (m, a) { return a + ' ·'; }],
+  [/^Search (\d+) rules$/, function (m, a) { return 'ابحث في ' + a + ' قاعدة'; }],
+  [/^Add money to (.+) \(SAR\)$/, function (m, a) { return 'أضف مالاً إلى ' + a + ' (ر.س)'; }],
+  [/^Standard monthly envelope for (.+) \(SAR\)$/, function (m, a) { return 'المظروف الشهري الأساسي لـ' + arCat(a) + ' (ر.س)'; }],
+  [/^(.+) has its own plan: (.+) SAR here\. Change it from Edit on the plan\.$/, function (m, a, b) { return 'لـ' + arDate(a) + ' خطة خاصة: ' + b + ' ر.س هنا. غيّرها من «تعديل» في الخطة.'; }],
+  [/^(.+), (January|February|March|April|May|June|July|August|September|October|November|December): (.+) of (.+) SAR \((\d+)%\)$/, function (m, c, mo, a, b, p) { return arCat(c) + '، ' + arDate(mo) + ': ' + a + ' من ' + b + ' ر.س (' + p + '%)'; }],
+  [/^(.+), (January|February|March|April|May|June|July|August|September|October|November|December): (.+) SAR, no envelope$/, function (m, c, mo, a) { return arCat(c) + '، ' + arDate(mo) + ': ' + a + ' ر.س، بلا مظروف'; }],
+  [/^(Needs|Wants|Savings|Family & people|Installments): (.+?)( SAR)?$/, function (m, g, a, s) { return AR_CAT[g] + ': ' + a + (s ? ' ر.س' : ''); }],
+  [/^(\w+) · (\d+) (\w{3}) (\d{4})$/, function (m, a, b, c, d) { return a + ' · ' + b + ' ' + arDate(c) + ' ' + d; }],
+  [/^Over (\d+)%$/, function (m, a) { return 'أكثر من ' + a + '%'; }],
+  [/^Over by (.+)$/, function (m, a) { return 'تجاوز بـ ' + a; }],
+  [/^heading for ~(.+)$/, function (m, a) { return 'متجه إلى ~' + a; }],
+  [/^(\d+)–(\d+)%$/, function (m, a, b) { return a + '–' + b + '%'; }],
+  [/^Envelopes last month that stayed within (\d+)% of the plan\.$/, function (m, a) { return 'مظاريف الشهر الماضي التي بقيت ضمن ' + a + '% من الخطة.'; }],
+  [/^Months where income covered spending, last (\d+)\.$/, function (m, a) { return 'الأشهر التي غطى فيها الدخل الصرف، آخر ' + a + '.'; }],
+  [/^(↑|↓) (.+?)% vs (yesterday|last week|last month|last year) \((.+?)\)( · usual (.+))?$/, function (m, s, a, w, b, u, c) { return s + ' ' + a + '% مقارنة ' + arWhen(w) + ' (' + b + ')' + (u ? ' · المعتاد ' + c : ''); }],
+  [/^usual (.+)$/, function (m, a) { return 'المعتاد ' + a; }],
+  [/^(↑|↓) (.+) vs this point last week$/, function (m, s, a) { return s + ' ' + a + ' مقارنة بنفس الوقت الأسبوع الماضي'; }],
+  [/^since Sunday$/, function () { return 'منذ الأحد'; }],
+  [/^owed to you (.+) · you owe (.+)$/, function (m, a, b) { return 'لك ' + a + ' · عليك ' + b; }],
+  [/^(\d+) of (\d+) days with no spending\.$/, function (m, a, b) { return a + ' من ' + b + ' يوماً بلا صرف.'; }],
+  [/^(.+) texts in (\d+) months$/, function (m, a, b) { return a + ' رسالة في ' + b + ' أشهر'; }],
+  [/^e\.g\. (.+)$/, function (m, a) { return 'مثلاً: ' + a; }],
+  [/^in ([0-9][0-9,.]*)$/, function (m, a) { return 'داخل ' + a; }],
+  [/^out ([0-9][0-9,.]*)$/, function (m, a) { return 'خارج ' + a; }],
+  [/^Monthly limit set to $/, function () { return 'تم ضبط الحد الشهري على '; }],
+  [/^Monthly limit set to (.+)$/, function (m, a) { return 'تم ضبط الحد الشهري على ' + a; }],
+  [/^Done: (.+) updated, (.+) moved from review into your budget, (.+) removed \(codes, notices, declined\)\.$/, function (m, a, b, c) { return 'تم: تحديث ' + a + '، نقل ' + b + ' من المراجعة إلى ميزانيتك، حذف ' + c + ' (رموز، تنبيهات، مرفوضة).'; }],
+  [/^Re-read your (.+) stored texts to fix amounts, foreign currency and categories\. Your own edits stay\.$/, function (m, a) { return 'أعد قراءة ' + a + ' رسالة محفوظة لتصحيح المبالغ والعملات والفئات. تعديلاتك تبقى.'; }],
+  [/^(.+) more$/, function (m, a) { return /^[0-9,]+$/.test(a) ? a + ' أخرى' : m; }],
+  [/^(.+) · this month$/, function (m, a) { return arDate(a) + ' · هذا الشهر'; }],
+  [/^Today’s spending$/, function () { return 'مصروف اليوم'; }]
+];
+function arText(t) {
+  if (AR.hasOwnProperty(t)) return AR[t];
+  var lead = t.match(/^([·—–:,]\s*)(.+)$/);
+  if (lead) return lead[1] + arText(lead[2]);
+  if (AR_CAT.hasOwnProperty(t)) return AR_CAT[t];
+  var dotted = t.indexOf(' · ') > 0;
+  for (var i = 0; i < AR_RX.length; i++) {
+    var r = AR_RX[i]; if (!r[1]) continue;
+    if (dotted && r[0].source.indexOf('·') < 0) continue;            // lines made of parts are translated part by part
+    var m = t.match(r[0]); if (m) { var v = r[1].apply(null, m); if (v !== m[0] || v !== t) return v; }
+  }
+  if (t.indexOf(' · ') > 0) return t.split(' · ').map(function (p) { return arText(p); }).join(' · ');
+  return arDate(t);
+}
+function trNode(raw) {
+  var t = raw.replace(/\s+/g, ' ').trim();
+  if (!t || !/[A-Za-z]/.test(t)) return raw;
+  var out = arText(t);
+  if (out === t) { (window.__untr || (window.__untr = {}))[t] = 1; return raw; }
+  return raw.match(/^\s*/)[0] + out + raw.match(/\s*$/)[0];
+}
+var AR_SKIP = '[dir=auto]:not([data-tr]),input,textarea,script,style,.sms,.bubble,code,[data-raw]';
+function translatePage(root) {
+  if (!root || S.lang !== 'ar') return;
+  var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), n, list = [];
+  while ((n = w.nextNode())) list.push(n);
+  list.forEach(function (node) {
+    var p = node.parentElement; if (!p || p.closest(AR_SKIP)) return;
+    var v = trNode(node.nodeValue); if (v !== node.nodeValue) node.nodeValue = v;
+  });
+  if (root.querySelectorAll) root.querySelectorAll('[placeholder],[title],[aria-label]').forEach(function (e) {
+    ['placeholder', 'title', 'aria-label'].forEach(function (a) { var v = e.getAttribute(a); if (v && /[A-Za-z]/.test(v)) { var tv = trNode(v); if (tv !== v) e.setAttribute(a, tv); } });
+  });
+}
+var AR_OBS = null;
+function watchArabic(on) {
+  if (AR_OBS) { AR_OBS.disconnect(); AR_OBS = null; }
+  if (!on) return;
+  AR_OBS = new MutationObserver(function (ms) {
+    AR_OBS.disconnect();
+    ms.forEach(function (m) {
+      if (m.type === 'characterData') { var p = m.target.parentElement; if (p && !p.closest(AR_SKIP)) { var v = trNode(m.target.nodeValue); if (v !== m.target.nodeValue) m.target.nodeValue = v; } }
+      else m.addedNodes.forEach(function (x) { if (x.nodeType === 1) translatePage(x); else if (x.nodeType === 3 && x.parentElement && !x.parentElement.closest(AR_SKIP)) { var v2 = trNode(x.nodeValue); if (v2 !== x.nodeValue) x.nodeValue = v2; } });
+    });
+    AR_OBS.observe(document.body, { childList: true, subtree: true, characterData: true });
+  });
+  AR_OBS.observe(document.body, { childList: true, subtree: true, characterData: true });
+}
 
 /* ---------- money logic ---------- */
 function startDay() { return (S.data && S.data.settings && S.data.settings.startDay) || 27; }
@@ -457,7 +950,7 @@ function derive() {
   S.tripTx = {}; S.tripById = {};
   d.trips.forEach(function (t) { S.tripById[t.id] = t; S.tripTx[t.id] = []; });
   d.tx.forEach(function (x) { if (x.trip && S.tripTx[x.trip]) S.tripTx[x.trip].push(x); else if (x.trip) delete x.trip; });
-  d.people = d.people || []; d.loanEntries = d.loanEntries || [];
+  d.people = d.people || []; d.loanEntries = d.loanEntries || []; d.accounts = d.accounts || []; S.accCache = {};
   S.personById = {}; S.loanOf = {}; S.loanTx = {};
   var keys = [];
   d.people.forEach(function (p) {
@@ -651,7 +1144,7 @@ function usualByCat() {
 }
 function spark(v) {
   var mx = Math.max.apply(null, v.concat([1])), w = 7, gap = 2, H = 16;
-  return '<svg width="' + (v.length * (w + gap)) + '" height="' + H + '" aria-hidden="true" style="vertical-align:-3px;margin-right:6px">' + v.map(function (x, i) {
+  return '<svg width="' + (v.length * (w + gap)) + '" height="' + H + '" aria-hidden="true" style="vertical-align:-3px;margin-inline-end:6px">' + v.map(function (x, i) {
     var h = x > 0 ? Math.max(2, x / mx * H) : 1;
     return '<rect x="' + (i * (w + gap)) + '" y="' + (H - h) + '" width="' + w + '" height="' + h + '" rx="1.5" fill="currentColor" opacity="' + (i === v.length - 1 ? '.9' : '.45') + '"></rect>';
   }).join('') + '</svg>';
@@ -738,11 +1231,11 @@ function render() {
   var t = totals(S.period);
   var h = '';
   h += header(d, cur);
-  h += '<div class="tabs" role="tablist">' + [['home', 'Overview'], ['plan', 'Plan'], ['trips', 'Trips'], ['loans', 'Loans']].map(function (v) {
-    return '<button data-act="view" data-v="' + v[0] + '" class="' + (S.view === v[0] ? 'on' : '') + '">' + v[1] + '</button>'; }).join('') + '</div>';
-  if (S.view === 'plan') { $('#app').innerHTML = h + planView(); $('#fab').hidden = false; return; }
-  if (S.view === 'trips') { $('#app').innerHTML = h + tripsView(); $('#fab').hidden = false; return; }
-  if (S.view === 'loans') { $('#app').innerHTML = h + loansView(); $('#fab').hidden = false; return; }
+  var nav = bottomNav();
+  if (S.view === 'plan') { $('#app').innerHTML = h + planView() + nav; return done(); }
+  if (S.view === 'trips') { $('#app').innerHTML = h + tripsView() + nav; return done(); }
+  if (S.view === 'loans') { $('#app').innerHTML = h + loansView() + nav; return done(); }
+  if (S.view === 'review') { $('#app').innerHTML = h + reviewView() + nav; return done(); }
   if (GAS && appLink()) h += '<div class="banner demo"><span>Open Masroof from its own app page to get rid of Google’s banner.</span><a class="go" href="' + esc(appLink()) + '" target="_blank" rel="noopener" style="color:var(--good)">Open app</a></div>';
   if (DEMO) h += '<div class="banner demo"><span>Preview with <b>example data</b>. Your real budget fills in from your bank texts once the script is deployed.</span></div>';
   var st = d.settings || {}, stored = d.tx.length + d.review.length;
@@ -754,15 +1247,35 @@ function render() {
   }
   if (d.review.length) h += '<button class="banner" data-act="review"><span class="badge">' + d.review.length + '</span><span><b>' + (d.review.length === 1 ? '1 text needs' : d.review.length + ' texts need') + ' a look.</b> I couldn’t read ' + (d.review.length === 1 ? 'it' : 'them') + ' with confidence.</span><span class="go">Review</span></button>';
   h += limitOn() && S.period >= d.settings.limitStart ? heroLimit(t, S.period) : hero(t);
+  h += pulse();
   h += planSummary();
   h += trend();
   h += ledger(t);
   h += wishlist();
   h += goals();
   h += '<div class="foot"><button data-act="limit">Limit &amp; month</button><button data-act="setup">Setup &amp; rules</button><button data-act="import">Import past texts</button>' + (d.sheetUrl ? '<a href="' + esc(d.sheetUrl) + '" target="_blank" rel="noopener">Open the Google Sheet</a>' : '') + '</div>';
-  $('#app').innerHTML = h;
-  $('#fab').hidden = false;
+  $('#app').innerHTML = h + nav;
   drawTrend();
+  done();
+}
+function done() {
+  var ar = S.lang === 'ar';
+  $('#fab').hidden = false;
+  document.documentElement.lang = ar ? 'ar' : 'en'; document.documentElement.dir = ar ? 'rtl' : 'ltr';
+  if (ar) translatePage(document.body);
+  watchArabic(ar);
+}
+var NAV_ICONS = {
+  home: '<path d="M4 11 12 4l8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/>',
+  plan: '<circle cx="12" cy="12" r="8"/><path d="M12 4v8l6 4"/>',
+  review: '<path d="M5 20V10M10 20V5M15 20v-7M20 20v-4"/>',
+  trips: '<path d="M3 13l18-7-6 15-3-6z"/>',
+  loans: '<circle cx="8" cy="9" r="3"/><circle cx="17" cy="10" r="2.5"/><path d="M3 19c.6-3 2.7-4.5 5-4.5s4.4 1.5 5 4.5M14 18.5c.4-2 1.6-3 3-3s2.6 1 3 3"/>'
+};
+function bottomNav() {
+  return '<nav class="bnav" aria-label="Sections">' + [['home', 'Home'], ['plan', 'Plan'], ['review', 'Review'], ['trips', 'Trips'], ['loans', 'Loans']].map(function (v) {
+    return '<button data-act="view" data-v="' + v[0] + '" class="' + (S.view === v[0] ? 'on' : '') + '"' + (S.view === v[0] ? ' aria-current="page"' : '') + '><svg viewBox="0 0 24 24">' + NAV_ICONS[v[0]] + '</svg><span>' + v[1] + '</span></button>';
+  }).join('') + '</nav>';
 }
 
 function header(d, cur) {
@@ -773,8 +1286,10 @@ function header(d, cur) {
   } else {
     live = '<span class="live"><span class="dot"></span>Waiting for your first bank text</span>';
   }
-  return '<div class="top"><div class="brand"><b>Masroof</b><span lang="ar">مصروف</span></div><button class="iconbtn" data-act="setup">Setup</button></div>' +
-    '<div>' + live + '</div>' +
+  var top = '<div class="top"><div class="brand"><b>Masroof</b><span lang="ar">مصروف</span></div><div style="display:flex;gap:6px"><button class="iconbtn" data-act="lang" aria-label="Language">' + (S.lang === 'ar' ? 'EN' : 'ع') + '</button><button class="iconbtn" data-act="setup">Setup</button></div></div>' +
+    '<div>' + live + '</div>';
+  if (S.view !== 'home' && S.view !== 'plan') return top;
+  return top +
     '<div class="monthbar"><div><h1>' + periodName(S.period) + '</h1><small>' + periodRange(S.period) + (S.period === cur ? ' · this month' : '') + '</small></div>' +
     '<div class="arrows"><button data-act="prev" aria-label="Previous month">‹</button><button data-act="next" aria-label="Next month"' + (S.period >= cur ? ' disabled' : '') + '>›</button></div></div>';
 }
@@ -831,7 +1346,7 @@ function heroLimit(t, key) {
   if (C.exclN) lines += '<div class="adj"><span>' + C.exclN + (C.exclN === 1 ? ' transaction' : ' transactions') + ' you switched off</span><span class="num">' + money(C.excl, 0) + ' not counted</span></div>';
   return '<div class="hero"><div class="heroTop"><div class="label">' + (left < 0 ? 'Over the limit' : 'Left to spend') + '</div><button class="iconbtn" data-act="limit">Limit</button></div>' +
     '<div class="big' + (left < 0 ? ' neg' : '') + '">' + (left < 0 ? '−' : '') + money(left, 0) + '<span class="cur">SAR</span></div>' + sub +
-    '<div class="meter' + (left < 0 ? ' over' : '') + '" role="img" aria-label="Counted ' + money(C.total, 0) + ' of ' + money(A.total, 0) + ' SAR"><i style="width:' + pct + '%"></i>' + (isCur ? '<b style="left:calc(' + (el * 100) + '% - 1px)" title="Where an even pace would be today"></b>' : '') + '</div>' +
+    '<div class="meter' + (left < 0 ? ' over' : '') + '" role="img" aria-label="Counted ' + money(C.total, 0) + ' of ' + money(A.total, 0) + ' SAR"><i style="width:' + pct + '%"></i>' + (isCur ? '<b style="inset-inline-start:calc(' + (el * 100) + '% - 1px)" title="Where an even pace would be today"></b>' : '') + '</div>' +
     '<div class="legend">' +
       '<div><div class="k"><span class="sw" style="background:var(--c-out)"></span>Counted</div><div class="v">' + money(C.total, 0) + '</div></div>' +
       '<div><div class="k"><span class="sw" style="background:var(--surface-2);outline:1px solid var(--line)"></span>Limit</div><div class="v">' + smoney(A.total, 0) + '</div></div>' +
@@ -848,7 +1363,7 @@ function envRow(e, pc) {
   else if (e.st === 'over') note = '<span class="pill bad">Over by ' + money(e.act - e.avail, 0) + '</span>';
   else if (e.st === 'pace') note = '<span class="pill warn">Ahead of pace</span>' + (e.fc ? ' heading for ~' + money(e.fc, 0) : '');
   else note = money(e.avail - e.act, 0) + ' left' + (pc.isCur && pc.left ? ' · ' + money((e.avail - e.act) / pc.left, 0) + ' a day' : '');
-  var pace = pc.isCur && !e.sav ? '<b style="left:calc(' + (pc.el * 100) + '% - 1px)"></b>' : '';
+  var pace = pc.isCur && !e.sav ? '<b style="inset-inline-start:calc(' + (pc.el * 100) + '% - 1px)"></b>' : '';
   var rollTag = e.roll ? '<span class="roll" title="Unspent money carries to next month">' + (Math.abs(e.carry) >= 1 ? (e.carry > 0 ? '+' : '−') + money(e.carry, 0) + ' carried' : 'saves up') + '</span>' : '';
   return '<button class="brow" data-act="cat" data-cat="' + esc(e.cat) + '"><div class="l1"><span class="nm">' + esc(e.cat) + rollTag + '</span><span class="amt">' + right + '</span></div>' +
     '<div class="' + cls + '"><i style="width:' + w + '%"></i>' + pace + '</div><div class="l3"><span>' + note + '</span><span>' + (e.avail > 0 ? Math.round(e.act / e.avail * 100) + '%' : '') + '</span></div></button>';
@@ -901,7 +1416,7 @@ function planView() {
     var es = envs.filter(function (e) { return groupOf(e.cat) === g[0]; }).sort(function (a, b) { return b.avail - a.avail; });
     if (!es.length) return;
     var ga = es.reduce(function (a, e) { return a + e.act; }, 0), gp = es.reduce(function (a, e) { return a + e.avail; }, 0);
-    body += '<div class="ghead"><span><span class="gsw gs-' + g[0] + '" style="display:inline-block;margin-right:7px;vertical-align:-1px"></span>' + g[1] + '</span><span class="v">' + money(ga, 0) + ' / ' + smoney(gp, 0) + '</span></div>' + es.map(function (e) { return envRow(e, pc); }).join('');
+    body += '<div class="ghead"><span><span class="gsw gs-' + g[0] + '" style="display:inline-block;margin-inline-end:7px;vertical-align:-1px"></span>' + g[1] + '</span><span class="v">' + money(ga, 0) + ' / ' + smoney(gp, 0) + '</span></div>' + es.map(function (e) { return envRow(e, pc); }).join('');
   });
   h += '<section><div class="sechead"><h2>Envelopes</h2><span class="aside">' + (pc.isCur ? pc.left + (pc.left === 1 ? ' day' : ' days') + ' left' : periodRange(key)) + '</span></div><div class="panel">' + body + '</div>' +
     (pc.isCur ? '<div class="keyline"><span><i class="kd" style="width:2px;height:10px;border-radius:0;background:var(--ink);opacity:.5"></i>Where an even pace would be today</span></div>' : '') + '</section>';
@@ -937,13 +1452,309 @@ function heatmap(key) {
     '<p class="muted" style="font-size:12.5px;margin:6px 2px 0">Months before you made a plan are measured against your current standard plan. Tap a month to open it.</p></section>';
 }
 
+/* ---------- accounts and net worth ---------- */
+var ACC_TYPES = [['bank', 'Bank account'], ['card', 'Credit card'], ['cash', 'Cash'], ['savings', 'Savings'], ['invest', 'Investments'], ['other', 'Other']];
+function accTypeName(t) { for (var i = 0; i < ACC_TYPES.length; i++) if (ACC_TYPES[i][0] === t) return ACC_TYPES[i][1]; return t; }
+function digitsOf(a) { return String(a.digits || '').split(',').map(function (v) { return v.trim(); }).filter(function (v) { return /^\d{3,6}$/.test(v); }); }
+function accHit(a, x) {
+  if (a.type === 'cash') return x.source === 'manual' || x.category === 'Cash withdrawal';
+  if (!a.sender || String(x.sender || '').trim().toLowerCase() !== a.sender.trim().toLowerCase()) return false;
+  var ds = digitsOf(a);
+  return !ds.length || ds.some(function (dg) { return new RegExp('(?<!\\d)' + dg + '(?!\\d)').test(x.sms || ''); });
+}
+/* How a transaction moves an account. A card's balance is what you owe, as a negative number. */
+function accEffect(a, x) {
+  if (a.type === 'cash') return x.source === 'manual' ? (x.direction === 'in' ? x.amount : -x.amount) : x.amount;
+  if (a.type === 'card' && x.category === 'Own accounts' && /تسديد|سداد|repayment|payment received|card payment|دفعة/i.test(x.sms || '')) return x.amount;
+  return x.direction === 'in' ? x.amount : -x.amount;
+}
+function accState(a) {
+  var k = a.id + '|' + a.asOf + '|' + a.balance;
+  if (S.accCache && S.accCache[k]) return S.accCache[k];
+  var ch = 0, n = 0, last = '';
+  if (['invest', 'other'].indexOf(a.type) < 0 || a.sender) S.data.tx.forEach(function (x) {
+    if ((x.received || x.date).slice(0, 16) <= a.asOf || !accHit(a, x)) return;
+    ch += accEffect(a, x); n++; if (x.received > last) last = x.received;
+  });
+  var r = { bal: Math.round((a.balance + ch) * 100) / 100, change: ch, n: n, last: last };
+  (S.accCache || (S.accCache = {}))[k] = r;
+  return r;
+}
+function netWorth() {
+  var acc = S.data.accounts.map(function (a) { return { a: a, s: accState(a) }; });
+  var total = 0, liquid = 0, cards = 0, owedToYou = 0, youOwe = 0;
+  acc.forEach(function (o) {
+    total += o.s.bal;
+    if (['bank', 'cash', 'savings', 'card'].indexOf(o.a.type) >= 0) liquid += o.s.bal;
+    if (o.a.type === 'card' && o.s.bal < 0) cards -= o.s.bal;
+  });
+  S.data.people.forEach(function (p) { var b = loanHistory(p).bal; if (b > 0) owedToYou += b; else youOwe -= b; });
+  return { acc: acc, total: total, liquid: liquid, cards: cards, owedToYou: owedToYou, youOwe: youOwe, net: total + owedToYou - youOwe };
+}
+/* Card or account numbers that show up in your texts, by bank. */
+function accountSuggestions() {
+  var since = addDays(today(), -120), c = {};
+  S.data.tx.forEach(function (x) {
+    if (x.date < since || !x.sender) return;
+    var sms = x.sms || '', re = /(?:\*+|[xX•]{2,})\s*(\d{4})(?!\d)|(?<!\d)(\d{4})\s*\*+/g, m, seen = {};
+    while ((m = re.exec(sms))) {
+      var dg = m[1] || m[2]; if (seen[dg]) continue; seen[dg] = 1;
+      var key = x.sender + '|' + dg, e = c[key] || (c[key] = { sender: x.sender, digits: dg, n: 0, card: 0 });
+      e.n++; if (/ائتمان|credit/i.test(sms)) e.card++;
+    }
+  });
+  return Object.keys(c).map(function (k) { return c[k]; }).filter(function (e) {
+    return e.n >= 3 && !S.data.accounts.some(function (a) { return a.sender.toLowerCase() === e.sender.toLowerCase() && digitsOf(a).indexOf(e.digits) >= 0; });
+  }).sort(function (a, b) { return b.n - a.n; }).slice(0, 8);
+}
+
+/* ---------- health score ----------
+   Five measurable parts, 100 points in all:
+   savings rate 25 · emergency fund 25 · staying within your limit or plan 20 · debt load 15 · months that ended in surplus 15.
+   Parts without data are left out and the score is scaled to the parts that remain. */
+function clamp01(v) { return Math.max(0, Math.min(1, v)); }
+function health() {
+  var cur = periodOf(today()), ks = [1, 2, 3].map(function (i) { return shift(cur, -i); }).filter(function (k) { return (S.byPeriod[k] || []).length; });
+  var inc = 0, sp = 0;
+  ks.forEach(function (k) { inc += totals(k).income; sp += counted(k).total; });
+  var n = ks.length || 1, mInc = inc / n, mSp = sp / n, parts = [], nw = netWorth();
+  var rate = inc > 0 ? (inc - sp) / inc : null;
+  parts.push({ name: 'Savings rate', max: 25, pts: rate === null ? null : clamp01(rate / 0.2) * 25, value: rate === null ? '—' : Math.round(rate * 100) + '%',
+    rule: 'Income left after spending, last ' + ks.length + ' months. Full points at 20% or more, none at 0%.' });
+  var em = S.data.accounts.length && mSp > 0 ? Math.max(0, nw.liquid) / mSp : null;
+  parts.push({ name: 'Emergency fund', max: 25, pts: em === null ? null : clamp01(em / 6) * 25, value: em === null ? 'add accounts' : (Math.round(em * 10) / 10) + (Math.round(em * 10) / 10 === 1 ? ' month' : ' months'),
+    rule: 'Money you can reach (bank, cash, savings, minus card balances) ÷ usual monthly spending. Full points at 6 months.' });
+  var lim = null, limVal = '—', limRule;
+  var closed = S.data.months.slice().sort(function (a, b) { return a.period < b.period ? 1 : -1; }).slice(0, 3);
+  if (limitOn() && closed.length) { var within = closed.filter(function (r) { return r.result >= -1; }).length; lim = within / closed.length; limVal = within + ' of ' + closed.length + ' months'; limRule = 'Closed months that stayed within your monthly limit (last 3).'; }
+  else if (hasPlan() && ks.length) {
+    var k0 = ks[0], p0 = planFor(k0), a0 = catActuals(k0), env = Object.keys(p0.lines).filter(function (c) { return kindOf(c) !== 'savings'; });
+    if (env.length) { var okE = env.filter(function (c) { return (a0[c] || 0) <= p0.lines[c] * 1.1; }).length; lim = okE / env.length; limVal = okE + ' of ' + env.length + ' envelopes'; }
+    limRule = 'Envelopes last month that stayed within 110% of the plan.';
+  } else limRule = 'Set a monthly limit or a budget plan to include this.';
+  parts.push({ name: 'Staying on plan', max: 20, pts: lim === null ? null : lim * 20, value: lim === null ? 'no limit or plan' : limVal, rule: limRule });
+  var debt = nw.cards + nw.youOwe, dr = mInc > 0 ? debt / mInc : null;
+  parts.push({ name: 'Debt load', max: 15, pts: dr === null ? null : clamp01(1 - dr) * 15, value: dr === null ? '—' : money(debt, 0) + ' (' + Math.round(dr * 100) + '% of a month’s income)',
+    rule: 'Card balances plus what you owe people, against one month’s income. Full points at none, zero at a full month’s income or more.' + (S.data.accounts.some(function (a) { return a.type === 'card'; }) ? '' : ' Add your credit cards so their balances count.') });
+  var m6 = []; for (var i = 1; i <= 6; i++) { var kk = shift(cur, -i); if ((S.byPeriod[kk] || []).length) m6.push(kk); }
+  var surplus = m6.filter(function (k) { return totals(k).income >= counted(k).total; }).length;
+  parts.push({ name: 'Months in surplus', max: 15, pts: m6.length ? surplus / m6.length * 15 : null, value: m6.length ? surplus + ' of ' + m6.length + ' months' : '—',
+    rule: 'Months where income covered spending, last 6.' });
+  var got = 0, max = 0;
+  parts.forEach(function (p) { if (p.pts !== null) { got += p.pts; max += p.max; } });
+  var score = max ? Math.round(got / max * 100) : null;
+  var band = score === null ? '' : score >= 80 ? 'Strong' : score >= 60 ? 'Good' : score >= 40 ? 'Needs work' : 'At risk';
+  return { score: score, band: band, parts: parts, counted: max };
+}
+
+/* ---------- reviews: day, week, month, year ---------- */
+function dow(d) { return new Date(utc(d)).getUTCDay(); }
+function rvRange(mode, anchor) {
+  if (mode === 'day') return { s: anchor, e: anchor, label: dayLabel(anchor) + (anchor.slice(0, 4) !== today().slice(0, 4) ? ' ' + anchor.slice(0, 4) : '') };
+  if (mode === 'week') { var s0 = addDays(anchor, -dow(anchor)), e0 = addDays(s0, 6); return { s: s0, e: e0, label: shortDay(s0) + ' – ' + shortDay(e0) + (e0.slice(0, 4) !== today().slice(0, 4) ? ' ' + e0.slice(0, 4) : '') }; }
+  if (mode === 'month') { var k = periodOf(anchor); return { s: periodStart(k), e: periodEnd(k), label: periodName(k), key: k }; }
+  var y = anchor.slice(0, 4); return { s: y + '-01-01', e: y + '-12-31', label: y };
+}
+function rvShift(mode, anchor, n) {
+  if (mode === 'day') return addDays(anchor, n);
+  if (mode === 'week') return addDays(anchor, 7 * n);
+  if (mode === 'month') { var k = shift(periodOf(anchor), n); return periodStart(k); }
+  return (+anchor.slice(0, 4) + n) + anchor.slice(4);
+}
+var DELIVERY = /hunger ?station|jahez|keeta|mrsool|to ?you|chefz|careem|talabat|nana|ninja|هنقرستيشن|جاهز|كيتا|مرسول/i;
+function rvStats(s, e) {
+  var st = { out: 0, inn: 0, saved: 0, cats: {}, merch: {}, days: {}, list: [], back: 0, n: 0 };
+  S.data.tx.forEach(function (x) {
+    if (x.date < s || x.date > e) return;
+    st.list.push(x);
+    var k = kindOf(x.category);
+    if (isTripBack(x)) { st.back += x.amount; st.cats.Travel = (st.cats.Travel || 0) - x.amount; st.out -= x.amount; return; }
+    if (x.direction === 'in') { if (k === 'income' && !(S.loanOf && S.loanOf[x.id])) st.inn += x.amount; return; }
+    if (k === 'savings' && !x.trip) { st.saved += x.amount; return; }
+    if (!countsToLimit(x)) return;
+    st.out += x.amount; st.n++;
+    var c = x.trip ? 'Travel' : x.category; st.cats[c] = (st.cats[c] || 0) + x.amount;
+    var m = x.merchant.trim(), me = st.merch[m] || (st.merch[m] = { n: 0, s: 0 }); me.n++; me.s += x.amount;
+    st.days[x.date] = (st.days[x.date] || 0) + x.amount;
+  });
+  return st;
+}
+function reviewView() {
+  var mode = S.rv.mode, anchor = S.rv.anchor || today(), R = rvRange(mode, anchor), st = rvStats(R.s, R.e);
+  var t0 = today(), isFuture = R.s > t0, end = R.e < t0 ? R.e : t0, prev = rvRange(mode, rvShift(mode, anchor, -1)), ps = rvStats(prev.s, prev.e);
+  var typ = 0, typN = 0; if (mode !== 'year') for (var i = 1; i <= 4; i++) { var rr = rvRange(mode, rvShift(mode, anchor, -i)), ss = rvStats(rr.s, rr.e); if (ss.list.length) { typ += ss.out; typN++; } }
+  typ = typN ? typ / typN : 0;
+  var h = '<div class="viewtitle"><h1>Review</h1></div>' +
+    '<div class="rvseg" role="tablist">' + [['day', 'Day'], ['week', 'Week'], ['month', 'Month'], ['year', 'Year']].map(function (m) { return '<button data-act="rvmode" data-m="' + m[0] + '" class="' + (mode === m[0] ? 'on' : '') + '">' + m[1] + '</button>'; }).join('') + '</div>' +
+    '<div class="rvnav"><button class="iconbtn" data-act="rvprev" aria-label="Earlier">‹</button><b>' + esc(R.label) + '</b><button class="iconbtn" data-act="rvnext" aria-label="Later"' + (rvShift(mode, anchor, 1) > t0 && rvRange(mode, rvShift(mode, anchor, 1)).s > t0 ? ' disabled' : '') + '>›</button></div>';
+  var ch = ps.out > 0 ? (st.out - ps.out) / ps.out : null, word = { day: 'yesterday', week: 'last week', month: 'last month', year: 'last year' }[mode];
+  h += '<div class="hero"><div class="label">Spent</div><div class="big">' + money(st.out, 0) + '<span class="cur">SAR</span></div>' +
+    '<div class="sub">' + (ch === null ? '' : (ch >= 0 ? '↑ ' : '↓ ') + Math.abs(Math.round(ch * 100)) + '% vs ' + word + ' (' + money(ps.out, 0) + ')') + (typ ? (ch === null ? '' : ' · ') + 'usual ' + money(typ, 0) : '') + '</div>' +
+    '<div class="tripstat" style="margin-bottom:0"><div><div class="k">Money in</div><div class="v">' + money(st.inn, 0) + '</div></div><div><div class="k">Put in savings</div><div class="v">' + money(st.saved, 0) + '</div></div><div><div class="k">' + (mode === 'day' ? 'Purchases' : 'A day') + '</div><div class="v">' + (mode === 'day' ? st.n : money(st.out / Math.max(1, dayDiff(R.s, end) + 1), 0)) + '</div></div></div>';
+  if (mode === 'day' && R.s === t0 && limitOn()) {
+    var key = periodOf(t0), A = allowance(key), C = counted(key), dl = Math.max(1, dayDiff(t0, periodEnd(key)) + 1), safe = Math.max(0, A.total - C.total + st.out) / dl;
+    h += '<div class="adj" style="margin-top:10px"><span>Safe to spend today was about ' + money(safe, 0) + '. You ' + (st.out <= safe ? 'stayed under it.' : 'went ' + money(st.out - safe, 0) + ' over.') + '</span></div>';
+  }
+  if (mode === 'month' && R.key && limitOn() && R.key >= S.data.settings.limitStart) {
+    var A2 = allowance(R.key), C2 = counted(R.key), l2 = A2.total - C2.total;
+    h += '<div class="adj" style="margin-top:10px"><span>Monthly limit: counted ' + money(C2.total, 0) + ' of ' + smoney(A2.total, 0) + ' — ' + (l2 >= 0 ? money(l2, 0) + ' left' : money(-l2, 0) + ' over') + '.</span></div>';
+  }
+  h += '</div>';
+  if (isFuture) return h + '<div class="empty">This hasn’t happened yet.</div>';
+  if (!st.list.length) return h + '<div class="empty">No transactions in this ' + mode + '.</div>';
+  // where it went
+  var cats = Object.keys(st.cats).filter(function (c) { return st.cats[c] >= 0.5; }).sort(function (a, b) { return st.cats[b] - st.cats[a]; }), tot = Math.max(1, cats.reduce(function (a, c) { return a + st.cats[c]; }, 0));
+  var grp = {}; cats.forEach(function (c) { var g = groupOf(c); grp[g] = (grp[g] || 0) + st.cats[c]; });
+  if (cats.length) h += '<section><div class="sechead"><h2>Where it went</h2></div><div class="panel" style="padding:12px 14px">' +
+    '<div class="gbar" style="margin-top:2px">' + GROUPS.filter(function (g) { return grp[g[0]]; }).map(function (g) { return '<i class="gs-' + g[0] + '" style="width:' + (grp[g[0]] / tot * 100) + '%" title="' + g[1] + ': ' + money(grp[g[0]], 0) + '"></i>'; }).join('') + '</div>' +
+    cats.slice(0, 8).map(function (c) { var v = st.cats[c]; return '<div style="padding-top:8px"><div class="adj" style="padding:0"><span><span class="gsw gs-' + groupOf(c) + '" style="display:inline-block;margin-inline-end:7px;vertical-align:-1px"></span>' + esc(c) + ' <span class="muted">' + Math.round(v / tot * 100) + '%</span></span><span class="num">' + money(v, 0) + '</span></div><div class="track"><i style="background:var(--g-' + groupOf(c) + ');width:' + (v / st.cats[cats[0]] * 100) + '%"></i></div></div>'; }).join('') +
+    (cats.length > 8 ? '<div class="adj" style="padding-top:8px"><span>' + (cats.length - 8) + ' more</span><span class="num">' + money(cats.slice(8).reduce(function (a, c) { return a + st.cats[c]; }, 0), 0) + '</span></div>' : '') + '</div></section>';
+  // top places
+  var ms = Object.keys(st.merch).sort(function (a, b) { return st.merch[b].s - st.merch[a].s; });
+  if (mode === 'day') h += '<section><div class="sechead"><h2>Today’s spending</h2></div><div class="panel">' + st.list.slice().sort(function (a, b) { return a.received < b.received ? -1 : 1; }).map(function (x) {
+    return '<div class="mrow"><span class="ic' + (x.direction === 'in' ? ' in' : '') + '" dir="auto">' + esc(initials(x.merchant)) + '</span><span class="mid"><b dir="auto">' + esc(x.merchant) + '</b><small>' + esc(x.category) + (timeOf(x.received) ? ' · ' + timeOf(x.received) : '') + '</small></span><span class="r num">' + (x.direction === 'in' ? '+' : '−') + money(x.amount, 2) + '</span></div>'; }).join('') + '</div></section>';
+  else if (ms.length) h += '<section><div class="sechead"><h2>Top places</h2><span class="aside">' + ms.length + ' places</span></div><div class="panel">' + ms.slice(0, mode === 'year' ? 10 : 6).map(function (m) {
+    var o = st.merch[m]; return '<div class="mrow"><span class="ic" dir="auto">' + esc(initials(m)) + '</span><span class="mid"><b dir="auto">' + esc(m) + '</b><small>' + o.n + (o.n === 1 ? ' time' : ' times') + ' · average ' + money(o.s / o.n, 0) + '</small></span><span class="r"><b class="num">' + money(o.s, 0) + '</b><small>' + Math.round(o.s / Math.max(1, st.out) * 100) + '%</small></span></div>'; }).join('') + '</div></section>';
+  // year: month by month
+  if (mode === 'year') {
+    var y = R.s.slice(0, 4), rows = [], mx = 1;
+    for (var mo = 1; mo <= 12; mo++) { var mk = y + '-' + pad(mo); if (mk > today().slice(0, 7)) break; var a = rvStats(mk + '-01', mk + '-' + pad(daysInMonth(mk))); rows.push([mk, a]); mx = Math.max(mx, a.out, a.inn); }
+    var ti = 0, to = 0; rows.forEach(function (r) { ti += r[1].inn; to += r[1].out; });
+    var trips = S.data.trips.filter(function (t) { return t.start.slice(0, 4) === y; }), tc = trips.reduce(function (a, t) { return a + tripStats(t).cost; }, 0);
+    var fam = S.data.tx.filter(function (x) { return x.date.slice(0, 4) === y && x.direction === 'out' && x.category === 'Family & giving' && !(S.loanOf && S.loanOf[x.id]); }).reduce(function (a, x) { return a + x.amount; }, 0);
+    h += '<section><div class="sechead"><h2>' + y + ' in numbers</h2></div><div class="panel" style="padding:4px 14px">' +
+      '<div class="kv"><span>Money in</span><span class="num">' + money(ti, 0) + '</span></div><div class="kv"><span>Spent</span><span class="num">' + money(to, 0) + '</span></div>' +
+      '<div class="kv tot"><span>Kept</span><span class="num">' + smoney(ti - to, 0) + (ti ? ' (' + Math.round((ti - to) / ti * 100) + '%)' : '') + '</span></div>' +
+      (trips.length ? '<div class="kv"><span>' + trips.length + (trips.length === 1 ? ' trip' : ' trips') + '</span><span class="num">' + money(tc, 0) + '</span></div>' : '') +
+      (fam ? '<div class="kv"><span>Given to family</span><span class="num">' + money(fam, 0) + '</span></div>' : '') + '</div></section>' +
+      '<section><div class="sechead"><h2>Month by month</h2><span class="aside">spent · <span style="color:var(--good)">in</span></span></div><div class="panel" style="padding:6px 0">' + rows.map(function (r) {
+        return '<div class="ybar"><span>' + MON[+r[0].slice(5, 7) - 1] + '</span><span><span class="track" style="display:block"><i style="width:' + (r[1].out / mx * 100) + '%"></i></span><span class="track save" style="display:block;margin-top:3px"><i style="width:' + (r[1].inn / mx * 100) + '%;background:var(--c-in)"></i></span></span><span class="num" style="text-align:end">' + money(r[1].out, 0) + '</span></div>'; }).join('') + '</div></section>';
+  }
+  // biggest
+  var big = st.list.filter(function (x) { return x.direction === 'out' && countsToLimit(x); }).sort(function (a, b) { return b.amount - a.amount; }).slice(0, 3);
+  if (mode !== 'day' && big.length) h += '<section><div class="sechead"><h2>Biggest purchases</h2></div><div class="panel">' + big.map(function (x) {
+    return '<button class="trow" data-act="tx" data-id="' + esc(x.id) + '"><span class="ic" dir="auto">' + esc(initials(x.merchant)) + '</span><span class="mid"><span class="mer" dir="auto" style="display:block">' + esc(x.merchant) + '</span><span class="meta" style="display:block">' + dayY(x.date) + ' · ' + esc(x.category) + '</span></span><span class="val">−' + money(x.amount, 2) + '</span></button>'; }).join('') + '</div></section>';
+  // insights
+  var ins = [];
+  if (mode !== 'day') {
+    var days = dayDiff(R.s, end) + 1, nospend = 0; for (var d0 = R.s; d0 <= end; d0 = addDays(d0, 1)) if (!st.days[d0]) nospend++;
+    if (days > 1) ins.push(nospend + ' of ' + days + ' days with no spending.');
+    var bd = Object.keys(st.days).sort(function (a, b) { return st.days[b] - st.days[a]; })[0];
+    if (bd && days > 1) ins.push('Biggest day: ' + dayY(bd) + ', ' + money(st.days[bd], 0) + ' SAR.');
+    var best = null; Object.keys(st.cats).forEach(function (c) { var dlt = st.cats[c] - (ps.cats[c] || 0); if (!best || dlt > best.d) best = { c: c, d: dlt }; });
+    if (best && best.d >= 100) ins.push(best.c + ' rose by ' + money(best.d, 0) + ' compared with ' + word + ' (' + money(ps.cats[best.c] || 0, 0) + ' → ' + money(st.cats[best.c], 0) + ').');
+    var drop = null; Object.keys(ps.cats).forEach(function (c) { var dlt = (st.cats[c] || 0) - ps.cats[c]; if (!drop || dlt < drop.d) drop = { c: c, d: dlt }; });
+    if (drop && drop.d <= -100) ins.push(drop.c + ' fell by ' + money(-drop.d, 0) + ' compared with ' + word + '.');
+  }
+  var dl2 = st.list.filter(function (x) { return x.direction === 'out' && DELIVERY.test(x.merchant); });
+  if (dl2.length) ins.push('Delivery apps: ' + dl2.length + (dl2.length === 1 ? ' order, ' : ' orders, ') + money(dl2.reduce(function (a, x) { return a + x.amount; }, 0), 0) + ' SAR.');
+  var firstSeen = {}; S.data.tx.forEach(function (x) { var m = x.merchant.trim().toUpperCase(); if (!firstSeen[m] || x.date < firstSeen[m]) firstSeen[m] = x.date; });
+  var nw2 = Object.keys(st.merch).filter(function (m) { return firstSeen[m.toUpperCase()] >= R.s; });
+  if (nw2.length && mode !== 'year') ins.push(nw2.length + (nw2.length === 1 ? ' new place: ' : ' new places: ') + nw2.slice(0, 3).join(', ') + (nw2.length > 3 ? '…' : '') + '.');
+  var dup = doubleCharges(st.list);
+  if (dup.length) ins.push('Possible double charge: ' + dup.map(function (x) { return x.merchant + ' ' + money(x.amount, 2) + ' twice on ' + dayY(x.date); }).slice(0, 2).join('; ') + '. Check with your bank.');
+  if (st.back) ins.push('Travel companions paid you back ' + money(st.back, 0) + ' SAR.');
+  if (ins.length) h += '<section><div class="sechead"><h2>Worth knowing</h2></div><div class="panel">' + ins.map(function (t) { return '<div class="ins"><span class="dotk"></span><span>' + esc(t) + '</span></div>'; }).join('') + '</div></section>';
+  return h;
+}
+/* Same shop, same amount, within 10 minutes, from two different texts. */
+function doubleCharges(list) {
+  var s0 = list.filter(function (x) { return x.direction === 'out' && ['Own accounts', 'Loans & pass-through', 'Transfers out', 'Family & giving', 'Savings & investing'].indexOf(x.category) < 0; }).sort(function (a, b) { return a.received < b.received ? -1 : 1; }), out = [];
+  for (var i = 1; i < s0.length; i++) {
+    var a = s0[i - 1], b = s0[i];
+    if (a.merchant.toUpperCase() === b.merchant.toUpperCase() && a.amount === b.amount && a.amount >= 5 && a.sms !== b.sms && Date.parse(b.received) - Date.parse(a.received) <= 600e3) out.push(b);
+  }
+  return out;
+}
+
+/* ---------- pulse: four cards on Home ---------- */
+function pulse() {
+  var nw = netWorth(), hs = health(), wk = rvRange('week', today()), ws = rvStats(wk.s, wk.e), pw = rvRange('week', addDays(today(), -7)), pws = rvStats(pw.s, addDays(pw.s, dayDiff(wk.s, today())));
+  var hasAcc = S.data.accounts.length, owed = nw.owedToYou, owe = nw.youOwe;
+  return '<div class="pulse">' +
+    '<button class="pc" data-act="accounts"><div class="k"><span>Net worth</span><span>›</span></div><div class="v">' + (hasAcc ? smoney(nw.net, 0) : 'Set up') + '</div><small>' + (hasAcc ? S.data.accounts.length + (S.data.accounts.length === 1 ? ' account' : ' accounts') + (nw.cards ? ' · cards −' + money(nw.cards, 0) : '') : 'Add balances once; texts keep them current') + '</small></button>' +
+    '<button class="pc" data-act="health"><div class="k"><span>Health score</span><span>›</span></div><div class="v score">' + (hs.score === null ? '—' : hs.score + '<i>/ 100</i>') + '</div><small>' + esc(hs.band || 'Not enough data yet') + '</small></button>' +
+    '<button class="pc" data-act="rvweek"><div class="k"><span>This week</span><span>›</span></div><div class="v">' + money(ws.out, 0) + '</div><small>' + (pws.out ? (ws.out <= pws.out ? '↓ ' : '↑ ') + money(Math.abs(ws.out - pws.out), 0) + ' vs this point last week' : 'since Sunday') + '</small></button>' +
+    '<button class="pc" data-act="view" data-v="loans"><div class="k"><span>Loans</span><span>›</span></div><div class="v">' + (owed || owe ? (owed >= owe ? '+' + money(owed - owe, 0) : '−' + money(owe - owed, 0)) : '0') + '</div><small>' + (owed || owe ? 'owed to you ' + money(owed, 0) + ' · you owe ' + money(owe, 0) : 'No open loans') + '</small></button>' +
+    '</div>';
+}
+
+function healthSheet() {
+  var hs = health();
+  var html = '<div class="big" style="font:600 44px/1 var(--font-display);margin:2px 0 4px">' + (hs.score === null ? '—' : hs.score) + '<span class="cur">/ 100</span></div><div class="muted" style="margin-bottom:12px">' + esc(hs.band) + (hs.counted < 100 && hs.score !== null ? ' · based on ' + hs.counted + ' of 100 points; parts without data are left out' : '') + '</div>' +
+    '<div class="panel">' + hs.parts.map(function (p) {
+      return '<div class="hrow"><span><b>' + esc(p.name) + '</b> · ' + esc(p.value) + '</span><span class="pts">' + (p.pts === null ? '—' : Math.round(p.pts)) + ' / ' + p.max + '</span><small>' + esc(p.rule) + '</small></div>'; }).join('') + '</div>' +
+    '<div class="h4">The formula</div><p style="font-size:14px;margin:0 0 8px">Score = (savings rate points + emergency fund points + on-plan points + debt points + surplus-month points) ÷ the points available × 100.</p>' +
+    '<ul class="how"><li>Savings rate: 25 × (rate ÷ 20%), capped at 25.</li><li>Emergency fund: 25 × (months ÷ 6), capped at 25.</li><li>Staying on plan: 20 × share of months (or envelopes) within it.</li><li>Debt load: 15 × (1 − debt ÷ monthly income), not below 0.</li><li>Months in surplus: 15 × share of the last 6 months where income covered spending.</li></ul>' +
+    '<p class="muted" style="font-size:12.5px">The weights are my choice, not a scientific standard. The thresholds are common rules of thumb: save about 20% of income, and keep 3–6 months of spending within reach. Bands: 80+ strong, 60–79 good, 40–59 needs work, under 40 at risk.</p>';
+  openSheet('Health score', html);
+}
+
+function accountsSheet() {
+  var nw = netWorth(), sug = accountSuggestions();
+  var html = '<div class="big" style="font:600 40px/1.1 var(--font-display);margin:2px 0 4px">' + smoney(nw.net, 0) + '<span class="cur">SAR</span></div><div class="muted" style="font-size:13.5px;margin-bottom:12px">net worth</div>' +
+    '<div class="panel" style="padding:4px 14px;margin-bottom:14px"><div class="kv"><span>Accounts</span><span class="num">' + smoney(nw.total, 0) + '</span></div>' +
+    (nw.owedToYou ? '<div class="kv"><span>Owed to you</span><span class="num">+' + money(nw.owedToYou, 0) + '</span></div>' : '') + (nw.youOwe ? '<div class="kv"><span>You owe people</span><span class="num">−' + money(nw.youOwe, 0) + '</span></div>' : '') +
+    '<div class="kv tot"><span>Net worth</span><span class="num">' + smoney(nw.net, 0) + '</span></div></div>' +
+    (nw.acc.length ? '<div class="panel">' + nw.acc.map(function (o) {
+      var a = o.a, s2 = o.s;
+      return '<button class="brow" data-acc="' + esc(a.id) + '"><div class="l1"><span class="nm" dir="auto">' + esc(a.name) + '</span><span class="amt"><b>' + (a.type === 'card' ? (s2.bal < 0 ? 'owe ' + money(-s2.bal, 0) : money(s2.bal, 0)) : smoney(s2.bal, 0)) + '</b></span></div>' +
+        '<div class="l3"><span>' + esc(accTypeName(a.type)) + (a.sender ? ' · ' + esc(a.sender) + (a.digits ? ' ••' + esc(digitsOf(a).join(', ••')) : '') : '') + '</span><span>' + (s2.n ? s2.n + ' since ' + shortDay(a.asOf.slice(0, 10)) : 'set ' + shortDay(a.asOf.slice(0, 10))) + '</span></div></button>';
+    }).join('') + '</div>' : '') +
+    '<div class="btns"><button class="btn" id="ac-new">+ Add account</button></div>';
+  if (sug.length) html += '<div class="h4">Found in your texts</div><div class="panel" style="padding:0 12px">' + sug.map(function (e, i) {
+    return '<div class="trx"><span class="mid"><b>' + esc(e.sender) + ' ••' + esc(e.digits) + '</b><small>' + (e.card > e.n / 2 ? 'looks like a credit card' : 'account or card') + ' · ' + e.n + ' texts in 4 months</small></span><button class="chipbtn" data-sug="' + i + '">Add</button></div>'; }).join('') + '</div>';
+  html += '<p class="muted" style="font-size:12.5px;margin:12px 2px 0">Set each balance once, from your bank app. Every bank text after that moves it. Some changes never reach you as a text (fees, interest, transfers between your own accounts at the same bank), so update a balance whenever it drifts.</p>';
+  openSheet('Accounts & net worth', html, function (r) {
+    $('#ac-new', r).onclick = function () { accountEdit(null); };
+    r.querySelectorAll('[data-acc]').forEach(function (b) { b.onclick = function () { var a = null; S.data.accounts.forEach(function (x) { if (x.id === b.dataset.acc) a = x; }); accountEdit(a); }; });
+    r.querySelectorAll('[data-sug]').forEach(function (b) { b.onclick = function () { var e = sug[+b.dataset.sug]; accountEdit(null, { name: e.sender + ' ••' + e.digits, sender: e.sender, digits: e.digits, type: e.card > e.n / 2 ? 'card' : 'bank' }); }; });
+  }, true);
+}
+
+function accountEdit(a, pre) {
+  var isNew = !a; a = a || Object.assign({ name: '', type: 'bank', sender: '', digits: '', balance: 0, asOf: '' }, pre || {});
+  var senders = {}; S.data.tx.forEach(function (x) { if (x.sender) senders[x.sender] = (senders[x.sender] || 0) + 1; });
+  var sl = Object.keys(senders).sort(function (x, y) { return senders[y] - senders[x]; });
+  var now = new Date(Date.now() + 3 * 3600e3).toISOString().slice(0, 16), st = isNew ? null : accState(a);
+  var html = '<label class="field"><span>Name</span><input class="inp" id="ae-name" dir="auto" value="' + esc(a.name) + '" placeholder="e.g. SNB credit card"></label>' +
+    '<label class="field"><span>Type</span><select class="inp" id="ae-type">' + ACC_TYPES.map(function (t) { return '<option value="' + t[0] + '"' + (a.type === t[0] ? ' selected' : '') + '>' + t[1] + '</option>'; }).join('') + '</select></label>' +
+    '<div id="ae-bankw"><label class="field"><span>Bank texts from</span><select class="inp" id="ae-sender"><option value="">None (I’ll update it by hand)</option>' + sl.map(function (x) { return '<option' + (a.sender === x ? ' selected' : '') + '>' + esc(x) + '</option>'; }).join('') + '</select></label>' +
+    '<label class="field"><span>Card or account digits (optional)</span><input class="inp" id="ae-dg" inputmode="numeric" value="' + esc(a.digits) + '" placeholder="1234, 5678"></label><div class="est" id="ae-hits"></div></div>' +
+    (st ? '<div class="settle" style="margin:6px 0 12px">Now about <b>' + (a.type === 'card' ? 'owe ' + money(-st.bal, 0) : smoney(st.bal, 0)) + ' SAR</b>: ' + (a.type === 'card' ? 'owed ' + money(-a.balance, 0) : money(a.balance, 0)) + ' on ' + shortDay(a.asOf.slice(0, 10)) + ' ' + a.asOf.slice(11) + (st.n ? ', then ' + st.n + ' transactions (' + (st.change >= 0 ? '+' : '−') + money(st.change, 0) + ')' : '') + '.</div>' : '') +
+    '<p style="margin:12px 0 6px;font-weight:500">' + (isNew ? 'Balance now' : 'Set a new balance') + '</p>' +
+    '<div class="row2"><label class="field"><span id="ae-ballbl">' + (a.type === 'card' ? 'You owe (SAR)' : 'Balance (SAR)') + '</span><input class="inp num" id="ae-bal" type="number" inputmode="decimal" step="0.01" value="' + (isNew ? '' : '') + '" placeholder="' + (st ? Math.abs(Math.round(st.bal)) : '0') + '"></label>' +
+    '<label class="field"><span>As of</span><input class="inp" id="ae-at" type="datetime-local" value="' + now + '"></label></div>' +
+    '<div class="est">' + (isNew ? 'Copy it from your bank app. Texts after this moment move it.' : 'Leave empty to keep the current starting point.') + '</div>' +
+    '<div class="btns"><button class="btn" id="ae-save">' + (isNew ? 'Add' : 'Save') + '</button>' + (isNew ? '' : '<button class="btn danger" id="ae-del">Delete</button>') + '</div>';
+  openSheet(isNew ? 'Add account' : a.name, html, function (r) {
+    function sync() {
+      var ty = $('#ae-type', r).value; $('#ae-bankw', r).hidden = ['invest', 'other'].indexOf(ty) >= 0 && !$('#ae-sender', r).value;
+      if (ty === 'cash') $('#ae-bankw', r).hidden = true;
+      $('#ae-ballbl', r).textContent = ty === 'card' ? 'You owe (SAR)' : 'Balance (SAR)';
+      var probe = { type: ty, sender: $('#ae-sender', r).value, digits: $('#ae-dg', r).value }, since = addDays(today(), -30), n = 0;
+      S.data.tx.forEach(function (x) { if (x.date >= since && accHit(probe, x)) n++; });
+      $('#ae-hits', r).textContent = ty === 'cash' ? 'Cash moves with your “+ Cash” entries and ATM withdrawals.' : probe.sender ? n + ' transactions matched in the last 30 days.' : 'No bank texts: you update this balance yourself.';
+    }
+    r.addEventListener('input', sync); r.addEventListener('change', sync); sync();
+    $('#ae-save', r).onclick = function (e) {
+      var ty = $('#ae-type', r).value, raw = $('#ae-bal', r).value, o = { id: isNew ? '' : a.id, name: $('#ae-name', r).value.trim() || accTypeName(ty), type: ty, sender: ty === 'cash' ? '' : $('#ae-sender', r).value, digits: $('#ae-dg', r).value };
+      if (raw !== '' || isNew) { var v = Number(raw) || 0; o.balance = ty === 'card' ? -Math.abs(v) : v; o.asOf = ($('#ae-at', r).value || now).slice(0, 16); }
+      busy(e.currentTarget, true);
+      api('apiSaveAccount', o).then(function (d) { setData(d); toast('Changes saved'); accountsSheet(); }).catch(function (er) { busy(e.currentTarget, false); fail(er); });
+    };
+    var del = $('#ae-del', r), armed = false;
+    if (del) del.onclick = function () { if (!armed) { armed = true; del.classList.add('arm'); del.textContent = 'Tap again to delete'; return; } busy(del, true); api('apiDeleteAccount', a.id).then(function (d) { setData(d); toast('Deleted'); accountsSheet(); }).catch(function (er) { busy(del, false); fail(er); }); };
+  }, true);
+}
+
 /* ---------- loans ---------- */
 function dayY(d) { return dayLabel(d) + (d.slice(0, 4) !== today().slice(0, 4) ? ' ' + d.slice(0, 4) : ''); }
 function aliasesOf(p) {
   var a = String(p.aliases || '').trim() ? String(p.aliases).split(/[,،\n\/]/) : [p.name];
   return a.map(function (x) { return foldS(x).replace(/\s+/g, ' ').trim(); }).filter(function (x, i, arr) { return x.length >= 3 && arr.indexOf(x) === i; });
 }
-/* A name matches only at the start of a word: "hashim" finds "HASHIM AL TAAHA" but not "ALHASHIM". */
+/* A name matches only at the start of a word: "ali" finds "ALI AHMED" but not "ALIBABA". */
 function nameHit(merchant, alias) {
   var m = ' ' + foldS(merchant).replace(/[^a-z0-9\u0600-\u06FF]+/g, ' ') + ' ', a = alias.replace(/[^a-z0-9\u0600-\u06FF]+/g, ' ').trim();
   return !!a && m.indexOf(' ' + a) >= 0;
@@ -1001,13 +1812,13 @@ function personSheet(id) {
   var p = S.personById[id];
   if (!p) return closeSheet();
   var hist = loanHistory(p), bal = hist.bal;
-  var html = '<div class="settle' + (bal < -0.5 ? ' owe' : '') + '" style="margin-top:0"><b class="big" dir="auto">' + esc(oweText(p, bal)) + '</b>' + (Math.abs(bal) >= 1 ? 'SAR, counting from ' + shortDay(p.since) + ' ' + p.since.slice(0, 4) : '') + '</div>' +
+  var html = '<div class="settle' + (bal < -0.5 ? ' owe' : '') + '" style="margin-top:0"><b class="big" dir="auto" data-tr>' + esc(oweText(p, bal)) + '</b>' + (Math.abs(bal) >= 1 ? 'SAR, counting from ' + shortDay(p.since) + ' ' + p.since.slice(0, 4) : '') + '</div>' +
     '<div class="qbtns"><button type="button" data-k="lent">I lent (cash)</button><button type="button" data-k="borrowed">I borrowed (cash)</button><button type="button" data-k="back">They paid me back</button><button type="button" data-k="paid">I paid them back</button>' + (Math.abs(bal) >= 1 ? '<button type="button" data-k="settle">Mark as settled</button>' : '') + '</div>' +
     '<div id="pe-form" hidden><div class="row2"><label class="field"><span id="pe-lbl">Amount (SAR)</span><input class="inp num" id="pe-amt" type="number" inputmode="decimal"></label><label class="field"><span>Date</span><input class="inp" id="pe-date" type="date" value="' + today() + '"></label></div>' +
     '<label class="field"><span>Note</span><input class="inp" id="pe-note" dir="auto" placeholder="Optional"></label><div class="btns" style="margin-top:0"><button class="btn" id="pe-go">Add</button></div></div>' +
     '<div class="muted" style="font-size:12.5px;margin:2px 0 6px">Bank transfers with ' + esc(p.name) + ' are added by themselves. Use these buttons for cash or anything the bank didn’t see.</div>' +
     '<div class="h4">History · ' + hist.rows.length + '</div><div class="panel" style="padding:0 12px">' + (hist.rows.length ? hist.rows.slice().reverse().map(function (r) {
-      return '<div class="trx"><span class="mid"><b dir="auto">' + esc(r.what) + '</b><small>' + dayY(r.date) + ' · ' + (r.x ? 'bank' : 'added by you') + ' · balance ' + smoney(r.bal, 0) + '</small></span>' +
+      return '<div class="trx"><span class="mid"><b dir="auto"' + (r.x ? '' : ' data-tr') + '>' + esc(r.what) + '</b><small>' + dayY(r.date) + ' · ' + (r.x ? 'bank' : 'added by you') + ' · balance ' + smoney(r.bal, 0) + '</small></span>' +
         '<span class="num" style="color:' + (r.amt > 0 ? 'var(--ink)' : 'var(--good)') + '">' + (r.amt > 0 ? '+' : '−') + money(r.amt, 2) + '</span>' +
         (r.x ? '<button class="xbtn pe-not" data-id="' + esc(r.x.id) + '" aria-label="Not a loan" title="Not a loan">×</button>' : '<button class="xbtn pe-del" data-id="' + esc(r.e.id) + '" aria-label="Delete">×</button>') + '</div>';
     }).join('') : '<div class="empty">Nothing yet.</div>') + '</div>' +
@@ -1038,8 +1849,8 @@ function personSheet(id) {
 
 function personEdit(p, pre) {
   var isNew = !p; p = p || { name: pre ? pre.name : '', aliases: pre ? pre.name : '', since: today(), auto: true };
-  var html = '<label class="field"><span>Name</span><input class="inp" id="pp-name" dir="auto" value="' + esc(p.name) + '" placeholder="e.g. Hashim"></label>' +
-    '<label class="field"><span>How the bank writes their name</span><input class="inp" id="pp-al" dir="auto" value="' + esc(p.aliases) + '" placeholder="HASHIM AL TAAHA / هاشم ال طه"></label>' +
+  var html = '<label class="field"><span>Name</span><input class="inp" id="pp-name" dir="auto" value="' + esc(p.name) + '" placeholder="e.g. Ali"></label>' +
+    '<label class="field"><span>How the bank writes their name</span><input class="inp" id="pp-al" dir="auto" value="' + esc(p.aliases) + '" placeholder="ALI AHMED / علي احمد"></label>' +
     '<div class="est" id="pp-match"></div>' +
     (isNew ? '<p style="margin:14px 0 8px;font-weight:500">Right now</p>' +
       '<label class="opt on"><input type="radio" name="pp-st" value="1" checked><span>They owe me</span></label><label class="opt"><input type="radio" name="pp-st" value="-1"><span>I owe them</span></label><label class="opt"><input type="radio" name="pp-st" value="0"><span>We’re even</span></label>' +
@@ -1219,9 +2030,9 @@ function tripSheet(id) {
 
 function tripEdit(t, auto) {
   t = t || {};
-  var html = '<label class="field"><span>Name</span><input class="inp" id="te-name" dir="auto" value="' + esc(t.name || '') + '" placeholder="e.g. Georgia with Siraj"></label>' +
+  var html = '<label class="field"><span>Name</span><input class="inp" id="te-name" dir="auto" value="' + esc(t.name || '') + '" placeholder="e.g. Georgia with Ali"></label>' +
     '<div class="row2"><label class="field"><span>First day</span><input class="inp" id="te-s" type="date" value="' + esc(t.start || today()) + '"></label><label class="field"><span>Last day</span><input class="inp" id="te-e" type="date" value="' + esc(t.end || today()) + '"></label></div>' +
-    '<label class="field"><span>Who went with you</span><input class="inp" id="te-p" dir="auto" value="' + esc(t.people || '') + '" placeholder="Siraj / سراج, Ali"></label>' +
+    '<label class="field"><span>Who went with you</span><input class="inp" id="te-p" dir="auto" value="' + esc(t.people || '') + '" placeholder="Ali / علي, Fahad"></label>' +
     '<div class="est">Names as they show in your bank transfers. Separate people with commas; add another spelling after a slash.</div>' +
     '<label class="field"><span>What they paid for shared things (SAR)</span><input class="inp num" id="te-o" type="number" inputmode="decimal" value="' + (t.otherPaid || '') + '" placeholder="0"></label>' +
     '<div class="est">Only if you split costs. Your bank can’t see what they paid, so put their total here; leave 0 if you paid for everything shared.</div>' +
@@ -1538,7 +2349,7 @@ function txSheet(id) {
       if ($('#f-trip', r)) { patch.trip = $('#f-trip', r).value; patch.shared = !!(patch.trip && $('#f-shared', r).checked); }
       if ($('#f-loan', r)) patch.loan = $('#f-loan', r).value;
       if (!(Number(patch.amount) > 0)) return toast('Enter an amount above zero.');
-      apply(api('apiUpdateTx', id, patch, cat.value !== x.category && $('#f-rule', r).checked), e.currentTarget, 'Saved');
+      apply(api('apiUpdateTx', id, patch, cat.value !== x.category && $('#f-rule', r).checked), e.currentTarget, 'Changes saved');
     };
     var armed = false;
     $('#f-del', r).onclick = function (e) {
@@ -1893,7 +2704,7 @@ function fundSheet() {
     '<label class="field"><span>Starting amount (SAR)</span><input class="inp num" id="fd-seed" type="number" inputmode="decimal" value="' + (setting('fundSeed') || '') + '" placeholder="0"></label>' +
     '<div class="est">Already saved something toward your wishes? Put it here.</div><div class="btns"><button class="btn" id="fd-save">Save</button></div>';
   openSheet('Wishlist fund', html, function (r) {
-    $('#fd-save', r).onclick = function (e) { apply(api('apiSaveSettings', { fundSeed: Number($('#fd-seed', r).value) || 0 }), e.currentTarget, 'Saved'); };
+    $('#fd-save', r).onclick = function (e) { apply(api('apiSaveSettings', { fundSeed: Number($('#fd-seed', r).value) || 0 }), e.currentTarget, 'Changes saved'); };
   });
 }
 
@@ -1914,8 +2725,8 @@ function copyRow(text, id) {
 function setupSheet() {
   var d = S.data, link = BOOT.url + '?k=' + BOOT.key, app = appLink();
   var status = d.last && d.last.at
-    ? '<p><span class="dot on" style="display:inline-block;margin-right:6px"></span>Connected. Last bank text ' + dayLabel(d.last.at.slice(0, 10)) + ' ' + timeOf(d.last.at) + (d.last.from ? ' from ' + esc(d.last.from) : '') + '.</p>'
-    : '<p><span class="dot" style="display:inline-block;margin-right:6px"></span>No bank text received yet. This page updates by itself when the first one arrives.</p>';
+    ? '<p><span class="dot on" style="display:inline-block;margin-inline-end:6px"></span>Connected. Last bank text ' + dayLabel(d.last.at.slice(0, 10)) + ' ' + timeOf(d.last.at) + (d.last.from ? ' from ' + esc(d.last.from) : '') + '.</p>'
+    : '<p><span class="dot" style="display:inline-block;margin-inline-end:6px"></span>No bank text received yet. This page updates by itself when the first one arrives.</p>';
   var html =
     (BOOT.first ? '<div class="warnbox"><b>First, save your private link.</b> This page won’t open again without it. Copy it below and add it to your home screen.</div>' : '') +
     (app
@@ -2144,6 +2955,13 @@ document.addEventListener('click', function (e) {
   else if (a === 'planedit') planEditor(el.dataset.fill);
   else if (a === 'trip') tripSheet(el.dataset.id);
   else if (a === 'person') personSheet(el.dataset.id);
+  else if (a === 'accounts') accountsSheet();
+  else if (a === 'health') healthSheet();
+  else if (a === 'rvweek') { S.view = 'review'; S.rv = { mode: 'week', anchor: today() }; render(); window.scrollTo(0, 0); }
+  else if (a === 'rvmode') { S.rv.mode = el.dataset.m; S.rv.anchor = today(); render(); }
+  else if (a === 'rvprev') { S.rv.anchor = rvShift(S.rv.mode, S.rv.anchor || today(), -1); render(); }
+  else if (a === 'rvnext') { var nx = rvShift(S.rv.mode, S.rv.anchor || today(), 1); S.rv.anchor = nx > today() ? today() : nx; render(); }
+  else if (a === 'lang') setLang(S.lang === 'ar' ? 'en' : 'ar');
   else if (a === 'personnew') personEdit(null);
   else if (a === 'personadd') { var sg = loanSuggestions()[+el.dataset.i]; if (sg) personEdit(null, sg); }
   else if (a === 'tripnew') tripEdit(null);
@@ -2158,7 +2976,14 @@ document.addEventListener('input', function (e) {
 });
 var rz; window.addEventListener('resize', function () { clearTimeout(rz); rz = setTimeout(drawTrend, 150); });
 
+function setLang(l) {
+  S.lang = l === 'ar' ? 'ar' : 'en';
+  try { localStorage.setItem('masroof-lang', S.lang); } catch (e) {}
+  if (!DEMO) api('apiSaveLang', S.lang).catch(function () {});
+  render();
+}
 function setData(d, keepSheet) {
+  if (!S.langSet) { S.langSet = 1; var ls = null; try { ls = localStorage.getItem('masroof-lang'); } catch (e) {} S.lang = ls || (d.settings && d.settings.lang) || 'en'; }
   if (S.seen) d.tx.forEach(function (x) { if (!S.seen[x.id]) S.fresh[x.id] = 1; });
   S.seen = {}; d.tx.forEach(function (x) { S.seen[x.id] = 1; });
   S.data = d;
@@ -2206,6 +3031,9 @@ function demoApi(fn, args) {
     d.tx.forEach(function (x) { if (add[x.id]) x.trip = ex.id; if (rem[x.id]) { delete x.trip; delete x.shared; } if (st2.shared && x.id in st2.shared && x.trip === ex.id) { if (st2.shared[x.id]) x.shared = 1; else delete x.shared; } });
     d.tripId = ex.id;
   }
+  if (fn === 'apiSaveAccount') { var ac = args[0], ea = null; d.accounts.forEach(function (x) { if (x.id === ac.id) ea = x; }); if (ea) Object.assign(ea, ac); else d.accounts.push(Object.assign({ digits: '', note: '' }, ac, { id: 'a' + Date.now() })); }
+  if (fn === 'apiDeleteAccount') d.accounts = d.accounts.filter(function (x) { return x.id !== args[0]; });
+  if (fn === 'apiSaveLang') return { lang: args[0] };
   if (fn === 'apiSavePerson') {
     var pr = args[0], ex2 = null; d.people.forEach(function (x) { if (x.id === pr.id) ex2 = x; });
     if (ex2) Object.assign(ex2, pr); else { ex2 = Object.assign({ aliases: '', auto: true, note: '' }, pr, { id: 'p' + Date.now() }); d.people.push(ex2); }
@@ -2275,7 +3103,7 @@ function buildDemo() {
     wishes: [{ id: 'w1', name: 'iPad Pro', price: 4800, priority: 1, note: '', status: 'want', txId: '', fromFund: 0, spread: 1, boughtAt: '', added: '2026-10-01' },
       { id: 'w2', name: 'Padel racket', price: 950, priority: 2, note: '', status: 'want', txId: '', fromFund: 0, spread: 1, boughtAt: '', added: '2026-10-05' }],
     rules: [{ keyword: 'jahez', category: 'Food & dining' }, { keyword: 'barn', category: 'Coffee' }, { keyword: 'panda', category: 'Groceries' }],
-    budgets: { 'Food & dining': 1200, 'Coffee': 450, 'Groceries': 1500, 'Shopping': 800, 'Transport & fuel': 500, 'Savings & investing': 3000 }, budgetRoll: { 'Shopping': 1 }, plans: [], trips: [], people: [], loanEntries: [],
+    budgets: { 'Food & dining': 1200, 'Coffee': 450, 'Groceries': 1500, 'Shopping': 800, 'Transport & fuel': 500, 'Savings & investing': 3000 }, budgetRoll: { 'Shopping': 1 }, plans: [], trips: [], people: [], loanEntries: [], accounts: [],
     goals: [{ id: 'g1', name: 'Travel fund', target: 8000, saved: 3200 }, { id: 'g2', name: 'Emergency fund', target: 30000, saved: 12400 }],
     categories: [{ name: 'Food & dining', kind: 'expense' }, { name: 'Coffee', kind: 'expense' }, { name: 'Groceries', kind: 'expense' }, { name: 'Transport & fuel', kind: 'expense' },
       { name: 'Bills & utilities', kind: 'expense' }, { name: 'Subscriptions', kind: 'expense' }, { name: 'Shopping', kind: 'expense' }, { name: 'Health & fitness', kind: 'expense' },
